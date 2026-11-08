@@ -92,10 +92,13 @@ describe('Rul (.rl) Binary Spec & Website Data Invariants', () => {
 		}
 	});
 
-	it('includes baseline v0.4.0 metadata, Zenodo DOI, and all 4 execution schedules', () => {
+	it('includes baseline v0.4.0 metadata, Zenodo DOI, Discord redirect metadata, and all 4 execution schedules', () => {
 		expect(SITE_META.defaultVersion).toBe('0.4.0');
 		expect(SITE_META.defaultTag).toBe('v0.4.0');
 		expect(SITE_META.doi).toBe('10.5281/zenodo.23722094');
+		expect(SITE_META.discordPath).toBe('/discord');
+		expect(SITE_META.discordCanonicalUrl).toBe('https://rul-lang.org/discord');
+		expect(SITE_META.discordInviteUrl).toBe('https://discord.gg/esEdXcz4Py');
 		expect(SCHEDULE_POLICIES.map((s) => s.id)).toEqual([
 			'auto_l1',
 			'simd',

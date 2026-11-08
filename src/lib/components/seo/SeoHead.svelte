@@ -75,7 +75,12 @@
 					'https://opensource.org/licenses/MIT',
 					'https://www.apache.org/licenses/LICENSE-2.0'
 				],
-				sameAs: [SITE_META.githubRepo, SITE_META.doiUrl]
+				sameAs: [
+					SITE_META.githubRepo,
+					SITE_META.doiUrl,
+					SITE_META.discordCanonicalUrl,
+					SITE_META.discordInviteUrl
+				]
 			},
 			{
 				'@type': 'ScholarlyArticle',

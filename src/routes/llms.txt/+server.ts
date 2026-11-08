@@ -16,6 +16,7 @@ export const GET: RequestHandler = () => {
 - **Execution Throughput**: \`51.53 GB/s\` (\`1.55 ms\` on 80 MB / 10,000,000 \`f64\` elements — \`4.72x\` faster than hand-written 8-accumulator C)
 - **Zenodo DOI**: [${SITE_META.doi}](${SITE_META.doiUrl})
 - **Canonical GitHub Repository**: [${SITE_META.githubRepo}](${SITE_META.githubRepo})
+- **Community Discord**: [${SITE_META.discordCanonicalUrl}](${SITE_META.discordCanonicalUrl}) (${SITE_META.discordInviteUrl})
 - **License**: Dual-licensed under \`MIT OR Apache-2.0\`
 - **Maintained By**: ${SITE_META.organizationName} (https://github.com/rul-lang)
 

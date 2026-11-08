@@ -57,6 +57,7 @@ export const GET: RequestHandler = () => {
 	const body = `# Rul (.rl) — Complete 1-Shot Technical Specification & AI Agent Context (${SITE_META.defaultTag})
 
 - **Canonical Repository**: ${SITE_META.githubRepo}
+- **Community Discord**: ${SITE_META.discordCanonicalUrl} (${SITE_META.discordInviteUrl})
 - **Zenodo DOI**: ${SITE_META.doiUrl} (${SITE_META.doi})
 - **Maintained By**: ${SITE_META.organizationName} (https://github.com/rul-lang)
 - **License**: ${SITE_META.license}
