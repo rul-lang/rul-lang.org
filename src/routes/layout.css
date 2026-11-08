@@ -1,0 +1,114 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@layer base {
+	:root {
+		/* Light Mode ("Clean-Room Technical Whitepaper" — rul-banner-light.svg) */
+		--bg-canvas: #F8FAFC;
+		--bg-surface-1: #FFFFFF;
+		--bg-surface-2: #F1F5F9;
+		--border-grid: #E2E8F0;
+		--border-subtle: #CBD5E1;
+		--border-strong: #94A3B8;
+
+		--fg-primary: #090D16;
+		--fg-secondary: #1E293B;
+		--fg-muted: #334155;
+		--fg-dim: #64748B;
+
+		/* 20% Pareto Semantic Lanes */
+		--lane-algorithm: #0284C7;
+		--lane-schedule: #4F46E5;
+		--lane-proof: #059669;
+		--status-warn: #D97706;
+		--status-error: #DC2626;
+		--radius: 1rem;
+	}
+
+	.dark {
+		/* Dark Mode Default ("Obsidian Silicon Register" — rul-banner-dark.svg & rul-mark.svg) */
+		--bg-canvas: #090D16;
+		--bg-surface-1: #0F1523;
+		--bg-surface-2: #111726;
+		--border-grid: #161E2E;
+		--border-subtle: #263044;
+		--border-strong: #334155;
+
+		--fg-primary: #F8FAFC;
+		--fg-secondary: #CBD5E1;
+		--fg-muted: #94A3B8;
+		--fg-dim: #64748B;
+
+		/* 20% Pareto Semantic Lanes */
+		--lane-algorithm: #00F0FF;
+		--lane-schedule: #818CF8;
+		--lane-proof: #10B981;
+		--status-warn: #F59E0B;
+		--status-error: #EF4444;
+	}
+
+	html {
+		scroll-behavior: smooth;
+		font-family: var(--font-sans);
+		background-color: var(--bg-canvas);
+		color: var(--fg-primary);
+	}
+}
+
+@theme inline {
+	--color-canvas: var(--bg-canvas);
+	--color-surface-1: var(--bg-surface-1);
+	--color-surface-2: var(--bg-surface-2);
+	--color-grid: var(--border-grid);
+	--color-subtle: var(--border-subtle);
+	--color-strong: var(--border-strong);
+	--color-fg-primary: var(--fg-primary);
+	--color-fg-secondary: var(--fg-secondary);
+	--color-fg-muted: var(--fg-muted);
+	--color-fg-dim: var(--fg-dim);
+	--color-lane-algorithm: var(--lane-algorithm);
+	--color-lane-schedule: var(--lane-schedule);
+	--color-lane-proof: var(--lane-proof);
+	--color-status-warn: var(--status-warn);
+	--color-status-error: var(--status-error);
+
+	--font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+	--font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Mandatory Tabular & Slashed-Zero Binary Formatting */
+.font-binary {
+	font-family: var(--font-mono);
+	font-variant-numeric: tabular-nums slashed-zero;
+	font-feature-settings: 'tnum' 1, 'zero' 1, 'liga' 0;
+}
+
+/* Exposed 64B / 16B Silicon Register Background Grid */
+.bg-register-grid {
+	background-size: 64px 64px;
+	background-position: 0 -1px;
+	background-image:
+		linear-gradient(to right, var(--border-grid) 1px, transparent 1px),
+		linear-gradient(to bottom, var(--border-grid) 1px, transparent 1px);
+}
+
+.bg-register-grid-left,
+.bg-register-grid-right {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	width: 1281px;
+	background-size: 64px 64px;
+	background-position: 0 -1px;
+	background-image:
+		linear-gradient(to right, var(--border-grid) 1px, transparent 1px),
+		linear-gradient(to bottom, var(--border-grid) 1px, transparent 1px);
+}
+
+.bg-register-grid-left {
+	left: -1280px;
+}
+
+.bg-register-grid-right {
+	left: calc(100% - 1px);
+}
