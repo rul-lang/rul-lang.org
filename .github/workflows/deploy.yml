@@ -1,0 +1,55 @@
+name: Deploy to Cloudflare Pages (rul-lang.org)
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: cloudflare-pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    name: Build, Verify & Deploy (rul-lang.org)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Bun runtime
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Build static site & compile 12-locale Paraglide catalog
+        run: bun run build
+
+      - name: Run Svelte & TypeScript typecheck
+        run: bun run check
+
+      - name: Run unit & 12-locale parity tests
+        run: bun run test:unit -- --run
+
+      - name: Deploy to Cloudflare Pages (rul-lang.org)
+        if: github.event_name != 'pull_request'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          bunx wrangler pages deploy build \
+            --project-name=rul-lang \
+            --branch=main \
+            --commit-hash="${{ github.sha }}" \
+            --commit-dirty=true
