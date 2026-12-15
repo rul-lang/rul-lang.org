@@ -10,7 +10,7 @@ export interface RulNodeSpec {
 	proofIdx: number;
 	tokenOpLabel: string;
 	operandsLabel: string;
-	rlsLine: string;
+	rulLine: string;
 	bytes16: number[];
 	inA: number | null;
 	inB: number | null;
@@ -47,7 +47,7 @@ export interface SchedulePolicySpec {
 	byteHex: string;
 	byteValue: number;
 	bits8: string;
-	rlsToken: string;
+	rulToken: string;
 	nameEn: string;
 	nameVi: string;
 	latencyMs: number;

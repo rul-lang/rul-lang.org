@@ -63,7 +63,7 @@
 	"wb_field_label": "Feld",
 	"wb_type_label": "Typ",
 	"wb_node_label": "Knoten",
-	"wb_rls_title": "Symbolische Assembler-Ansicht (src/main.rul — 208 B in .rl)",
+	"wb_rul_title": "Symbolische Assembler-Ansicht (src/main.rul — 208 B in .rl)",
 	"wb_trace_title": "White-Box-Ausführungs-Tracer (rul trace — 7 SSA-Knoten)",
 	"wb_trace_hint": "Zeile anklicken, um 16-Byte-Binärframe & Assembler zu synchronisieren",
 	"node_0_desc": "Zero-Copy-Spaltenladen aus der 64-Byte-ausgerichteten Arena 0 mit geteiltem ReadLease (0b01) bei Version 1.",

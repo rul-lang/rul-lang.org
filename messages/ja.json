@@ -63,7 +63,7 @@
 	"wb_field_label": "フィールド",
 	"wb_type_label": "型",
 	"wb_node_label": "ノード",
-	"wb_rls_title": "シンボリック・アセンブリ表示 (src/main.rul — .rl 内で 208 B)",
+	"wb_rul_title": "シンボリック・アセンブリ表示 (src/main.rul — .rl 内で 208 B)",
 	"wb_trace_title": "ホワイトボックス実行トレーサー (rul trace — 7 SSAノード)",
 	"wb_trace_hint": "任意の行をクリックして16バイト・バイナリフレームとアセンブリを同期",
 	"node_0_desc": "バージョン1の共有読み取りリース ReadLease (0b01) を保持し、64バイト整列された Arena 0 からゼロコピーで列データをロードします。",

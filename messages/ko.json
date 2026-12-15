@@ -63,7 +63,7 @@
 	"wb_field_label": "필드",
 	"wb_type_label": "타입",
 	"wb_node_label": "노드",
-	"wb_rls_title": "심볼릭 어셈블리 뷰 (src/main.rul — .rl 내 208 B)",
+	"wb_rul_title": "심볼릭 어셈블리 뷰 (src/main.rul — .rl 내 208 B)",
 	"wb_trace_title": "화이트박스 실행 트레이서 (rul trace — 7 SSA 노드)",
 	"wb_trace_hint": "행을 클릭하면 16바이트 바이너리 프레임 및 어셈블리와 동기화됩니다",
 	"node_0_desc": "버전 1 공유 읽기 임대 ReadLease (0b01)를 보유한 64바이트 정렬 Arena 0에서 제로카피 컬럼 로드를 수행합니다.",

@@ -6,7 +6,7 @@ export const SCHEDULE_POLICIES: SchedulePolicySpec[] = [
 		byteHex: '0x10',
 		byteValue: 0x10,
 		bits8: '0001 0000',
-		rlsToken: 'fg=1 pol=auto_l1',
+		rulToken: 'fg=1 pol=auto_l1',
 		nameEn: '0x10 · AutoL1Tile (1-Core Default)',
 		nameVi: '0x10 · AutoL1Tile (Mặc định 1 Nhân)',
 		latencyMs: 6.12,
@@ -21,7 +21,7 @@ export const SCHEDULE_POLICIES: SchedulePolicySpec[] = [
 		byteHex: '0x11',
 		byteValue: 0x11,
 		bits8: '0001 0001',
-		rlsToken: 'fg=1 pol=simd',
+		rulToken: 'fg=1 pol=simd',
 		nameEn: '0x11 · SimdStream (1-Core AVX2 Fused)',
 		nameVi: '0x11 · SimdStream (1 Nhân AVX2 Hợp nhất)',
 		latencyMs: 5.91,
@@ -36,7 +36,7 @@ export const SCHEDULE_POLICIES: SchedulePolicySpec[] = [
 		byteHex: '0x12',
 		byteValue: 0x12,
 		bits8: '0001 0010',
-		rlsToken: 'fg=1 pol=multicore',
+		rulToken: 'fg=1 pol=multicore',
 		nameEn: '0x12 · MultiCore (1-Byte Mutation)',
 		nameVi: '0x12 · MultiCore (Chỉ đổi đúng 1 Byte)',
 		latencyMs: 3.19,
@@ -51,7 +51,7 @@ export const SCHEDULE_POLICIES: SchedulePolicySpec[] = [
 		byteHex: '0x12 + ZM',
 		byteValue: 0x12,
 		bits8: '0001 0010',
-		rlsToken: 'fg=1 pol=multicore + ArenaZoneMap',
+		rulToken: 'fg=1 pol=multicore + ArenaZoneMap',
 		nameEn: '0x12 + ZoneMap · O(1) Cold Tile Skipping',
 		nameVi: '0x12 + ZoneMap · Bỏ Qua Khối Lạnh O(1)',
 		latencyMs: 1.55,
@@ -213,35 +213,35 @@ export const MCP_TOOLS_6: McpToolSpec[] = [
 	{
 		name: 'rul_assemble_and_verify',
 		latencyBadge: '~8.8 µs + 5.8 ns/node',
-		signature: '(rls_source: string) -> VerifiedSummary + .rl hex',
+		signature: '(rul_source: string) -> VerifiedSummary + .rl hex',
 		descEn: 'Assembles symbolic .rul instructions into a 128-bit binary .rl image and runs the single-pass O(N) static verifier.',
 		descVi: 'Lắp ráp mã ký hiệu .rul thành ảnh nhị phân .rl 128-bit và chạy bộ kiểm chứng tĩnh 1 lượt O(N).'
 	},
 	{
 		name: 'rul_test_differential',
 		latencyBadge: 'Tier 0 == Tier 1 == Tier 2',
-		signature: '(rls_source: string, arenas: ArenaData[]) -> DiffReport',
+		signature: '(rul_source: string, arenas: ArenaData[]) -> DiffReport',
 		descEn: 'Executes the verified program across Tier 0 (Oracle), Tier 1 (Stencil), and Tier 2 (L1 Fused) to prove bitwise/ULP equivalence.',
 		descVi: 'Chạy đối chiếu chương trình trên cả Tier 0 (Oracle), Tier 1 (Stencil) và Tier 2 (L1 Fused) để chứng minh kết quả khớp tuyệt đối.'
 	},
 	{
 		name: 'rul_autotune_schedule',
 		latencyBadge: '1-Byte Sweep',
-		signature: '(rls_source: string) -> Optimal ScheduleHint + Telemetry',
+		signature: '(rul_source: string) -> Optimal ScheduleHint + Telemetry',
 		descEn: 'Sweeps AutoL1Tile (0x10), SimdStream (0x11), and MultiCore (0x12) policies and selects the highest GB/s hardware reward score.',
 		descVi: 'Quét qua các chính sách AutoL1Tile (0x10), SimdStream (0x11), MultiCore (0x12) và giữ lại cấu hình đạt băng thông GB/s cao nhất.'
 	},
 	{
 		name: 'rul_compile_standalone',
 		latencyBadge: '~6.4 µs ELF64',
-		signature: '(rls_source: string) -> Standalone Linux x86_64 ELF64',
+		signature: '(rul_source: string) -> Standalone Linux x86_64 ELF64',
 		descEn: 'Emits a zero-dependency Linux x86_64 AVX2 ELF64 executable (628 B – 1,037 B) using linear-scan YMM register allocation.',
 		descVi: 'Phát sinh file thực thi Linux x86_64 AVX2 ELF64 độc lập (628 B – 1.037 B) với bộ cấp phát thanh ghi YMM quét tuyến tính.'
 	},
 	{
 		name: 'rul_trace',
 		latencyBadge: 'White-Box Inspector',
-		signature: '(rls_source: string) -> NodeTraceRow[0..N-1]',
+		signature: '(rul_source: string) -> NodeTraceRow[0..N-1]',
 		descEn: 'Returns exact per-node min, max, sum/trues, NaN/Inf count, and sample[0..4] telemetry across every SSA instruction.',
 		descVi: 'Trả về bảng thống kê min, max, sum/trues, số lượng NaN/Inf và 4 mẫu đầu tiên tại từng node SSA để con người và AI kiểm tra.'
 	},

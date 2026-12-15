@@ -60,7 +60,7 @@
 		</div>
 
 		<p class="mt-3.5 text-xs leading-relaxed text-fg-secondary">
-			<strong class="font-binary text-lane-schedule">{workbench.activePolicy.rlsToken}:</strong>
+			<strong class="font-binary text-lane-schedule">{workbench.activePolicy.rulToken}:</strong>
 			{getPolicySummary(workbench.schedulePolicyId)}
 		</p>
 	</div>

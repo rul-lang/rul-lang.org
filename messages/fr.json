@@ -63,7 +63,7 @@
 	"wb_field_label": "Champ",
 	"wb_type_label": "Type",
 	"wb_node_label": "Nœud",
-	"wb_rls_title": "Vue assembleur symbolique (src/main.rul — 208 o dans .rl)",
+	"wb_rul_title": "Vue assembleur symbolique (src/main.rul — 208 o dans .rl)",
 	"wb_trace_title": "Traceur d'exécution boîte blanche (rul trace — 7 nœuds SSA)",
 	"wb_trace_hint": "Cliquez sur une ligne pour synchroniser la trame binaire de 16 octets et l'assembleur",
 	"node_0_desc": "Chargement colonnaire sans copie (zero-copy) depuis l'Arena 0 alignée sur 64 octets détenant un bail de lecture partagé ReadLease (0b01) en version 1.",

@@ -1,8 +1,8 @@
 <script lang="ts">
 	import {
 		PIPELINE_7_NODES,
-		RLS_FOOTER_LINE,
-		RLS_HEADER_LINES
+		RUL_FOOTER_LINE,
+		RUL_HEADER_LINES
 	} from '#lib/data/pipeline7Nodes.js';
 	import * as m from '#lib/paraglide/messages.js';
 	import { workbench } from '#lib/state/workbench.svelte.js';
@@ -13,7 +13,7 @@
 	<div class="flex flex-col rounded-2xl border border-subtle bg-surface-1 p-4 sm:p-5 lg:col-span-5">
 		<div class="mb-3 flex items-center justify-between border-b border-grid pb-2.5">
 			<span class="font-binary text-xs font-bold text-fg-primary">
-				{m.wb_rls_title()}
+				{m.wb_rul_title()}
 			</span>
 			<span class="font-binary rounded bg-surface-2 px-2 py-0.5 text-[11px] font-semibold text-lane-algorithm">
 				~8.8 µs assemble
@@ -21,7 +21,7 @@
 		</div>
 
 		<div class="font-binary flex-1 space-y-1 overflow-x-auto rounded-xl border border-grid bg-canvas p-3 text-xs">
-			{#each RLS_HEADER_LINES as hdr, i (i)}
+			{#each RUL_HEADER_LINES as hdr, i (i)}
 				<div class="px-2 py-1 text-fg-dim select-all">{hdr}</div>
 			{/each}
 
@@ -35,11 +35,11 @@
 						: 'text-fg-secondary hover:bg-surface-1 hover:text-fg-primary'}"
 				>
 					<span class="w-5 shrink-0 font-bold text-lane-algorithm">#{node.idx}</span>
-					<span class="truncate">{node.rlsLine}</span>
+					<span class="truncate">{node.rulLine}</span>
 				</button>
 			{/each}
 
-			<div class="px-2 py-1 text-lane-proof font-bold select-all">{RLS_FOOTER_LINE}</div>
+			<div class="px-2 py-1 text-lane-proof font-bold select-all">{RUL_FOOTER_LINE}</div>
 		</div>
 	</div>
 
