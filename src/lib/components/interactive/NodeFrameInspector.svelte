@@ -85,7 +85,7 @@
 			<span class="rounded bg-lane-algorithm/15 px-2 py-0.5 font-bold text-lane-algorithm">
 				NODE #{workbench.activeNode.idx} ({workbench.activeNode.id})
 			</span>
-			<span class="text-fg-primary font-semibold">{workbench.activeNode.rlsLine}</span>
+			<span class="text-fg-primary font-semibold">{workbench.activeNode.rulLine}</span>
 		</div>
 		<span class="font-binary text-xs text-fg-muted">16 BYTES = 128 BITS</span>
 	</div>

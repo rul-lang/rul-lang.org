@@ -63,7 +63,7 @@
 	"wb_field_label": "Campo",
 	"wb_type_label": "Tipo",
 	"wb_node_label": "Nodo",
-	"wb_rls_title": "Vista de ensamblador simbólico (src/main.rul — 208 B en .rl)",
+	"wb_rul_title": "Vista de ensamblador simbólico (src/main.rul — 208 B en .rl)",
 	"wb_trace_title": "Trazador de ejecución de caja blanca (rul trace — 7 nodos SSA)",
 	"wb_trace_hint": "Haz clic en cualquier fila para sincronizar la trama binaria de 16 bytes y el ensamblador",
 	"node_0_desc": "Carga columnar sin copia (zero-copy) desde la Arena 0 alineada a 64 bytes con un permiso de lectura compartida ReadLease (0b01) en versión 1.",

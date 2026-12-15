@@ -63,7 +63,7 @@
 	"wb_field_label": "字段",
 	"wb_type_label": "类型",
 	"wb_node_label": "节点",
-	"wb_rls_title": "符号汇编视图 (src/main.rul — .rl 中仅占 208 字节)",
+	"wb_rul_title": "符号汇编视图 (src/main.rul — .rl 中仅占 208 字节)",
 	"wb_trace_title": "白盒执行追踪器 (rul trace — 7 个 SSA 节点)",
 	"wb_trace_hint": "点击任意行以同步上方 16 字节二进制帧与符号汇编",
 	"node_0_desc": "持版本 1 共享读取租约 ReadLease (0b01) 从 64 字节对齐的 Arena 0 进行零拷贝列式加载。",

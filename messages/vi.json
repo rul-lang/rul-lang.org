@@ -63,7 +63,7 @@
 	"wb_field_label": "Trường",
 	"wb_type_label": "Kiểu",
 	"wb_node_label": "Node",
-	"wb_rls_title": "Mã Ký Hiệu Cho Con Người Đọc (src/main.rul — 208 B trong .rl)",
+	"wb_rul_title": "Mã Ký Hiệu Cho Con Người Đọc (src/main.rul — 208 B trong .rl)",
 	"wb_trace_title": "Bảng Chụp X-Quang Từng Bước (rul trace — 7 Node SSA)",
 	"wb_trace_hint": "Nhấp vào bất kỳ dòng nào để đồng bộ khung nhị phân 16-byte và mã ký hiệu",
 	"node_0_desc": "Nạp cột zero-copy từ Arena 0 căn chỉnh 64-byte với khóa đọc chia sẻ ReadLease (0b01) ở phiên bản 1.",

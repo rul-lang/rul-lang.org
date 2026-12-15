@@ -1,11 +1,11 @@
 import type { ByteFieldMeta, RulNodeSpec } from '#lib/types/rul.js';
 
-export const RLS_HEADER_LINES = [
+export const RUL_HEADER_LINES = [
 	'cap 0x0',
 	'arena 0 len=4096 lane=f64x8 mut=false align=64 ver=1'
 ] as const;
 
-export const RLS_FOOTER_LINE = 'output $n6';
+export const RUL_FOOTER_LINE = 'output $n6';
 
 /**
  * Canonical 7-Instruction Pipeline from src/main.rul (7 * 16B = 112B nodes + 64B header + 16B arena + 16B proof = 208B .rl)
@@ -21,7 +21,7 @@ export const PIPELINE_7_NODES: RulNodeSpec[] = [
 		proofIdx: 0,
 		tokenOpLabel: 'read(0,1)',
 		operandsLabel: 'a=0 b=0',
-		rlsLine: 'node $n0 = ArenaInput f64x8 fg=1 pol=simd proof=0 tok=read(0,1) a=0 b=0',
+		rulLine: 'node $n0 = ArenaInput f64x8 fg=1 pol=simd proof=0 tok=read(0,1) a=0 b=0',
 		// [opcode=0x01, lane=0x18, sched=0x11, proof=0x00, token_op=0x40000001 (LE: 01,00,00,40), in_a=0, in_b=0]
 		bytes16: [0x01, 0x18, 0x11, 0x00, 0x01, 0x00, 0x00, 0x40, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00],
 		inA: null,
@@ -49,7 +49,7 @@ export const PIPELINE_7_NODES: RulNodeSpec[] = [
 		proofIdx: 0,
 		tokenOpLabel: 'pure',
 		operandsLabel: 'const=100.0',
-		rlsLine: 'node $n1 = ConstF64   f64x1 fg=1 pol=simd proof=0 tok=pure const=100.0',
+		rulLine: 'node $n1 = ConstF64   f64x1 fg=1 pol=simd proof=0 tok=pure const=100.0',
 		// IEEE-754 100.0 = 0x4059000000000000 -> in_a=0x00000000, in_b=0x40590000 (LE: 00,00,59,40)
 		bytes16: [0x02, 0x11, 0x11, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x59, 0x40],
 		inA: null,
@@ -77,7 +77,7 @@ export const PIPELINE_7_NODES: RulNodeSpec[] = [
 		proofIdx: 0,
 		tokenOpLabel: 'pure',
 		operandsLabel: 'a=$n0 b=$n1',
-		rlsLine: 'node $n2 = CmpGt      maskx8 fg=1 pol=simd proof=0 tok=pure a=$n0 b=$n1',
+		rulLine: 'node $n2 = CmpGt      maskx8 fg=1 pol=simd proof=0 tok=pure a=$n0 b=$n1',
 		bytes16: [0x14, 0x38, 0x11, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00],
 		inA: 0,
 		inB: 1,
@@ -104,7 +104,7 @@ export const PIPELINE_7_NODES: RulNodeSpec[] = [
 		proofIdx: 0,
 		tokenOpLabel: 'pure',
 		operandsLabel: 'a=$n0 b=$n0',
-		rlsLine: 'node $n3 = Mul        f64x8 fg=1 pol=simd proof=0 tok=pure a=$n0 b=$n0',
+		rulLine: 'node $n3 = Mul        f64x8 fg=1 pol=simd proof=0 tok=pure a=$n0 b=$n0',
 		bytes16: [0x12, 0x18, 0x11, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00],
 		inA: 0,
 		inB: 0,
@@ -131,7 +131,7 @@ export const PIPELINE_7_NODES: RulNodeSpec[] = [
 		proofIdx: 0,
 		tokenOpLabel: 'pure',
 		operandsLabel: 'a=$n2 b=$n3',
-		rlsLine: 'node $n4 = SelectZero f64x8 fg=1 pol=simd proof=0 tok=pure a=$n2 b=$n3',
+		rulLine: 'node $n4 = SelectZero f64x8 fg=1 pol=simd proof=0 tok=pure a=$n2 b=$n3',
 		bytes16: [0x15, 0x18, 0x11, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00],
 		inA: 2,
 		inB: 3,
@@ -158,7 +158,7 @@ export const PIPELINE_7_NODES: RulNodeSpec[] = [
 		proofIdx: 0,
 		tokenOpLabel: 'pure',
 		operandsLabel: 'a=$n4 b=0',
-		rlsLine: 'node $n5 = ReduceSum  f64x1 fg=1 pol=simd proof=0 tok=pure a=$n4 b=0',
+		rulLine: 'node $n5 = ReduceSum  f64x1 fg=1 pol=simd proof=0 tok=pure a=$n4 b=0',
 		bytes16: [0x21, 0x11, 0x11, 0x00, 0x00, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00],
 		inA: 4,
 		inB: null,
@@ -185,7 +185,7 @@ export const PIPELINE_7_NODES: RulNodeSpec[] = [
 		proofIdx: 0,
 		tokenOpLabel: 'pure',
 		operandsLabel: 'a=$n5 b=0',
-		rlsLine: 'node $n6 = AssertContract f64x1 fg=1 pol=simd proof=0 tok=pure a=$n5 b=0',
+		rulLine: 'node $n6 = AssertContract f64x1 fg=1 pol=simd proof=0 tok=pure a=$n5 b=0',
 		bytes16: [0x40, 0x11, 0x11, 0x00, 0x00, 0x00, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00],
 		inA: 5,
 		inB: null,

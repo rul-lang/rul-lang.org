@@ -63,7 +63,7 @@
 	"wb_field_label": "Campo",
 	"wb_type_label": "Tipo",
 	"wb_node_label": "Nodo",
-	"wb_rls_title": "Vista Assembly Simbolico (src/main.rul — 208 B in .rl)",
+	"wb_rul_title": "Vista Assembly Simbolico (src/main.rul — 208 B in .rl)",
 	"wb_trace_title": "Tracciatore di Esecuzione White-Box (rul trace — 7 Nodi SSA)",
 	"wb_trace_hint": "Clicca su qualsiasi riga per sincronizzare il frame binario da 16 byte e l'assembly",
 	"node_0_desc": "Caricamento colonnare zero-copy dall'Arena 0 allineata a 64 byte con ReadLease condiviso (0b01) alla versione 1.",

@@ -63,7 +63,7 @@
 	"wb_field_label": "Campo",
 	"wb_type_label": "Tipo",
 	"wb_node_label": "Nó",
-	"wb_rls_title": "Visão de Montagem Simbólica (src/main.rul — 208 B em .rl)",
+	"wb_rul_title": "Visão de Montagem Simbólica (src/main.rul — 208 B em .rl)",
 	"wb_trace_title": "Rastreador de Execução Caixa-Branca (rul trace — 7 Nós SSA)",
 	"wb_trace_hint": "Clique em qualquer linha para sincronizar o quadro binário de 16 bytes e a montagem",
 	"node_0_desc": "Carregamento colunar zero-copy da Arena 0 alinhada a 64 bytes com ReadLease compartilhado (0b01) na versão 1.",

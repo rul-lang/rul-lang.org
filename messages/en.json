@@ -63,7 +63,7 @@
 	"wb_field_label": "Field",
 	"wb_type_label": "Type",
 	"wb_node_label": "Node",
-	"wb_rls_title": "Symbolic Assembly View (src/main.rul — 208 B in .rl)",
+	"wb_rul_title": "Symbolic Assembly View (src/main.rul — 208 B in .rl)",
 	"wb_trace_title": "White-Box Execution Tracer (rul trace — 7 SSA Nodes)",
 	"wb_trace_hint": "Click any row to synchronize 16-byte binary frame & assembly",
 	"node_0_desc": "Zero-copy columnar load from 64-byte-aligned Arena 0 holding a shared ReadLease (0b01) at version 1.",
