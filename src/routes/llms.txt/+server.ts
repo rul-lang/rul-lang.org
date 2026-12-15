@@ -49,7 +49,7 @@ Wire \`rul-mcp\` into Claude Code, Cursor, Codex, or Antigravity via \`.mcp.json
 \`\`\`
 
 Available MCP Tools:
-1. \`rul_assemble_and_verify\`: Assemble \`.rls\` -> 128-bit \`.rl\` binary and run single-pass \`O(N)\` verifier.
+1. \`rul_assemble_and_verify\`: Assemble \`.rul\` -> 128-bit \`.rl\` binary and run single-pass \`O(N)\` verifier.
 2. \`rul_test_differential\`: Differential execution across Tier 0 (Oracle), Tier 1 (Stencil), and Tier 2 (L1 Fused).
 3. \`rul_autotune_schedule\`: Sweep 1-byte \`ScheduleHint\` (\`0x10 AutoL1Tile\`, \`0x11 SimdStream\`, \`0x12 MultiCore\`) and select optimal schedule.
 4. \`rul_compile_standalone\`: Emit zero-dependency Linux \`x86_64\` AVX2 \`ELF64\` executable in microseconds.
@@ -58,7 +58,7 @@ Available MCP Tools:
 
 ## Primary Documentation & Context Endpoints
 
-- [Complete 1-Shot AI Agent Specification (/llms-full.txt)](${SITE_META.canonicalBase}/llms-full.txt): Full 16-byte \`NodeFrame\` bit layout, all 29 opcodes (\`0x01\`–\`0x40\`), \`.rls\` grammar, \`O(N)\` verifier invariants, and benchmarks.
+- [Complete 1-Shot AI Agent Specification (/llms-full.txt)](${SITE_META.canonicalBase}/llms-full.txt): Full 16-byte \`NodeFrame\` bit layout, all 29 opcodes (\`0x01\`–\`0x40\`), \`.rul\` grammar, \`O(N)\` verifier invariants, and benchmarks.
 - [Binary Specification v0.4 (/spec)](${SITE_META.canonicalBase}/spec): \`RulHeader\`, \`ArenaDescriptor\`, \`ProofEntry\`, and \`NodeFrame\` reference.
 - [Technical Whitepaper & Prior Art (/whitepaper)](${SITE_META.canonicalBase}/whitepaper): Empirical evaluation, Zenodo DOI citation, and SHA-256 Prior Art manifest.
 - [Roadmap to v1.0 (/roadmap)](${SITE_META.canonicalBase}/roadmap): Four-milestone expansion from columnar compute engine (\`v0.4\`) to general-purpose systems language replacing Rust and Go (\`v1.0\`).

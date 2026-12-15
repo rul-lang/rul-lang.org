@@ -9,7 +9,7 @@
 </script>
 
 <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
-	<!-- Left: Interactive Symbolic Assembly View (.rls) (5 cols) -->
+	<!-- Left: Interactive Symbolic Assembly View (.rul) (5 cols) -->
 	<div class="flex flex-col rounded-2xl border border-subtle bg-surface-1 p-4 sm:p-5 lg:col-span-5">
 		<div class="mb-3 flex items-center justify-between border-b border-grid pb-2.5">
 			<span class="font-binary text-xs font-bold text-fg-primary">

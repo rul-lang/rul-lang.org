@@ -22,8 +22,8 @@ $ rul trace   # ✓ White-Box Inspector: #0..#6 (NaN/Inf = 0)`
 		cli: {
 			title: m.term_tab_cli(),
 			copyText: 'rul check && rul build && rul autotune && rul-bench',
-			cmd: `$ rul build      # Assemble src/main.rls -> build/main.rl (208B) + ELF64 (817B)
-$ rul decompile  # Lossless decompilation: build/main.rl -> readable .rls
+			cmd: `$ rul build      # Assemble src/main.rul -> build/main.rl (208B) + ELF64 (817B)
+$ rul decompile  # Lossless decompilation: build/main.rl -> readable .rul
 $ rul autotune   # Sweep 1-byte ScheduleHint (0x10..0x12) -> 51.53 GB/s
 $ rul-bench      # Run 10-pipeline differential & AOT benchmark suite`
 		},

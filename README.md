@@ -11,7 +11,7 @@ Official documentation portal, interactive 16-byte (`128-bit`) binary `NodeFrame
 
 ## Architecture & Highlights
 
-- **Interactive 128-Bit Workbench**: Inspect all 16 bytes of a `.rl` `NodeFrame` instruction (`Algorithm + Schedule + Proof`), symbolic `.rls` assembly, and `rul trace` white-box telemetry.
+- **Interactive 128-Bit Workbench**: Inspect all 16 bytes of a `.rl` `NodeFrame` instruction (`Algorithm + Schedule + Proof`), symbolic `.rul` assembly, and `rul trace` white-box telemetry.
 - **1-Byte Schedule Mutation Lab**: Explore how mutating Byte 2 (`schedule_hint`: `0x10 AutoL1Tile`, `0x11 SimdStream`, `0x12 MultiCore`, `ZoneMap`) accelerates an 80 MB (`10,000,000 f64`) pipeline to **51.53 GB/s** (`4.72x` faster than hand-written C).
 - **12 Global Languages (i18n)**: Prerendered static routes across English (`en` default), Vietnamese (`vi`), Simplified Chinese (`zh`), Japanese (`ja`), Korean (`ko`), Russian (`ru`), German (`de`), French (`fr`), Spanish (`es`), Portuguese (`pt`), Italian (`it`), and Dutch (`nl`) powered by `@inlang/paraglide-js`.
 - **AI Agent & Answer Engine Optimization (AEO)**:

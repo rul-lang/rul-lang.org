@@ -15,7 +15,7 @@
   "tools": [
     {
       "name": "rul_assemble_and_verify",
-      "description": "Assembles symbolic .rls instructions into a 128-bit binary .rl image and runs the single-pass O(N) linear static verifier (~5.8 ns/instruction)."
+      "description": "Assembles symbolic .rul instructions into a 128-bit binary .rl image and runs the single-pass O(N) linear static verifier (~5.8 ns/instruction)."
     },
     {
       "name": "rul_test_differential",

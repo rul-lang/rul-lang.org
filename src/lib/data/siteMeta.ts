@@ -46,12 +46,12 @@ export const ROADMAP_MILESTONES: MilestoneSpec[] = [
 		summaryVi: 'Chứng minh thực nghiệm khung lệnh nhị phân 16-byte, bộ kiểm chứng O(N) 1 lượt (~5.8 ns/node), engine 3 tầng, máy chủ rul-mcp và trình biên dịch mã máy Linux ELF64 không cần LLVM (~6.4 µs).',
 		bulletsEn: [
 			'64-byte RulHeader, 16-byte ArenaDescriptor, 16-byte ProofEntry, and 16-byte NodeFrame across 29 opcodes.',
-			'Lossless .rls <-> .rl symbolic assembler, standalone rul CLI, rul-bench, and 6-tool rul-mcp server.',
+			'Lossless .rul <-> .rl symbolic assembler, standalone rul CLI, rul-bench, and 6-tool rul-mcp server.',
 			'Linear-scan YMM register allocator (ymm2..ymm13) achieving 51.53 GB/s (4.72x over C) on 80 MB arrays.'
 		],
 		bulletsVi: [
 			'RulHeader 64-byte, ArenaDescriptor 16-byte, ProofEntry 16-byte và NodeFrame 16-byte với 29 opcode.',
-			'Bộ dịch hai chiều không suy hao .rls <-> .rl, công cụ dòng lệnh rul, rul-bench và máy chủ rul-mcp 6 công cụ.',
+			'Bộ dịch hai chiều không suy hao .rul <-> .rl, công cụ dòng lệnh rul, rul-bench và máy chủ rul-mcp 6 công cụ.',
 			'Bộ cấp phát thanh ghi YMM quét tuyến tính (ymm2..ymm13) đạt băng thông 51.53 GB/s (nhanh hơn C 4.72 lần).'
 		]
 	},
@@ -160,8 +160,8 @@ export const AEO_FAQS: FaqItem[] = [
 		id: 'why-not-black-box',
 		questionEn: 'If humans do not write .rl binary files by hand, how do engineering teams debug and maintain Rul systems?',
 		questionVi: 'Nếu con người không tự gõ mã nhị phân .rl, đội ngũ kỹ sư kiểm soát, debug và bảo trì hệ thống Rul bằng cách nào?',
-		answerEn: 'Humans stay 100% in control without typing binary — just as doctors read X-rays without drawing them by hand: (1) Humans set the rules up front — engineers define data schemas (ArenaDescriptor), hardware permission switches (64-bit CapabilityMask), and acceptance checks (AssertContract), while AI regenerates the verified .rl binary in microseconds; (2) Instant readable text via `rul decompile` converts any .rl file back into symbolic .rls assembly; (3) X-ray inspection via `rul trace` prints the exact min, max, sum, NaN/Inf count, and sample[0..4] values at every instruction step.',
-		answerVi: 'Con người nắm 100% quyền kiểm soát mà không cần tự gõ nhị phân — giống như bác sĩ đọc phim X-quang mà không cần tự vẽ bằng tay: (1) Con người đặt luật ở đầu vào — kỹ sư thiết lập khung dữ liệu (ArenaDescriptor), công tắc quyền phần cứng (CapabilityMask 64-bit) và điều kiện nghiệm thu (AssertContract), còn AI đúc lại file .rl chỉ trong vài micro-giây; (2) Xem lại dạng chữ tức thì qua lệnh `rul decompile` chuyển file .rl sang mã .rls dễ đọc; (3) Chụp X-quang từng bước qua lệnh `rul trace` in rõ giá trị nhỏ nhất, lớn nhất, tổng, số lỗi NaN/Inf và 4 phần tử mẫu tại mọi bước lệnh.'
+		answerEn: 'Humans stay 100% in control without typing binary — just as doctors read X-rays without drawing them by hand: (1) Humans set the rules up front — engineers define data schemas (ArenaDescriptor), hardware permission switches (64-bit CapabilityMask), and acceptance checks (AssertContract), while AI regenerates the verified .rl binary in microseconds; (2) Instant readable text via `rul decompile` converts any .rl file back into symbolic .rul assembly; (3) X-ray inspection via `rul trace` prints the exact min, max, sum, NaN/Inf count, and sample[0..4] values at every instruction step.',
+		answerVi: 'Con người nắm 100% quyền kiểm soát mà không cần tự gõ nhị phân — giống như bác sĩ đọc phim X-quang mà không cần tự vẽ bằng tay: (1) Con người đặt luật ở đầu vào — kỹ sư thiết lập khung dữ liệu (ArenaDescriptor), công tắc quyền phần cứng (CapabilityMask 64-bit) và điều kiện nghiệm thu (AssertContract), còn AI đúc lại file .rl chỉ trong vài micro-giây; (2) Xem lại dạng chữ tức thì qua lệnh `rul decompile` chuyển file .rl sang mã .rul dễ đọc; (3) Chụp X-quang từng bước qua lệnh `rul trace` in rõ giá trị nhỏ nhất, lớn nhất, tổng, số lỗi NaN/Inf và 4 phần tử mẫu tại mọi bước lệnh.'
 	},
 	{
 		id: 'why-written-in-rust',

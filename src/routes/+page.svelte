@@ -30,7 +30,7 @@
 <!-- S2: 4-Cell Cache-Aligned Telemetry Strip -->
 <TelemetryStrip />
 
-<!-- S3: The 20% Focal Interactive 128-Bit Workbench (NodeFrame + .rls + rul trace) -->
+<!-- S3: The 20% Focal Interactive 128-Bit Workbench (NodeFrame + .rul + rul trace) -->
 <SectionFrame id="workbench" hexOffset="0x80" tag={m.wb_section_tag()} lane="algorithm">
 	<div class="mb-6 max-w-3xl">
 		<h2 class="text-2xl font-black tracking-tight text-fg-primary sm:text-3xl lg:text-4xl">
