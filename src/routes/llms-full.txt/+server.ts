@@ -103,9 +103,9 @@ ${opcodeTable}
 
 ---
 
-## 3. Canonical 7-Node \`.rls\` Assembly & White-Box Trace Example
+## 3. Canonical 7-Node \`.rul\` Assembly & White-Box Trace Example
 
-### 3.1. Symbolic Assembly (\`src/main.rls\` — 208 Bytes in \`.rl\` -> 817-Byte Standalone Linux ELF64)
+### 3.1. Symbolic Assembly (\`src/main.rul\` — 208 Bytes in \`.rl\` -> 817-Byte Standalone Linux ELF64)
 \`\`\`text
 cap 0x0
 arena 0 len=4096 lane=f64x8 mut=false align=64 ver=1

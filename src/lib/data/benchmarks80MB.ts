@@ -214,8 +214,8 @@ export const MCP_TOOLS_6: McpToolSpec[] = [
 		name: 'rul_assemble_and_verify',
 		latencyBadge: '~8.8 µs + 5.8 ns/node',
 		signature: '(rls_source: string) -> VerifiedSummary + .rl hex',
-		descEn: 'Assembles symbolic .rls instructions into a 128-bit binary .rl image and runs the single-pass O(N) static verifier.',
-		descVi: 'Lắp ráp mã ký hiệu .rls thành ảnh nhị phân .rl 128-bit và chạy bộ kiểm chứng tĩnh 1 lượt O(N).'
+		descEn: 'Assembles symbolic .rul instructions into a 128-bit binary .rl image and runs the single-pass O(N) static verifier.',
+		descVi: 'Lắp ráp mã ký hiệu .rul thành ảnh nhị phân .rl 128-bit và chạy bộ kiểm chứng tĩnh 1 lượt O(N).'
 	},
 	{
 		name: 'rul_test_differential',

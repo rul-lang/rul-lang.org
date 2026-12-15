@@ -8,7 +8,7 @@ export const RLS_HEADER_LINES = [
 export const RLS_FOOTER_LINE = 'output $n6';
 
 /**
- * Canonical 7-Instruction Pipeline from src/main.rls (7 * 16B = 112B nodes + 64B header + 16B arena + 16B proof = 208B .rl)
+ * Canonical 7-Instruction Pipeline from src/main.rul (7 * 16B = 112B nodes + 64B header + 16B arena + 16B proof = 208B .rl)
  */
 export const PIPELINE_7_NODES: RulNodeSpec[] = [
 	{
