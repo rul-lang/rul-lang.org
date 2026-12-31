@@ -112,7 +112,7 @@ check_once() {
 }
 
 for i in $(seq 1 "$ATTEMPTS"); do
-  if msg="$(check_once)"; then
+  if msg="$(set -o pipefail; check_once | LC_ALL=C tr -cd '[:print:]' | tr -d '#' | cut -c1-500)"; then
     echo "$msg"
     exit 0
   fi
