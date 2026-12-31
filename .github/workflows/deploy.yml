@@ -53,3 +53,13 @@ jobs:
             --branch=main \
             --commit-hash="${{ github.sha }}" \
             --commit-dirty=true
+
+      - name: Post-deploy smoke check (rul-lang.org)
+        if: github.event_name != 'pull_request'
+        env:
+          SMOKE_URL: https://rul-lang.org/
+          SMOKE_EXPECT: 128-Bit Binary Programming Language for AI Agents
+          SMOKE_ATTEMPTS: "6"
+          SMOKE_DELAY: "10"
+          SMOKE_BUILD_VERSION: build/_app/version.json
+        run: bash scripts/post-deploy-smoke.sh
