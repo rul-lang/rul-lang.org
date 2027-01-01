@@ -32,7 +32,7 @@
 				&larr; {m.nav_home()}
 			</a>
 			<span
-				class="font-binary rounded-lg border border-lane-algorithm/40 bg-lane-algorithm/10 px-2.5 py-1 text-xs font-bold text-lane-algorithm"
+				class="font-binary max-w-full break-words rounded-lg border border-lane-algorithm/40 bg-lane-algorithm/10 px-2.5 py-1 text-xs font-bold text-lane-algorithm"
 			>
 				{badge}
 			</span>
@@ -46,13 +46,13 @@
 				href={SITE_META.doiUrl}
 				target="_blank"
 				rel="noopener noreferrer"
-				class="font-binary rounded-lg border border-subtle bg-surface-1 px-2.5 py-1 text-xs font-medium text-fg-muted hover:text-fg-primary"
+				class="font-binary max-w-full break-all rounded-lg border border-subtle bg-surface-1 px-2.5 py-1 text-xs font-medium text-fg-muted hover:text-fg-primary"
 			>
 				DOI: {SITE_META.doi}
 			</a>
 		</div>
 
-		<h1 class="max-w-4xl text-3xl font-black tracking-tight text-fg-primary sm:text-4xl lg:text-5xl">
+		<h1 class="max-w-4xl break-words text-3xl font-black tracking-tight text-fg-primary sm:text-4xl lg:text-5xl">
 			{title}
 		</h1>
 		<p class="mt-3 max-w-3xl text-base leading-relaxed text-fg-secondary">
@@ -63,7 +63,7 @@
 	<!-- 2-Column Technical Document Grid -->
 	<div class="grid grid-cols-1 lg:grid-cols-12">
 		<!-- Left Sticky Table of Contents -->
-		<aside class="border-b border-grid p-4 sm:px-8 lg:col-span-3 lg:border-r lg:border-b-0 lg:p-6">
+		<aside class="min-w-0 border-b border-grid p-4 sm:px-8 lg:col-span-3 lg:border-r lg:border-b-0 lg:p-6">
 			<div class="sticky top-22 space-y-5">
 				<div class="font-binary text-xs font-bold text-fg-muted">
 					{m.doc_sections_header()}
@@ -98,7 +98,7 @@
 		</aside>
 
 		<!-- Right Document Content -->
-		<div class="divide-y divide-grid lg:col-span-9">
+		<div class="min-w-0 divide-y divide-grid lg:col-span-9">
 			{@render children()}
 		</div>
 	</div>

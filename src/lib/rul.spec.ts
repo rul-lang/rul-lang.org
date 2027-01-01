@@ -18,7 +18,8 @@ import {
 	SCHEDULE_POLICIES,
 	STDLIB_17_MODULES
 } from './data/benchmarks80MB';
-import { RELEASES_SNAPSHOT, SITE_META } from './data/siteMeta';
+import { RELEASE_META, SITE_META } from './data/siteMeta';
+import releasesSnapshot from './data/releases.generated.json';
 import { workbench } from './state/workbench.svelte';
 import {
 	isSafeGithubAssetUrl,
@@ -157,10 +158,56 @@ describe('Rul (.rl) Spec, Ecosystem & Website Invariants', () => {
 		}
 	});
 
-	it('loads release metadata dynamically from releases.generated.json and preserves DOI & Discord', () => {
-		expect(RELEASES_SNAPSHOT.releases.length).toBeGreaterThanOrEqual(10);
-		expect(SITE_META.defaultVersion).toBe(RELEASES_SNAPSHOT.latestVersion);
-		expect(SITE_META.defaultTag).toBe(RELEASES_SNAPSHOT.latestTag);
+	it('has zero untranslated English prose strings across all 11 non-English catalogs', () => {
+		// Purely technical strings (language names / numeric footprints / CLI commands) allowed to match en.json verbatim.
+		const TECHNICAL_IDENTICAL_ALLOWLIST = new Set([
+			'cmp_title',
+			'cmp_6_c',
+			'cmp_6_go',
+			'cmp_6_rust',
+			'ms_1_b1'
+		]);
+
+		const englishProseWords =
+			/\b(the|with|without|before|across|every|which|that|this|from|does|their|into|through|between|where|when|how|what|there|these|those|other|about|under|after|build|runs|reads|writes|checks|returns|verifies|compares|enforces|validates|guarantees|eliminates|prevents)\b/gi;
+
+		const enKeys = Object.keys(enMessages).filter((k) => k !== '$schema');
+
+		for (const [localeCode, catalog] of Object.entries(ALL_CATALOGS)) {
+			if (localeCode === 'en') continue;
+
+			for (const key of enKeys) {
+				if (TECHNICAL_IDENTICAL_ALLOWLIST.has(key)) continue;
+
+				const enVal = ALL_CATALOGS.en[key];
+				const locVal = catalog[key];
+				const enWordCount = (enVal.match(/[A-Za-z]{2,}/g) ?? []).length;
+
+				if (enWordCount >= 4) {
+					expect(
+						locVal,
+						`Locale ${localeCode}.${key} is identical to en.json (untranslated English prose)`
+					).not.toBe(enVal);
+				}
+
+				const enStopHits = new Set(
+					(locVal.match(englishProseWords) ?? []).map((w) => w.toLowerCase())
+				);
+				expect(
+					enStopHits.size,
+					`Locale ${localeCode}.${key} still contains English prose (${[...enStopHits].join(', ')}): "${locVal}"`
+				).toBeLessThan(3);
+			}
+		}
+	});
+
+	it('loads lightweight release metadata from release-meta.generated.json in sync with releases.generated.json', () => {
+		expect(releasesSnapshot.releases.length).toBeGreaterThanOrEqual(10);
+		expect(RELEASE_META.releaseCount).toBe(releasesSnapshot.releases.length);
+		expect(RELEASE_META.latestVersion).toBe(releasesSnapshot.latestVersion);
+		expect(RELEASE_META.latestTag).toBe(releasesSnapshot.latestTag);
+		expect(SITE_META.defaultVersion).toBe(RELEASE_META.latestVersion);
+		expect(SITE_META.defaultTag).toBe(RELEASE_META.latestTag);
 		expect(SITE_META.cargoInstallCommand).toBe('cargo install rul');
 		expect(SITE_META.cratesIoUrl).toBe('https://crates.io/crates/rul');
 		expect(SITE_META.rulExtRepo).toBe('https://github.com/rul-lang/rul-ext');

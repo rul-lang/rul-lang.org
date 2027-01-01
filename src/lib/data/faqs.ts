@@ -10,7 +10,8 @@ export function getFaqs(version: string, locale?: 'en') {
 		{ id: 'memory-safety-sandbox', question: m.faq_3_q({}, options), answer: m.faq_3_a({}, options) },
 		{ id: 'ai-and-human-audit', question: m.faq_4_q({}, options), answer: m.faq_4_a(params, options) },
 		{ id: 'platforms-ffi-stdlib', question: m.faq_5_q(params, options), answer: m.faq_5_a(params, options) },
-		{ id: 'why-bootstrap-rust', question: m.faq_6_q({}, options), answer: m.faq_6_a(params, options) }
+		{ id: 'why-bootstrap-rust', question: m.faq_6_q({}, options), answer: m.faq_6_a(params, options) },
+		{ id: 'limitations', question: m.faq_7_q({}, options), answer: m.faq_7_a({}, options) }
 	];
 }
 

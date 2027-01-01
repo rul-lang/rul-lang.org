@@ -109,7 +109,7 @@
 
 		<!-- Provenance Caveat & Horner-50 Note -->
 		<div class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
-			<div class="rounded-lg border border-grid bg-canvas p-3.5 text-xs leading-relaxed text-fg-muted">
+			<div class="min-w-0 rounded-lg border border-grid bg-canvas p-3.5 text-xs leading-relaxed text-fg-muted">
 				<strong class="font-binary text-fg-primary">* Provenance (docs/BENCHMARKS.md):</strong>
 				{m.bench_provenance_note()}
 				<a
@@ -121,7 +121,7 @@
 					docs/BENCHMARKS.md ↗
 				</a>
 			</div>
-			<div class="rounded-lg border border-grid bg-canvas p-3.5 text-xs leading-relaxed text-fg-secondary">
+			<div class="min-w-0 rounded-lg border border-grid bg-canvas p-3.5 text-xs leading-relaxed text-fg-secondary">
 				<div class="font-binary font-bold text-lane-algorithm">{m.bench_horner_title()}</div>
 				<p class="mt-1">{m.bench_horner_desc()}</p>
 			</div>

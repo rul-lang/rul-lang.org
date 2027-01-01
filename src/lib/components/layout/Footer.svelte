@@ -2,13 +2,12 @@
 	import { getBibtexCitation, SITE_META } from '#lib/data/siteMeta.js';
 	import * as m from '#lib/paraglide/messages.js';
 	import { localizeHref } from '#lib/paraglide/runtime.js';
-	import { releaseStore } from '#lib/state/release.svelte.js';
 
 	let copiedBibtex = $state(false);
 
 	async function copyBibtex() {
 		try {
-			await navigator.clipboard.writeText(getBibtexCitation(releaseStore.version));
+			await navigator.clipboard.writeText(getBibtexCitation());
 			copiedBibtex = true;
 			setTimeout(() => {
 				copiedBibtex = false;

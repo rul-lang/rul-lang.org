@@ -48,10 +48,10 @@
 		</div>
 	</div>
 
-	<!-- Upcoming 3 Tracks (v1.4, v1.5, selfhost/) -->
+	<!-- Upcoming 3 Tracks (v1.4, v1.5, self-hosting) -->
 	<div class="grid grid-cols-1 gap-4 md:grid-cols-3">
 		{#each nextMilestones as ms (ms.id)}
-			<article class="flex flex-col justify-between rounded-xl border border-subtle bg-surface-1 p-5">
+			<article class="flex min-w-0 flex-col justify-between rounded-xl border border-subtle bg-surface-1 p-5">
 				<div>
 					<div class="font-binary flex items-center justify-between gap-2 text-xs font-bold">
 						<span class="rounded bg-surface-2 px-2 py-0.5 text-fg-primary">{ms.version}</span>
@@ -62,7 +62,7 @@
 				</div>
 				<ul class="mt-4 space-y-1.5 border-t border-grid pt-3 text-xs text-fg-muted">
 					{#each ms.bullets as b, i (i)}
-						<li>· {b}</li>
+						<li class="break-words">· {b}</li>
 					{/each}
 				</ul>
 			</article>

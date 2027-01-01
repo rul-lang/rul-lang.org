@@ -80,12 +80,12 @@
 	</div>
 
 	<!-- Active Instruction Summary Strip -->
-	<div class="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-grid bg-canvas px-3.5 py-2.5">
-		<div class="font-binary flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+	<div class="mb-4 flex min-w-0 flex-wrap items-center justify-between gap-2 rounded-xl border border-grid bg-canvas px-3.5 py-2.5">
+		<div class="font-binary flex min-w-0 flex-wrap items-center gap-2 text-xs sm:text-sm">
 			<span class="rounded bg-lane-algorithm/15 px-2 py-0.5 font-bold text-lane-algorithm">
 				NODE #{workbench.activeNode.idx} ({workbench.activeNode.id})
 			</span>
-			<span class="text-fg-primary font-semibold">{workbench.activeNode.rulLine}</span>
+			<span class="break-all font-semibold text-fg-primary">{workbench.activeNode.rulLine}</span>
 		</div>
 		<span class="font-binary text-xs text-fg-muted">16 BYTES = 128 BITS</span>
 	</div>
@@ -124,7 +124,7 @@
 	<!-- 8-Bit Binary Breakdown & O(N) Verifier Rule Panel -->
 	<div class="mt-5 grid grid-cols-1 gap-4 rounded-xl border border-subtle bg-canvas p-4 lg:grid-cols-12">
 		<!-- Left: 8 Individual Bit Cells (b7..b0) (5 cols) -->
-		<div class="flex flex-col justify-between lg:col-span-5">
+		<div class="flex min-w-0 flex-col justify-between lg:col-span-5">
 			<div class="mb-2 flex items-center justify-between">
 				<span class="font-binary text-xs font-bold tracking-wider text-fg-muted uppercase">
 					{m.wb_bit_inspector_title()} · BYTE {workbench.selectedByteIdx} ({workbench.activeByteMeta
@@ -156,14 +156,14 @@
 		</div>
 
 		<!-- Right: Formula & Single-Pass O(N) Verifier Invariant (7 cols) -->
-		<div class="flex flex-col justify-between border-t border-grid pt-3 lg:col-span-7 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-5">
+		<div class="flex min-w-0 flex-col justify-between border-t border-grid pt-3 lg:col-span-7 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-5">
 			<div>
 				<div class="flex flex-wrap items-center justify-between gap-2">
 					<span class="font-binary text-xs font-bold text-lane-proof uppercase">
 						✓ {m.wb_verifier_rule_label()} (~5.78 ns)
 					</span>
 					<span
-						class="font-binary rounded border border-subtle bg-surface-1 px-2 py-0.5 text-xs text-fg-secondary"
+						class="font-binary max-w-full break-words rounded border border-subtle bg-surface-1 px-2 py-0.5 text-xs text-fg-secondary"
 					>
 						{workbench.activeByteMeta.formula}
 					</span>

@@ -68,19 +68,12 @@
 					</div>
 					<h3 class="mt-3 text-base font-extrabold text-fg-primary sm:text-lg">{ms.title}</h3>
 					<p class="mt-1.5 text-sm leading-relaxed text-fg-secondary">{ms.summary}</p>
-					<ul class="mt-3 space-y-1.5 text-xs leading-relaxed text-fg-secondary sm:text-sm">
-						{#each ms.bullets as bullet, idx (idx)}
-							<li class="rounded-lg border border-grid bg-canvas px-3 py-2">
-								{bullet}
-							</li>
-						{/each}
-					</ul>
 				</article>
 			{/each}
 		</div>
 	</section>
 
-	<!-- Section 3: Upcoming (v1.4, v1.5, selfhost/) -->
+	<!-- Section 3: Upcoming (v1.4, v1.5, self-hosting) -->
 	<section id="upcoming" class="space-y-5 p-6 sm:p-8 lg:p-10">
 		<h2 class="text-2xl font-black text-fg-primary">{m.rm_s2_title()}</h2>
 
@@ -101,7 +94,7 @@
 					<p class="mt-1.5 text-sm leading-relaxed text-fg-secondary">{ms.summary}</p>
 					<ul class="mt-3 space-y-1.5 text-xs leading-relaxed text-fg-secondary sm:text-sm">
 						{#each ms.bullets as bullet, idx (idx)}
-							<li class="rounded-lg border border-grid bg-canvas px-3 py-2">
+							<li class="break-words rounded-lg border border-grid bg-canvas px-3 py-2">
 								{bullet}
 							</li>
 						{/each}

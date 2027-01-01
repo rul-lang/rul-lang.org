@@ -215,6 +215,16 @@ export interface ReleaseEntry {
 	assets: ReleaseAsset[];
 }
 
+export interface ReleaseMeta {
+	source: string;
+	generatedAt: string;
+	latestTag: string;
+	latestVersion: string;
+	latestPublishedAt: string;
+	latestUrl: string;
+	releaseCount: number;
+}
+
 export interface ReleasesSnapshot {
 	source: string;
 	generatedAt: string;

@@ -26,8 +26,8 @@ export const RUL_HEADER_64B_FIELDS: BinarySectionField[] = [
 		offset: '16..24',
 		field: 'capability_mask',
 		type: 'u64',
-		descEn: 'Least-privilege sandbox bitmask: 0x00 CAP_NONE up to 0x400 CAP_FFI (12 hardware & OS permission bits)',
-		descVi: 'Mặt nạ quyền tối thiểu: từ 0x00 CAP_NONE đến 0x400 CAP_FFI (12 bit quyền phần cứng và OS)'
+		descEn: 'Least-privilege sandbox bitmask: CAP_NONE (0) plus 11 defined bits, 0x01 to 0x400',
+		descVi: 'Mặt nạ quyền tối thiểu: CAP_NONE (0) cộng 11 bit đã định nghĩa, từ 0x01 đến 0x400'
 	},
 	{
 		offset: '24..28',
@@ -195,7 +195,7 @@ export const PROOF_RULES_14: ProofRuleSpec[] = [
 ];
 
 export const CAPABILITY_BITS_12: CapabilityBitSpec[] = [
-	{ hex: '0x000', name: 'CAP_NONE', scopeEn: 'Pure compute sandbox: zero network, zero disk, zero unbounded loops; enables StaticCostSummary.' },
+	{ hex: '0x000', name: 'CAP_NONE', scopeEn: 'Pure compute sandbox: zero network, zero disk, no unbounded loops; enables StaticCostSummary.' },
 	{ hex: '0x001', name: 'CAP_NET_RING', scopeEn: 'Hardware NIC ring output (RingEnqueue).' },
 	{ hex: '0x002', name: 'CAP_STORAGE_DMA', scopeEn: 'Direct storage DMA reservation bit.' },
 	{ hex: '0x004', name: 'CAP_GPU_DISPATCH', scopeEn: 'Heterogeneous GPU/NPU dispatch reservation bit.' },

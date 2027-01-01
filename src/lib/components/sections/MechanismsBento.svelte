@@ -19,7 +19,7 @@
 	<!-- Asymmetric 12-Col Architecture Layout (5 cols Safety + 7 cols Enterprise Runtime & Stdlib) -->
 	<div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
 		<!-- Left 5 Cols: Safety by Construction -->
-		<div class="flex flex-col justify-between rounded-xl border border-subtle bg-surface-1 p-5 sm:p-6 lg:col-span-5">
+		<div class="flex min-w-0 flex-col justify-between rounded-xl border border-subtle bg-surface-1 p-5 sm:p-6 lg:col-span-5">
 			<div>
 				<h3 class="text-lg font-extrabold text-fg-primary sm:text-xl">
 					{m.mech_safety_title()}
@@ -59,7 +59,7 @@
 		</div>
 
 		<!-- Right 7 Cols: 2 Stacked Distinct Bands (Cross-OS AOT + Stdlib/Extensions) -->
-		<div class="flex flex-col gap-6 lg:col-span-7">
+		<div class="flex min-w-0 flex-col gap-6 lg:col-span-7">
 			<!-- Band 1: 4 Native OS Targets + C-ABI Shared Libraries -->
 			<div class="rounded-xl border border-subtle bg-surface-2 p-5 sm:p-6">
 				<h3 class="text-lg font-extrabold text-fg-primary sm:text-xl">

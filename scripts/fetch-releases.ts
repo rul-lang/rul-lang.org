@@ -21,6 +21,16 @@ export interface ReleaseEntry {
 	assets: ReleaseAsset[];
 }
 
+export interface ReleaseMeta {
+	source: string;
+	generatedAt: string;
+	latestTag: string;
+	latestVersion: string;
+	latestPublishedAt: string;
+	latestUrl: string;
+	releaseCount: number;
+}
+
 export interface ReleasesSnapshot {
 	source: string;
 	generatedAt: string;
@@ -55,6 +65,19 @@ const API_URL = 'https://api.github.com/repos/rul-lang/rul/releases?per_page=30'
 const REPO_URL = 'https://github.com/rul-lang/rul';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUTPUT_PATH = resolve(__dirname, '../src/lib/data/releases.generated.json');
+const META_OUTPUT_PATH = resolve(__dirname, '../src/lib/data/release-meta.generated.json');
+
+export function buildReleaseMeta(snapshot: ReleasesSnapshot): ReleaseMeta {
+	return {
+		source: snapshot.source,
+		generatedAt: snapshot.generatedAt,
+		latestTag: snapshot.latestTag,
+		latestVersion: snapshot.latestVersion,
+		latestPublishedAt: snapshot.latestPublishedAt,
+		latestUrl: snapshot.latestUrl,
+		releaseCount: snapshot.releases.length
+	};
+}
 
 function isValidGithubUrl(raw: unknown): raw is string {
 	if (typeof raw !== 'string') return false;
@@ -181,14 +204,19 @@ async function fetchReleases(): Promise<void> {
 			releases
 		};
 
+		const meta = buildReleaseMeta(snapshot);
+
 		mkdirSync(dirname(OUTPUT_PATH), { recursive: true });
 		writeFileSync(OUTPUT_PATH, `${JSON.stringify(snapshot, null, 2)}\n`, 'utf8');
+		writeFileSync(META_OUTPUT_PATH, `${JSON.stringify(meta, null, 2)}\n`, 'utf8');
 		console.log(
-			`[fetch-releases] Synced ${releases.length} releases (latest: ${latestTag}, ${latestPublishedAt}) -> ${OUTPUT_PATH}`
+			`[fetch-releases] Synced ${releases.length} releases (latest: ${latestTag}, ${latestPublishedAt}) -> ${OUTPUT_PATH} & ${META_OUTPUT_PATH}`
 		);
 	} catch (err) {
 		const existing = canUseSnapshot(process.env) ? readExistingSnapshot() : null;
 		if (existing) {
+			mkdirSync(dirname(META_OUTPUT_PATH), { recursive: true });
+			writeFileSync(META_OUTPUT_PATH, `${JSON.stringify(buildReleaseMeta(existing), null, 2)}\n`, 'utf8');
 			console.warn(
 				`[fetch-releases] Warning: live sync failed (${err instanceof Error ? err.message : String(err)}). Using committed snapshot (${existing.latestTag}, ${existing.releases.length} releases).`
 			);

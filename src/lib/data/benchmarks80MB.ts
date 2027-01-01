@@ -324,9 +324,9 @@ export const COMPARISON_MATRIX: ComparisonRow[] = [
 		dimensionVi: 'Tốc độ biên dịch (cả dịch vụ)',
 		cLang: '~10.2 s (-O3 -flto)',
 		goLang: '~13.1 s (gc)',
-		rustLang: '~16.3 s (rustc + LLVM)',
-		rulLangEn: '74 ms native AOT (0 LLVM; ~6.4 us micro-kernels)',
-		rulLangVi: '74 ms native AOT (0 LLVM; ~6.4 us nhân nhỏ)'
+		rustLang: '~16.3 s (rustc + LLVM, with crate download)',
+		rulLangEn: '74 ms (timed alone)',
+		rulLangVi: '74 ms (đo riêng)'
 	},
 	{
 		dimensionEn: 'Memory Safety',
@@ -334,8 +334,8 @@ export const COMPARISON_MATRIX: ComparisonRow[] = [
 		cLang: 'Manual (UB / UAF risk)',
 		goLang: 'Tracing GC pauses',
 		rustLang: 'Borrow checker + unsafe crates',
-		rulLangEn: 'Single-pass O(N) linear regions + 9 Kani proofs (0 GC, 0 unsafe)',
-		rulLangVi: 'Region tuyến tính O(N) + 9 chứng minh Kani (0 GC, 0 unsafe)'
+		rulLangEn: 'Linear regions, checked in O(N); no GC',
+		rulLangVi: 'Region tuyến tính kiểm trong O(N); không GC'
 	},
 	{
 		dimensionEn: 'Sandbox Capabilities',
@@ -343,8 +343,8 @@ export const COMPARISON_MATRIX: ComparisonRow[] = [
 		cLang: 'Full OS process',
 		goLang: 'Full OS process',
 		rustLang: 'Full OS process',
-		rulLangEn: '64-bit header CapabilityMask (CAP_NONE proves 0 net/disk/loops)',
-		rulLangVi: 'Header CapabilityMask 64-bit (CAP_NONE: 0 mạng/đĩa/vòng lặp vô hạn)'
+		rulLangEn: '64-bit CapabilityMask (CAP_NONE: no net, no disk, no unbounded loops)',
+		rulLangVi: 'CapabilityMask 64-bit (CAP_NONE: không mạng, không đĩa, không vòng lặp không giới hạn)'
 	},
 	{
 		dimensionEn: 'Targets & Interop',
@@ -352,8 +352,8 @@ export const COMPARISON_MATRIX: ComparisonRow[] = [
 		cLang: 'Native + C ABI',
 		goLang: 'Native + cgo',
 		rustLang: 'LLVM targets + C ABI',
-		rulLangEn: '4 OS native AOT (Linux/macOS/Win) + wasm32 + .so/.dylib/.dll + .h',
-		rulLangVi: '4 OS native AOT (Linux/macOS/Win) + wasm32 + .so/.dylib/.dll + .h'
+		rulLangEn: '4 native targets + wasm32 library + C-ABI .so/.dylib/.dll',
+		rulLangVi: '4 native targets + wasm32 library + C-ABI .so/.dylib/.dll'
 	},
 	{
 		dimensionEn: 'Peak Service Footprint',
@@ -370,8 +370,8 @@ export const COMPARISON_MATRIX: ComparisonRow[] = [
 		cLang: 'External linters',
 		goLang: 'gopls / CLI',
 		rustLang: 'rust-analyzer / CLI',
-		rulLangEn: 'Built-in rul-mcp (12 tools, 20 resources, pass@1 96%)',
-		rulLangVi: 'Tích hợp rul-mcp (12 công cụ, 20 tài nguyên, pass@1 96%)'
+		rulLangEn: 'Built-in rul-mcp',
+		rulLangVi: 'Tích hợp rul-mcp'
 	}
 ];
 
@@ -468,7 +468,7 @@ export const MCP_TOOLS_12: McpToolSpec[] = [
 		name: 'rul_compile_standalone',
 		readOnlyHint: false,
 		group: 'execute',
-		latencyBadge: '4 OS Native AOT',
+		latencyBadge: '4 native targets',
 		signature: '(rl_path | rul_path, target?, shared?, header_path?, optimize?) -> Binary',
 		descEn: 'Compiles standalone executables or trap-isolated C-ABI shared libraries (.so/.dylib/.dll + .h) for Linux, macOS, and Windows.',
 		descVi: 'Biên dịch tệp chạy độc lập hoặc thư viện C-ABI cô lập bẫy (.so/.dylib/.dll + .h) cho Linux, macOS và Windows.'

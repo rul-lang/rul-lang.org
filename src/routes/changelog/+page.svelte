@@ -1,25 +1,38 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import SafeReleaseBody from '#lib/components/changelog/SafeReleaseBody.svelte';
 	import SeoHead from '#lib/components/seo/SeoHead.svelte';
+	import releasesSnapshotRaw from '#lib/data/releases.generated.json';
 	import { SITE_META } from '#lib/data/siteMeta.js';
 	import * as m from '#lib/paraglide/messages.js';
 	import { getLocale, localizeHref } from '#lib/paraglide/runtime.js';
 	import { releaseStore } from '#lib/state/release.svelte.js';
+	import type { ReleasesSnapshot } from '#lib/types/rul.js';
 	import { isSafeGithubAssetUrl } from '#lib/utils/safeReleaseMarkdown.js';
 
 	type FilterMode = 'all' | 'stable' | 'prerelease';
 
+	const staticSnapshot = releasesSnapshotRaw as ReleasesSnapshot;
 	const locale = $derived(getLocale());
 	let filterMode = $state<FilterMode>('all');
 
-	const totalCount = $derived(releaseStore.releases.length);
-	const stableCount = $derived(releaseStore.releases.filter((r) => !r.prerelease).length);
-	const prereleaseCount = $derived(releaseStore.releases.filter((r) => r.prerelease).length);
+	const activeReleases = $derived(
+		releaseStore.releases.length > 0 ? releaseStore.releases : staticSnapshot.releases
+	);
+
+	const totalCount = $derived(activeReleases.length);
+	const stableCount = $derived(activeReleases.filter((r) => !r.prerelease).length);
+	const prereleaseCount = $derived(activeReleases.filter((r) => r.prerelease).length);
 
 	const visibleReleases = $derived.by(() => {
-		if (filterMode === 'stable') return releaseStore.releases.filter((r) => !r.prerelease);
-		if (filterMode === 'prerelease') return releaseStore.releases.filter((r) => r.prerelease);
-		return releaseStore.releases;
+		if (filterMode === 'stable') return activeReleases.filter((r) => !r.prerelease);
+		if (filterMode === 'prerelease') return activeReleases.filter((r) => r.prerelease);
+		return activeReleases;
+	});
+
+	onMount(() => {
+		releaseStore.seedStaticReleases(staticSnapshot.releases, staticSnapshot.generatedAt);
+		releaseStore.initReleaseFetch();
 	});
 
 	function formatBytes(bytes: number): string {

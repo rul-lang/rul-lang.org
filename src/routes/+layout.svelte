@@ -6,7 +6,6 @@
 	import Footer from '#lib/components/layout/Footer.svelte';
 	import Navbar from '#lib/components/layout/Navbar.svelte';
 	import { locales, localizeHref } from '#lib/paraglide/runtime.js';
-	import { releaseStore } from '#lib/state/release.svelte.js';
 	import { workbench } from '#lib/state/workbench.svelte.js';
 	import type { LayoutProps } from './$types';
 	import './layout.css';
@@ -15,7 +14,6 @@
 
 	onMount(() => {
 		workbench.initTheme();
-		releaseStore.initReleaseFetch();
 	});
 </script>
 

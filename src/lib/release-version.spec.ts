@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
 // Simulate the next release: everything that names "the current version" has to follow the data.
-vi.mock('./data/releases.generated.json', async (importOriginal) => {
+vi.mock('./data/release-meta.generated.json', async (importOriginal) => {
 	const original = await importOriginal<{ default: Record<string, unknown> }>();
 	return {
 		default: {
@@ -49,7 +49,7 @@ describe('a newer release needs no manual edit', () => {
 
 	it('has no current version typed into any message', () => {
 		// Keys that name the release a fix or measurement belongs to.
-		const historical = new Set(['bench_provenance_note']);
+		const historical = new Set(['bench_provenance_note', 'faq_7_a']);
 		expect(Object.keys(catalogs)).toHaveLength(12);
 		for (const [file, catalog] of Object.entries(catalogs)) {
 			for (const [key, value] of Object.entries(catalog)) {

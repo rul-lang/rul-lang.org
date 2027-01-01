@@ -1,7 +1,7 @@
-import releasesSnapshotRaw from './releases.generated.json';
-import type { MilestoneSpec, PriorArtEntry, ReleasesSnapshot } from '#lib/types/rul.js';
+import releaseMetaRaw from './release-meta.generated.json';
+import type { MilestoneSpec, PriorArtEntry, ReleaseMeta } from '#lib/types/rul.js';
 
-export const RELEASES_SNAPSHOT = releasesSnapshotRaw as ReleasesSnapshot;
+export const RELEASE_META = releaseMetaRaw as ReleaseMeta;
 
 export const SITE_META = {
 	name: 'Rul (.rl)',
@@ -17,10 +17,10 @@ export const SITE_META = {
 	githubReleasesApi: 'https://api.github.com/repos/rul-lang/rul/releases/latest',
 	githubReleasesListApi: 'https://api.github.com/repos/rul-lang/rul/releases?per_page=30',
 	githubTagsApi: 'https://api.github.com/repos/rul-lang/rul/tags?per_page=1',
-	defaultVersion: RELEASES_SNAPSHOT.latestVersion,
-	defaultTag: RELEASES_SNAPSHOT.latestTag,
-	defaultPublishedAt: RELEASES_SNAPSHOT.latestPublishedAt,
-	defaultReleaseUrl: RELEASES_SNAPSHOT.latestUrl,
+	defaultVersion: RELEASE_META.latestVersion,
+	defaultTag: RELEASE_META.latestTag,
+	defaultPublishedAt: RELEASE_META.latestPublishedAt,
+	defaultReleaseUrl: RELEASE_META.latestUrl,
 	doi: '10.5281/zenodo.23722094',
 	doiUrl: 'https://doi.org/10.5281/zenodo.23722094',
 	organizationName: 'Rul Core Architecture Team',
@@ -30,14 +30,15 @@ export const SITE_META = {
 	cargoInstallCommand: 'cargo install rul'
 } as const;
 
-export function getBibtexCitation(version: string = SITE_META.defaultVersion): string {
+/** The DOI below archives v0.1.0, so the cited version never follows the latest release. */
+export function getBibtexCitation(): string {
 	return `@software{rul_2026_spec,
   author       = {Rul Core Architecture Team},
   title        = {{Rul (.rl): A 128-Bit Schedule- and Proof-Carrying Binary SSA-DAG Programming Language and Execution Engine for Autonomous AI Agents}},
   month        = oct,
   year         = 2026,
   publisher    = {Zenodo},
-  version      = {${version}},
+  version      = {0.1.0},
   doi          = {10.5281/zenodo.23722094},
   url          = {https://doi.org/10.5281/zenodo.23722094}
 }`;
@@ -140,12 +141,12 @@ export const ROADMAP_MILESTONES: MilestoneSpec[] = [
 		summaryVi: 'Phát hành luồng worker 1:1 không dùng chung bộ nhớ CAP_TASK, kênh MPMC chuyển Region tuyến tính, eventfd, SO_REUSEPORT và stdlib/http.rul.',
 		bulletsEn: [
 			'Zero-copy linear Region ownership transfer (Owned -> Moved -> Owned) prevents data races statically.',
-			'Standalone 63 KiB ELF64 HTTP/1.1 KV server compiles in < 1 ms and passes Tier 0 == AOT == rustc -O.',
+			'Standalone 63.2 kB ELF64 HTTP/1.1 KV server compiles in < 1 ms and passes Tier 0 == AOT == rustc -O.',
 			'Beats Go net/http (1.32x-2.84x RPS) and Rust axum (1.42x-2.30x RPS) on 4-worker keep-alive KV.'
 		],
 		bulletsVi: [
 			'Chuyển giao sở hữu Region tuyến tính zero-copy (Owned -> Moved -> Owned) chặn data race lúc biên dịch.',
-			'Máy chủ HTTP/1.1 KV độc lập 63 KiB biên dịch < 1 ms, khớp tuyệt đối Tier 0 == AOT == rustc -O.',
+			'Máy chủ HTTP/1.1 KV độc lập 63.2 kB biên dịch < 1 ms, khớp tuyệt đối Tier 0 == AOT == rustc -O.',
 			'Vượt Go net/http (1.32x-2.84x RPS) và Rust axum (1.42x-2.30x RPS) trên bài đo KV 4 worker.'
 		]
 	},
@@ -160,14 +161,14 @@ export const ROADMAP_MILESTONES: MilestoneSpec[] = [
 		summaryEn: 'Completed the 105-opcode ISA with CAP_FFI (FfiBuf/FfiCall), dynamic ELF64 emission, RUL-E001..E088 JSON repair hints, and stdlib/sqlite.rul.',
 		summaryVi: 'Hoàn tất tập lệnh 105 opcode với CAP_FFI (FfiBuf/FfiCall), phát sinh ELF64 động, chẩn đoán JSON RUL-E001..E088 và stdlib/sqlite.rul.',
 		bulletsEn: [
-			'Persistent 61.8 KiB HTTP/1.1 + SQLite + OpenSSL SHA-256 ledger service at least-privilege cap 0x548.',
+			'Persistent 61.8 kB HTTP/1.1 + SQLite + OpenSSL SHA-256 ledger service at least-privilege cap 0x548.',
 			'Exhaustive machine-actionable repair hints across rul check --json and rul_diagnose_and_repair_hint.',
-			'Rul-50 LLM synthesis benchmark reached pass@1 = 96.0% (48/50) and pass@2 = 98.0% (49/50).'
+			'Rul-50 LLM synthesis benchmark reached pass@1 = 96.0% (48/50) and pass@2 = 98.0% (49/50) in a live LLM run at v0.9.0.'
 		],
 		bulletsVi: [
-			'Dịch vụ HTTP/1.1 + SQLite + OpenSSL SHA-256 độc lập 61.8 KiB ở mức quyền tối thiểu cap 0x548.',
+			'Dịch vụ HTTP/1.1 + SQLite + OpenSSL SHA-256 độc lập 61.8 kB ở mức quyền tối thiểu cap 0x548.',
 			'Gợi ý sửa lỗi tự động đầy đủ qua rul check --json và công cụ MCP rul_diagnose_and_repair_hint.',
-			'Bộ đo sinh mã Rul-50 đạt pass@1 = 96.0% (48/50) và pass@2 = 98.0% (49/50).'
+			'Bộ đo sinh mã Rul-50 đạt pass@1 = 96.0% (48/50) và pass@2 = 98.0% (49/50) trong lượt chạy LLM thật ở v0.9.0.'
 		]
 	},
 	{
@@ -237,8 +238,8 @@ export const ROADMAP_MILESTONES: MilestoneSpec[] = [
 		id: 'shipped-v1.3',
 		version: 'v1.3.x',
 		status: 'shipped',
-		timeframeEn: 'Milestone 9 · Latest Release (2027-01-01)',
-		timeframeVi: 'Cột mốc 9 · Phiên bản mới nhất (2027-01-01)',
+		timeframeEn: 'Milestone 9 · Shipped',
+		timeframeVi: 'Cột mốc 9 · Đã phát hành',
 		titleEn: 'Compact .rul, SSA Optimizer, io_uring, --target-cpu=native & crates.io',
 		titleVi: 'Compact .rul, bộ tối ưu SSA, io_uring, --target-cpu=native & crates.io',
 		summaryEn: 'Shipped Compact .rul (68%-85% fewer tokens), O(N) optimizer, Linux io_uring, SHA-NI/ARMv8 Crypto lowering, VerifiedProgram, 17 stdlib, 12 MCP tools, and crates.io.',
@@ -279,42 +280,42 @@ export const ROADMAP_MILESTONES: MilestoneSpec[] = [
 		id: 'next-v1.5',
 		version: 'v1.5',
 		status: 'planned',
-		timeframeEn: 'Planned · Issues #147 & #156',
-		timeframeVi: 'Theo lộ trình · Issue #147 & #156',
-		titleEn: 'POPCNT / Bit-Plane Primitives & Baseline AVX/AVX2 Runtime Checks',
-		titleVi: 'Lệnh POPCNT / bit-plane & kiểm tra AVX/AVX2 lúc chạy ở baseline',
-		summaryEn: 'Extend bit-level throughput for compressed analytics (#147) and complete baseline x86_64 portability on pre-AVX2 CPUs (#156).',
-		summaryVi: 'Mở rộng xử lý mức bit cho phân tích cột nén (#147) và hoàn thiện tương thích x86_64 baseline trên CPU chưa có AVX2 (#156).',
+		timeframeEn: 'Planned · Issue #147',
+		timeframeVi: 'Theo lộ trình · Issue #147',
+		titleEn: 'POPCNT and bit-plane primitives',
+		titleVi: 'Lệnh POPCNT và bit-plane',
+		summaryEn: 'Bit-level operations for compressed analytics (#147).',
+		summaryVi: 'Phép toán mức bit cho phân tích dữ liệu nén (#147).',
 		bulletsEn: [
-			'Hardware POPCNT and bit-plane scanning primitives for compressed bitmap indexes (#147).',
-			'Runtime AVX/AVX2 feature checks for columnar baseline kernels, Ln/Exp, and mask loads (#156).',
-			'Zero breaking changes to frozen .rl v1.0/v1.1 container binaries.'
+			'Hardware POPCNT and bit-plane scans.',
+			'SIMD popcount on AVX2, AVX-512 and NEON.',
+			'No change to frozen .rl binaries.'
 		],
 		bulletsVi: [
-			'Hỗ trợ phần cứng POPCNT và quét bit-plane cho chỉ mục bitmap nén (#147).',
-			'Kiểm tra tính năng AVX/AVX2 lúc chạy cho nhân cột baseline, Ln/Exp và nạp mask (#156).',
-			'Giữ nguyên tương thích tuyệt đối với nhị phân .rl v1.0/v1.1 đã đóng băng.'
+			'POPCNT phần cứng và quét bit-plane.',
+			'Popcount SIMD trên AVX2, AVX-512 và NEON.',
+			'Không đổi định dạng .rl đã đóng băng.'
 		]
 	},
 	{
 		id: 'exp-selfhost',
-		version: 'selfhost/',
+		version: '#102',
 		status: 'experimental',
-		timeframeEn: 'Experimental Track',
-		timeframeVi: 'Nhánh thử nghiệm',
-		titleEn: 'Self-Hosting Rul Toolchain Components in Pure Rul',
-		titleVi: 'Tự biên dịch các thành phần bộ công cụ bằng Rul thuần',
-		summaryEn: 'Incremental exploration of writing assembler, verifier, and codegen modules in pure .rul to prove full language self-sufficiency.',
-		summaryVi: 'Thử nghiệm từng bước việc viết bộ lắp ráp, kiểm chứng và sinh mã bằng mã .rul thuần để chứng minh năng lực tự chủ hoàn toàn.',
+		timeframeEn: 'Discussion #102',
+		timeframeVi: 'Thảo luận #102',
+		titleEn: 'Self-hosting',
+		titleVi: 'Tự biên dịch (self-hosting)',
+		summaryEn: 'Proposal under discussion (#102): writing parts of the toolchain in Rul.',
+		summaryVi: 'Đề xuất đang thảo luận (#102): viết một phần bộ công cụ bằng Rul.',
 		bulletsEn: [
-			'Exercises deep modular linking, FuncProofBase proof windows, and record schemas on compiler workloads.',
-			'Maintains byte-for-byte differential parity against the Rust bootstrap reference compiler.',
-			'Zero impact on production v1.x stability or CLI guarantees.'
+			'No code in the repository yet.',
+			'Scope and order are still open.',
+			'Outside the v1.x CLI guarantees.'
 		],
 		bulletsVi: [
-			'Kiểm thử liên kết đa mô-đun quy mô lớn, FuncProofBase và lược đồ record trên tải trình biên dịch.',
-			'Duy trì khớp từng byte đối chiếu với trình biên dịch khởi thủy viết bằng Rust.',
-			'Không làm ảnh hưởng tới độ ổn định v1.x và cam kết CLI production.'
+			'Kho mã chưa có dòng nào.',
+			'Phạm vi và thứ tự còn bỏ ngỏ.',
+			'Nằm ngoài cam kết CLI v1.x.'
 		]
 	}
 ];

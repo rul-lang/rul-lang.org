@@ -15,7 +15,7 @@
 {#snippet renderInline(tokens: InlineToken[])}
 	{#each tokens as tok, idx (idx)}
 		{#if tok.type === 'code'}
-			<code class="font-binary rounded bg-surface-2 px-1.5 py-0.5 text-[11px] text-fg-primary">
+			<code class="font-binary break-all rounded bg-surface-2 px-1.5 py-0.5 text-[11px] text-fg-primary">
 				{tok.text}
 			</code>
 		{:else if tok.type === 'bold'}
@@ -37,7 +37,7 @@
 	{/each}
 {/snippet}
 
-<div class="space-y-3 text-xs leading-relaxed text-fg-secondary sm:text-sm">
+<div class="min-w-0 space-y-3 break-words text-xs leading-relaxed text-fg-secondary sm:text-sm">
 	{#each blocks as block, bIdx (bIdx)}
 		{#if block.type === 'heading'}
 			{#if block.level === 1 || block.level === 2}

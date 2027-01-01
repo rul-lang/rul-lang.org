@@ -1,3 +1,4 @@
+import { ENZY_CAVEATS, LIMITATIONS } from '#lib/data/caveats.js';
 import { getEnglishFaqs } from '#lib/data/faqs.js';
 import {
 	BENCHMARKS_80MB,
@@ -117,7 +118,7 @@ export const GET: RequestHandler = () => {
 
 Rul (\`.rl\` / \`.rul\`) is a complete systems programming language engineered for both autonomous AI agents and production engineering teams:
 - **Fast Delivery**: Compact \`.rul\` syntax reduces token count by 68%-85%, compiling to standalone native machine code in microseconds to milliseconds without LLVM (74 ms full web service build vs 16.30 s Rust Axum).
-- **Safety by Construction**: Single-pass \`O(N)\` static verifier (\`~5.8 ns/node\`), 9 Kani bounded model-checking proofs, \`#![forbid(unsafe_code)]\`, zero external crates in the compiler core, zero GC, linear region ownership (\`AffineToken\` + \`ArenaVersionTrie\`), and 64-bit \`CapabilityMask\` sandboxing (\`CAP_NONE = 0x0\` statically proves 0 network, 0 disk, 0 unbounded loops).
+- **Safety by Construction**: Single-pass \`O(N)\` static verifier (\`~5.8 ns/node\`), 9 Kani bounded model-checking proofs, \`#![forbid(unsafe_code)]\`, zero external crates in the compiler core, zero GC, linear region ownership (\`AffineToken\` + \`ArenaVersionTrie\`), and 64-bit \`CapabilityMask\` sandboxing (\`CAP_NONE = 0x0\` statically proves 0 network, 0 disk, no unbounded loops).
 - **Cross-OS Native AOT & Interop**: 4 native AOT targets (Linux \`x86_64\` with \`--target-cpu=native\` & \`io_uring\`, Linux \`AArch64\`, macOS Apple Silicon \`Mach-O 64\`, Windows \`x64\` \`PE32+\`), \`wasm32-unknown-unknown\` library portability, C-ABI FFI imports (\`RLFF v1/v2\`), and bidirectional C-ABI shared libraries (\`rul build --shared --header\` emitting \`.so\`/\`.dylib\`/\`.dll\` + \`.h\`).
 - **Standard Library & Extensions**: 17 Tier-1 \`stdlib\` modules embedded in \`rul\` and \`rul-mcp\` plus 7 Tier-2 official \`rul-lang/rul-ext\` packages (\`csv\`, \`zip\`, \`smtp\`, \`time_iso\`, \`openapi\`, \`redis\`, \`pg\`).
 
@@ -127,6 +128,10 @@ Rul (\`.rl\` / \`.rul\`) is a complete systems programming language engineered f
 
 ### 2.1. Enzy v0.2.0 (${SITE_META.enzyRepo}) : Pure-Rul Web Framework
 2-node isolated AWS EC2 cluster (1 pinned vCPU, \`c=64\`, constant-time SHA-256 Auth + RBAC + JSON schema validation + SQLite WAL, 159.6M total validated requests, 0 errors):
+
+${ENZY_CAVEATS}
+
+On x86_64 Enzy is 2.8-3.1x faster than Go and 1.8-1.9x faster than Bun; on ARM64 3.4-3.7x and 3.7-4.2x, and C++ is faster on ARM64 /health.
 
 #### AWS \`c7i.2xlarge\` (\`x86_64\`, 85.0M requests, 0 errors)
 | Stack | GET /health (p99) | GET Auth+SQLite (p99) | POST Auth+SQLite (p99) | Build | Binary | Peak RAM |
@@ -139,9 +144,9 @@ ${enzyX86Table}
 ${enzyArmTable}
 
 ### 2.2. NEP v0.3.2 (${SITE_META.nepRepo}) : Pure-Rul AI Memory Engine
-- Standalone \`~700 kB\` native binary (\`nepd\`) on Linux \`x86_64\`/\`AArch64\` and Windows \`x64\`, plus \`53.9 kB\` \`CAP_NONE\` C-ABI shared library \`libnep_core.so\` (86/86 C-ABI checks).
-- Latency (median of 5 runs): \`GET /v1/context/{entity_id}\` \`p95 = 0.41 ms\`, \`POST /v1/ingest\` \`p95 = 0.80 ms\`, \`POST /v1/recall\` hybrid \`p95 = 4.43 ms\` (all HTTP endpoints \`< 5 ms\` p95).
-- Retrieval accuracy (\`LongMemEval-S\`, \`n = 470\`, local ONNX vectors): \`R@5 = 97.2%\`, \`R@10 = 98.7%\`, \`R@20 = 99.6%\`, \`NDCG@10 = 90.2%\`, \`MRR = 90.7%\`.
+- Standalone \`~700 kB\` native binary (\`nepd\`) on Linux \`x86_64\`/\`AArch64\` and Windows \`x64\`, plus \`62.0 kB\` (v0.3.2) \`CAP_NONE\` C-ABI shared library \`libnep_core.so\` (86/86 C-ABI checks).
+- Latency (measured on \`nepd 0.2.1\` x86_64, median of 5 runs): \`GET /v1/context/{entity_id}\` \`p95 = 0.41 ms\`, \`POST /v1/ingest\` \`p95 = 0.80 ms\`, \`POST /v1/recall\` hybrid \`p95 = 4.43 ms\` (all HTTP endpoints \`< 5 ms\` p95).
+- Retrieval recall only, not end-to-end QA (\`LongMemEval-S\`, \`n = 470\`, local ONNX vectors, \`nepd v0.1.0\`): \`R@5 = 97.2%\`, \`R@10 = 98.7%\`, \`R@20 = 99.6%\`, \`NDCG@10 = 90.2%\`, \`MRR = 90.7%\`.
 
 ### 2.3. Embedded Rust Crate (\`rul ${SITE_META.defaultVersion}\`)
 - Published at ${SITE_META.cratesIoUrl} (\`cargo install rul\`).
@@ -181,7 +186,7 @@ ${capTable}
 ${byteTable}
 
 ### 3.6. Spec 4.1: Deterministic ReduceSum & Tier 2 Tile Folding
-For \`N <= 1,024\`, \`Tier 0 == Tier 1 == Tier 2 (single-core) == x86_64 AVX2 == AArch64 NEON\` are bit-identical using the canonical 8-lane left-paired fold. For \`N > 1,024\`, \`Tier 2\` folds per 1,024-element tile in ascending tile order (keeping zoned, unzoned, and \`TileDecodeProvider\` bit-identical to one another).
+For \`N <= 1,024\`, \`Tier 0 == Tier 1 == Tier 2 (single-core) == x86_64 AVX2 == AArch64 NEON\` are bit-identical using the canonical 8-lane left-paired fold. For \`N > 1,024\`, \`Tier 2\` folds per 1,024-element tile in ascending tile order (keeping zoned, unzoned, and \`TileDecodeProvider\` bit-identical to one another). Above 1,024 elements Tier 2 can therefore differ from Tier 0, Tier 1 and AOT in the low bits; under \`MultiCore\`, merge order also depends on the thread count.
 
 ---
 
@@ -249,9 +254,15 @@ Embedded Resources (${MCP_RESOURCES_20.length}): ${MCP_RESOURCES_20.map((r) => `
 
 ---
 
-## 9. Roadmap History (v0.1 to ${SITE_META.defaultTag} Shipped + v1.4/v1.5/selfhost)
+## 9. Roadmap History (v0.1 to ${SITE_META.defaultTag} Shipped + v1.4/v1.5 and the self-hosting proposal)
 
 ${roadmapList}
+
+---
+
+## Current Limitations
+
+${LIMITATIONS}
 
 ---
 

@@ -102,7 +102,10 @@
 				version: releaseStore.version,
 				softwareVersion: releaseStore.version,
 				programmingLanguage: { '@id': `${SITE_META.canonicalBase}/#language` },
-				runtimePlatform: operatingSystems.join(', '),
+				runtimePlatform: [
+					...operatingSystems,
+					'WebAssembly (wasm32-unknown-unknown library)'
+				].join(', '),
 				codeRepository: SITE_META.githubRepo,
 				downloadUrl: releaseStore.url,
 				license: [

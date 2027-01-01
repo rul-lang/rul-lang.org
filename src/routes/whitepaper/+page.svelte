@@ -26,7 +26,7 @@
 
 	async function copyBib() {
 		try {
-			await navigator.clipboard.writeText(getBibtexCitation(releaseStore.version));
+			await navigator.clipboard.writeText(getBibtexCitation());
 			copiedBib = true;
 			setTimeout(() => (copiedBib = false), 2000);
 		} catch {
@@ -54,7 +54,7 @@
 		<h2 class="text-2xl font-black text-fg-primary">{m.wp_s1_title()}</h2>
 		<div class="font-binary mt-2 flex flex-wrap items-center gap-3 text-xs text-fg-muted">
 			<span>{m.wp_s1_published()}: <strong class="text-fg-primary">{SITE_META.datePublished}</strong></span>
-			<a href={SITE_META.doiUrl} target="_blank" rel="noopener noreferrer" class="text-lane-proof underline">
+			<a href={SITE_META.doiUrl} target="_blank" rel="noopener noreferrer" class="break-all text-lane-proof underline">
 				https://doi.org/{SITE_META.doi}
 			</a>
 		</div>
@@ -81,7 +81,7 @@
 					{releaseStore.tag} Production Ecosystem ({releaseStore.publishedAt})
 				</div>
 				<p class="mt-1.5 text-xs leading-relaxed text-fg-secondary">
-					105 frozen opcodes, 4 OS native AOT targets + wasm32, C-ABI shared libraries (.so/.dylib/.dll + .h), 9 Kani proofs, 17 stdlib + 7 rul-ext, rul-mcp (12 tools / 20 resources), Enzy v0.2.0 &amp; NEP v0.3.2.
+					105 frozen opcodes, 4 native targets + wasm32 library, C-ABI shared libraries (.so/.dylib/.dll + .h), 9 Kani proofs, 17 stdlib + 7 rul-ext, rul-mcp (12 tools / 20 resources), Enzy v0.2.0 &amp; NEP v0.3.2.
 				</p>
 			</div>
 		</div>
@@ -163,7 +163,7 @@
 			</button>
 		</div>
 		<pre
-			class="font-binary overflow-x-auto rounded-xl border border-subtle bg-surface-1 p-4 text-xs leading-relaxed text-fg-secondary"><code>{getBibtexCitation(releaseStore.version)}</code></pre>
+			class="font-binary overflow-x-auto rounded-xl border border-subtle bg-surface-1 p-4 text-xs leading-relaxed text-fg-secondary"><code>{getBibtexCitation()}</code></pre>
 	</section>
 
 	<!-- Section 6: Cryptographic SHA-256 Prior Art Manifest -->

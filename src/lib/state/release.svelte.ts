@@ -1,4 +1,4 @@
-import { RELEASES_SNAPSHOT, SITE_META } from '#lib/data/siteMeta.js';
+import { RELEASE_META, SITE_META } from '#lib/data/siteMeta.js';
 import { isSafeGithubAssetUrl, isSafeHttpsUrl } from '#lib/utils/safeReleaseMarkdown.js';
 import type { ReleaseAsset, ReleaseEntry } from '#lib/types/rul.js';
 
@@ -83,12 +83,21 @@ class ReleaseStore {
 	publishedAt = $state<string>(SITE_META.defaultPublishedAt);
 	isLive = $state<boolean>(false);
 
-	releases = $state<ReleaseEntry[]>(RELEASES_SNAPSHOT.releases);
+	releases = $state<ReleaseEntry[]>([]);
 	syncStatus = $state<ReleaseSyncStatus>('static');
 	syncError = $state<string | null>(null);
-	lastSyncedAt = $state<string>(RELEASES_SNAPSHOT.generatedAt);
+	lastSyncedAt = $state<string>(RELEASE_META.generatedAt);
 
 	private inflight: Promise<void> | null = null;
+
+	seedStaticReleases(items: ReleaseEntry[], generatedAt?: string) {
+		if (this.releases.length === 0 && items.length > 0) {
+			this.releases = items;
+			if (generatedAt) {
+				this.lastSyncedAt = generatedAt;
+			}
+		}
+	}
 
 	applyRelease(tagRaw: string, htmlUrl?: string, publishedIso?: string) {
 		const cleanTag = tagRaw.trim().startsWith('v') ? tagRaw.trim() : `v${tagRaw.trim()}`;

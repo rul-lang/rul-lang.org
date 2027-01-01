@@ -266,7 +266,7 @@ export function getLocalizedNextMilestones() {
 		},
 		{
 			id: 'exp-selfhost',
-			version: 'selfhost/',
+			version: '#102',
 			status: 'experimental' as const,
 			timeframe: m.ms_3_time(),
 			title: m.ms_3_title(),

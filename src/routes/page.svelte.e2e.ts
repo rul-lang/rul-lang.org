@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 
 const { latestTag, latestVersion } = JSON.parse(
-	readFileSync('src/lib/data/releases.generated.json', 'utf8')
+	readFileSync('src/lib/data/release-meta.generated.json', 'utf8')
 ) as { latestTag: string; latestVersion: string };
 
 test('homepage renders the latest release hero, benchmarks, and 12 MCP tools', async ({ page }) => {
@@ -49,4 +49,21 @@ test('roadmap, whitepaper, llms.txt, and mcp.json are accessible', async ({ page
 	const mcpJson = (await mcpRes.json()) as { version: string; tools: Array<{ name: string }> };
 	expect(mcpJson.version).toBe(latestVersion);
 	expect(mcpJson.tools.map((t) => t.name)).toContain('rul_lint_and_optimize');
+});
+
+test('all 5 routes have zero horizontal overflow on 375x812 mobile viewport', async ({ page }) => {
+	await page.setViewportSize({ width: 375, height: 812 });
+	const routes = ['/', '/spec', '/changelog', '/roadmap', '/whitepaper'];
+	for (const route of routes) {
+		await page.goto(route);
+		await expect(page.locator('h1')).toBeVisible();
+		const metrics = await page.evaluate(() => ({
+			scrollWidth: document.documentElement.scrollWidth,
+			clientWidth: document.documentElement.clientWidth
+		}));
+		expect(
+			metrics.scrollWidth,
+			`Route ${route} overflowed horizontally on 375px (${metrics.scrollWidth} > ${metrics.clientWidth})`
+		).toBeLessThanOrEqual(metrics.clientWidth);
+	}
 });

@@ -48,7 +48,7 @@
 			</div>
 
 			<div
-				class="inline-flex shrink-0 self-start rounded-lg border border-subtle bg-canvas p-1"
+				class="flex max-w-full flex-wrap self-start gap-1 rounded-lg border border-subtle bg-canvas p-1"
 				role="tablist"
 				aria-label="AWS Benchmark Architecture"
 			>
@@ -57,7 +57,7 @@
 					role="tab"
 					aria-selected={archTab === 'x86_64'}
 					onclick={() => (archTab = 'x86_64')}
-					class="font-binary cursor-pointer whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-bold transition-colors {archTab ===
+					class="font-binary cursor-pointer rounded-md px-2.5 py-1.5 text-xs font-bold transition-colors {archTab ===
 					'x86_64'
 						? 'bg-fg-primary text-canvas'
 						: 'text-fg-muted hover:text-fg-primary'}"
@@ -69,7 +69,7 @@
 					role="tab"
 					aria-selected={archTab === 'arm64'}
 					onclick={() => (archTab = 'arm64')}
-					class="font-binary cursor-pointer whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-bold transition-colors {archTab ===
+					class="font-binary cursor-pointer rounded-md px-2.5 py-1.5 text-xs font-bold transition-colors {archTab ===
 					'arm64'
 						? 'bg-fg-primary text-canvas'
 						: 'text-fg-muted hover:text-fg-primary'}"
@@ -123,13 +123,14 @@
 
 		<p class="mt-3 text-xs leading-relaxed text-fg-muted">
 			{m.prod_enzy_footnote()}
+			<a href="{SITE_META.enzyRepo}#readme" target="_blank" rel="noopener noreferrer" class="underline">Enzy README ↗</a>
 		</p>
 	</div>
 
 	<!-- Secondary Asymmetric Strip: NEP v0.3.2 (7 cols) + Embedded Crate & Ecosystem (5 cols) -->
 	<div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
 		<!-- NEP v0.3.2 -->
-		<article class="flex flex-col justify-between rounded-xl border border-subtle bg-surface-1 p-5 lg:col-span-7">
+		<article class="flex min-w-0 flex-col justify-between rounded-xl border border-subtle bg-surface-1 p-5 lg:col-span-7">
 			<div>
 				<div class="flex flex-wrap items-center justify-between gap-2">
 					<h3 class="text-lg font-extrabold text-fg-primary">NEP v0.3.2</h3>
@@ -162,13 +163,13 @@
 				</div>
 				<div>
 					<div class="text-lg font-black text-fg-primary">~700 kB</div>
-					<div class="text-[11px] text-fg-muted">nepd + 53.9 kB .so</div>
+					<div class="text-[11px] text-fg-muted">nepd + 62.0 kB .so</div>
 				</div>
 			</div>
 		</article>
 
 		<!-- Embedded Rust Crate & Ecosystem -->
-		<article class="flex flex-col justify-between rounded-xl border border-subtle bg-surface-2 p-5 lg:col-span-5">
+		<article class="flex min-w-0 flex-col justify-between rounded-xl border border-subtle bg-surface-2 p-5 lg:col-span-5">
 			<div>
 				<div class="flex flex-wrap items-center justify-between gap-2">
 					<h3 class="text-lg font-extrabold text-fg-primary">rul {releaseStore.version} Crate</h3>

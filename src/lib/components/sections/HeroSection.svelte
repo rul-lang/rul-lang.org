@@ -10,7 +10,7 @@
 >
 	<div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
 		<!-- Left Column: Strictly 4 Text Elements (Eyebrow, 2-Line H1, Concise Subtext, 2 CTAs) -->
-		<div class="space-y-5 lg:col-span-6">
+		<div class="min-w-0 space-y-5 lg:col-span-6">
 			<div class="font-binary text-xs font-bold tracking-wider text-lane-algorithm uppercase">
 				{releaseStore.tag} · {m.hero_eyebrow()}
 			</div>
@@ -43,7 +43,7 @@
 		</div>
 
 		<!-- Right Column: Actionable Install, Compact .rul & MCP Terminal -->
-		<div class="lg:col-span-6">
+		<div class="min-w-0 lg:col-span-6">
 			<QuickstartTerminal />
 		</div>
 	</div>

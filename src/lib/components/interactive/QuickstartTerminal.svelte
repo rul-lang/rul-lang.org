@@ -10,7 +10,7 @@
 	const SNIPPETS = $derived<Record<TabId, { title: string; cmd: string; copyText: string }>>({
 		quickstart: {
 			title: m.term_tab_quickstart({ version: releaseStore.version }),
-			copyText: `${SITE_META.installCommand}\n# or: ${SITE_META.cargoInstallCommand}\nrul new my-service && cd my-service\nrul check && rul build -O --target-cpu=native`,
+			copyText: `${SITE_META.installCommand}\n# or: ${SITE_META.cargoInstallCommand}\nrul new my-service && cd my-service\nrul check\nrul build -O --target-cpu=native\nrul trace`,
 			cmd: `# Install standalone rul ${releaseStore.tag} (zero LLVM dependency)
 $ ${SITE_META.installCommand}
 # Or install from crates.io
@@ -25,19 +25,18 @@ $ rul trace`
 		cli: {
 			title: m.term_tab_cli(),
 			copyText:
-				'rul link --optimize app.rul -o build/app.rl\nrul build --shared --header build/app.h build/app.rl\nrul decompile --compact build/app.rl',
-			cmd: `# Link modular .rul + stdlib with zero capability escalation
+				'mkdir -p build\nrul link --optimize app.rul -o build/app.rl\nrul build --target aarch64-macos -O build/app.rl\nrul decompile --compact build/app.rl\nrul graph --format mermaid build/app.rl\n\n# C library: lib.rul needs at least one c_export\nrul check --shared lib.rul\nrul link --shared lib.rul -o build/lib.rl\nrul build --shared --header build/lib.h -o build/liblib.so build/lib.rl',
+			cmd: `# App: a linkable program with its own entry, e.g. bench/rul50/ref/RUL50-20.rul
+$ mkdir -p build
 $ rul link --optimize app.rul -o build/app.rl
-
-# Emit C-ABI shared library (.so / .dylib / .dll) + header
-$ rul build --shared --header build/app.h build/app.rl
-
-# Cross-compile for Linux, macOS Apple Silicon, or Windows x64
 $ rul build --target aarch64-macos -O build/app.rl
-
-# Inspect compact source (68%-85% fewer tokens) or call graph
 $ rul decompile --compact build/app.rl
-$ rul graph --format mermaid build/app.rl`
+$ rul graph --format mermaid build/app.rl
+
+# C library: lib.rul needs at least one c_export
+$ rul check --shared lib.rul
+$ rul link --shared lib.rul -o build/lib.rl
+$ rul build --shared --header build/lib.h -o build/liblib.so build/lib.rl`
 		},
 		mcp: {
 			title: m.term_tab_mcp(),
