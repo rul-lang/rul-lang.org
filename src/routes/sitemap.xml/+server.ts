@@ -4,7 +4,7 @@ import type { RequestHandler } from './$types';
 
 export const prerender = true;
 
-const ROUTES = ['/', '/spec', '/whitepaper', '/roadmap'] as const;
+const ROUTES = ['/', '/spec', '/changelog', '/roadmap', '/whitepaper'] as const;
 
 function buildLocalizedUrl(base: string, route: string, loc: string): string {
 	if (loc === 'en') {
@@ -15,7 +15,7 @@ function buildLocalizedUrl(base: string, route: string, loc: string): string {
 
 export const GET: RequestHandler = () => {
 	const base = SITE_META.canonicalBase;
-	const lastmod = '2026-11-07';
+	const lastmod = new Date().toISOString().slice(0, 10);
 
 	const localizedEntries = ROUTES.flatMap((route) => {
 		const enUrl = buildLocalizedUrl(base, route, 'en');

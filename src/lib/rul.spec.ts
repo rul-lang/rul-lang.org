@@ -1,9 +1,31 @@
 import { describe, expect, it } from 'vitest';
+import changelogPageRaw from '../routes/changelog/+page.svelte?raw';
+import safeReleaseBodyRaw from './components/changelog/SafeReleaseBody.svelte?raw';
 import { BYTE_FIELDS_16, PIPELINE_7_NODES } from './data/pipeline7Nodes';
-import { OPCODES_29 } from './data/opcodes29';
-import { SCHEDULE_POLICIES } from './data/benchmarks80MB';
-import { AEO_FAQS, SITE_META } from './data/siteMeta';
+import {
+	CAPABILITY_BITS_12,
+	KANI_PROOFS_9,
+	OPCODES_105,
+	PROOF_RULES_14,
+	RUL_HEADER_64B_FIELDS
+} from './data/opcodes105';
+import {
+	ENZY_AWS_ARM64_BENCHMARKS,
+	ENZY_AWS_X86_BENCHMARKS,
+	MCP_RESOURCES_20,
+	MCP_TOOLS_12,
+	RUL_EXT_7_PACKAGES,
+	SCHEDULE_POLICIES,
+	STDLIB_17_MODULES
+} from './data/benchmarks80MB';
+import { AEO_FAQS, RELEASES_SNAPSHOT, SITE_META } from './data/siteMeta';
 import { workbench } from './state/workbench.svelte';
+import {
+	isSafeGithubAssetUrl,
+	isSafeHttpsUrl,
+	parseInlineTokens,
+	parseSafeReleaseMarkdown
+} from './utils/safeReleaseMarkdown';
 import enMessages from '../../messages/en.json';
 import viMessages from '../../messages/vi.json';
 import zhMessages from '../../messages/zh.json';
@@ -17,6 +39,7 @@ import ptMessages from '../../messages/pt.json';
 import itMessages from '../../messages/it.json';
 import nlMessages from '../../messages/nl.json';
 import inlangSettings from '../../project.inlang/settings.json';
+import mcpManifest from '../../static/.well-known/mcp.json';
 
 const ALL_CATALOGS: Record<string, Record<string, string>> = {
 	en: enMessages,
@@ -33,7 +56,7 @@ const ALL_CATALOGS: Record<string, Record<string, string>> = {
 	nl: nlMessages
 };
 
-describe('Rul (.rl) Binary Spec & Website Data Invariants', () => {
+describe('Rul (.rl) v1.3.4 Spec, Ecosystem & Website Invariants', () => {
 	it('maintains exact 16-byte NodeFrame layout and strict topological order (inA < idx, inB < idx)', () => {
 		expect(PIPELINE_7_NODES).toHaveLength(7);
 
@@ -48,15 +71,49 @@ describe('Rul (.rl) Binary Spec & Website Data Invariants', () => {
 		}
 	});
 
-	it('defines all 16 NodeFrame byte fields (0..15) and 29 deterministic opcodes', () => {
+	it('defines 16 NodeFrame byte fields, 105 unique frozen opcodes, 14 ProofRuleKinds, 12 CapabilityBits, and 9 Kani proofs', () => {
 		expect(BYTE_FIELDS_16).toHaveLength(16);
 		expect(BYTE_FIELDS_16.map((f) => f.byteIdx)).toEqual(
 			Array.from({ length: 16 }, (_, idx) => idx)
 		);
-		expect(OPCODES_29).toHaveLength(29);
+		expect(RUL_HEADER_64B_FIELDS).toHaveLength(12);
+		expect(OPCODES_105).toHaveLength(105);
+		expect(new Set(OPCODES_105.map((o) => o.hex)).size).toBe(105);
+		expect(new Set(OPCODES_105.map((o) => o.name)).size).toBe(105);
+		expect(PROOF_RULES_14).toHaveLength(14);
+		expect(CAPABILITY_BITS_12).toHaveLength(12);
+		expect(KANI_PROOFS_9).toHaveLength(9);
 	});
 
-	it('keeps 100% key parity across all 12 global language catalogs with English (en) as base', () => {
+	it('exposes all 12 MCP tools with exact readOnlyHint parity, 20 resources, 17 stdlib modules, and 7 rul-ext packages', () => {
+		expect(MCP_TOOLS_12).toHaveLength(12);
+		const readOnlyNames = MCP_TOOLS_12.filter((t) => t.readOnlyHint)
+			.map((t) => t.name)
+			.sort();
+		expect(readOnlyNames).toEqual([
+			'rul_cas_intrinsics',
+			'rul_decompile_and_inspect',
+			'rul_diagnose_and_repair_hint',
+			'rul_isa_reference'
+		]);
+		expect(MCP_RESOURCES_20).toHaveLength(20);
+		expect(STDLIB_17_MODULES).toHaveLength(17);
+		expect(RUL_EXT_7_PACKAGES).toHaveLength(7);
+		expect(ENZY_AWS_X86_BENCHMARKS.length).toBe(5);
+		expect(ENZY_AWS_ARM64_BENCHMARKS.length).toBe(5);
+
+		// Verify static/.well-known/mcp.json matches 12 tools & 20 resources
+		expect(mcpManifest.version).toBe(SITE_META.defaultVersion);
+		expect(mcpManifest.tools).toHaveLength(12);
+		expect(mcpManifest.resources).toHaveLength(20);
+		const manifestReadOnly = mcpManifest.tools
+			.filter((t) => t.annotations.readOnlyHint)
+			.map((t) => t.name)
+			.sort();
+		expect(manifestReadOnly).toEqual(readOnlyNames);
+	});
+
+	it('keeps 100% key parity across all 12 language catalogs with zero em/en-dashes and zero internal project leaks', () => {
 		expect(inlangSettings.locales).toEqual([
 			'en',
 			'vi',
@@ -76,7 +133,9 @@ describe('Rul (.rl) Binary Spec & Website Data Invariants', () => {
 			.filter((k) => k !== '$schema')
 			.sort();
 
-		expect(enKeys.length).toBeGreaterThanOrEqual(377);
+		expect(enKeys.length).toBeGreaterThanOrEqual(350);
+
+		const forbiddenTerms = /\b(VTQA|KELVOT|SYNVOT|RULAI|MYELI|RSale|RustSale)\b/i;
 
 		for (const [localeCode, catalog] of Object.entries(ALL_CATALOGS)) {
 			const keys = Object.keys(catalog)
@@ -85,16 +144,26 @@ describe('Rul (.rl) Binary Spec & Website Data Invariants', () => {
 			expect(keys, `Locale ${localeCode} key parity`).toEqual(enKeys);
 
 			for (const key of enKeys) {
-				expect(catalog[key].trim().length, `Locale ${localeCode}.${key} non-empty`).toBeGreaterThan(
-					0
+				const value = catalog[key];
+				expect(value.trim().length, `Locale ${localeCode}.${key} non-empty`).toBeGreaterThan(0);
+				expect(value.includes('—'), `Locale ${localeCode}.${key} has em-dash`).toBe(false);
+				expect(value.includes('–'), `Locale ${localeCode}.${key} has en-dash`).toBe(false);
+				expect(forbiddenTerms.test(value), `Locale ${localeCode}.${key} mentions internal project`).toBe(
+					false
 				);
 			}
 		}
 	});
 
-	it('includes baseline v0.4.0 metadata, Zenodo DOI, Discord redirect metadata, and all 4 execution schedules', () => {
-		expect(SITE_META.defaultVersion).toBe('0.4.0');
-		expect(SITE_META.defaultTag).toBe('v0.4.0');
+	it('loads v1.3.4 baseline metadata dynamically from releases.generated.json and preserves DOI & Discord', () => {
+		expect(RELEASES_SNAPSHOT.releases.length).toBeGreaterThanOrEqual(10);
+		expect(SITE_META.defaultVersion).toBe(RELEASES_SNAPSHOT.latestVersion);
+		expect(SITE_META.defaultTag).toBe(RELEASES_SNAPSHOT.latestTag);
+		expect(SITE_META.cargoInstallCommand).toBe('cargo install rul');
+		expect(SITE_META.cratesIoUrl).toBe('https://crates.io/crates/rul');
+		expect(SITE_META.rulExtRepo).toBe('https://github.com/rul-lang/rul-ext');
+		expect(SITE_META.enzyRepo).toBe('https://github.com/creditbird/enzy');
+		expect(SITE_META.nepRepo).toBe('https://github.com/creditbird/nep');
 		expect(SITE_META.doi).toBe('10.5281/zenodo.23722094');
 		expect(SITE_META.discordPath).toBe('/discord');
 		expect(SITE_META.discordCanonicalUrl).toBe('https://rul-lang.org/discord');
@@ -111,5 +180,86 @@ describe('Rul (.rl) Binary Spec & Website Data Invariants', () => {
 	it('defaults to English (en) locale and Light Mode (light) theme', () => {
 		expect(inlangSettings.baseLocale).toBe('en');
 		expect(workbench.theme).toBe('light');
+	});
+});
+
+describe('XSS-Safe Release Markdown Parser (safeReleaseMarkdown.ts)', () => {
+	it('strictly allows only https:// URLs and rejects javascript:, data:, vbscript:, and http:', () => {
+		expect(isSafeHttpsUrl('https://github.com/rul-lang/rul/pull/152')).toBe(true);
+		expect(isSafeHttpsUrl('javascript:alert(1)')).toBe(false);
+		expect(isSafeHttpsUrl('JAVASCRIPT:alert(1)')).toBe(false);
+		expect(isSafeHttpsUrl('data:text/html,<script>alert(1)</script>')).toBe(false);
+		expect(isSafeHttpsUrl('vbscript:msgbox(1)')).toBe(false);
+		expect(isSafeHttpsUrl('http://github.com/rul-lang/rul')).toBe(false);
+		expect(isSafeHttpsUrl('https://github.com/rul-lang/rul\nnewline')).toBe(false);
+	});
+
+	it('validates GitHub asset download URLs strictly against https://github.com/', () => {
+		expect(
+			isSafeGithubAssetUrl(
+				'https://github.com/rul-lang/rul/releases/download/v1.3.4/rul-linux-x86_64.tar.gz'
+			)
+		).toBe(true);
+		expect(isSafeGithubAssetUrl('https://evil.example.com/rul.tar.gz')).toBe(false);
+		expect(isSafeGithubAssetUrl('javascript:alert(1)')).toBe(false);
+	});
+
+	it('degrades malicious markdown links to plain text and preserves raw HTML as escaped text tokens', () => {
+		const malicious =
+			'Click [xss](javascript:alert(1)) or [data](data:text/html;base64,PHNjcmlwdD4=) or [vb](vbscript:1) and <script>alert("pwn")</script><img src=x onerror=alert(1)> plus [safe](https://github.com/rul-lang/rul).';
+		const tokens = parseInlineTokens(malicious);
+
+		const links = tokens.filter((t) => t.type === 'link');
+		expect(links).toHaveLength(1);
+		expect(links[0]).toEqual({
+			type: 'link',
+			text: 'safe',
+			href: 'https://github.com/rul-lang/rul'
+		});
+
+		const textCombined = tokens
+			.filter((t) => t.type === 'text')
+			.map((t) => t.text)
+			.join('');
+		expect(textCombined).toContain('<script>alert("pwn")</script>');
+		expect(textCombined).toContain('xss');
+	});
+
+	it('parses headings, lists, fenced code blocks, blockquotes, and tables into typed AST blocks', () => {
+		const md = [
+			'## Highlights',
+			'',
+			'> Important note about **v1.3.4**.',
+			'',
+			'- Added `--target-cpu=native` in https://github.com/rul-lang/rul/pull/143',
+			'- Fixed `io_uring` close flush',
+			'',
+			'```bash',
+			'cargo install rul',
+			'```',
+			'',
+			'| Target | Format |',
+			'| :--- | :--- |',
+			'| Linux | ELF64 |'
+		].join('\n');
+
+		const blocks = parseSafeReleaseMarkdown(md);
+		expect(blocks.map((b) => b.type)).toEqual([
+			'heading',
+			'blockquote',
+			'list',
+			'code',
+			'table'
+		]);
+		const tableBlock = blocks[4];
+		if (tableBlock?.type === 'table') {
+			expect(tableBlock.headers).toHaveLength(2);
+			expect(tableBlock.rows).toHaveLength(1);
+		}
+	});
+
+	it('ensures /changelog components never use {@html}', () => {
+		expect(changelogPageRaw.includes('{@html')).toBe(false);
+		expect(safeReleaseBodyRaw.includes('{@html')).toBe(false);
 	});
 });

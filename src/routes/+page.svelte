@@ -7,6 +7,7 @@
 	import ComparisonAndMcp from '#lib/components/sections/ComparisonAndMcp.svelte';
 	import HeroSection from '#lib/components/sections/HeroSection.svelte';
 	import MechanismsBento from '#lib/components/sections/MechanismsBento.svelte';
+	import ProductionProofSection from '#lib/components/sections/ProductionProofSection.svelte';
 	import RoadmapTimeline from '#lib/components/sections/RoadmapTimeline.svelte';
 	import TelemetryStrip from '#lib/components/sections/TelemetryStrip.svelte';
 	import SeoHead from '#lib/components/seo/SeoHead.svelte';
@@ -24,14 +25,20 @@
 	includeFaqSchema={true}
 />
 
-<!-- S1: Pareto 60/40 Hero Section -->
+<!-- S1: Asymmetric Split Hero (Eyebrow #1) -->
 <HeroSection />
 
-<!-- S2: 4-Cell Cache-Aligned Telemetry Strip -->
+<!-- S2: 4-Cell Toolchain Telemetry Strip -->
 <TelemetryStrip />
 
-<!-- S3: The 20% Focal Interactive 128-Bit Workbench (NodeFrame + .rul + rul trace) -->
-<SectionFrame id="workbench" hexOffset="0x80" tag={m.wb_section_tag()} lane="algorithm">
+<!-- S3: Public OSS Production Workloads (Eyebrow #2) -->
+<ProductionProofSection />
+
+<!-- S4: Safety by Construction & Enterprise Platform (Eyebrow #3) -->
+<MechanismsBento />
+
+<!-- S5: Interactive 128-Bit Workbench -->
+<SectionFrame id="workbench" lane="algorithm">
 	<div class="mb-6 max-w-3xl">
 		<h2 class="text-2xl font-black tracking-tight text-fg-primary sm:text-3xl lg:text-4xl">
 			{m.wb_title()}
@@ -45,8 +52,8 @@
 	<WhiteBoxTraceWorkbench />
 </SectionFrame>
 
-<!-- S4: Interactive 1-Byte ScheduleHint Mutator & 80 MB Speed Benchmark Lab -->
-<SectionFrame id="benchmarks" hexOffset="0x100" tag={m.bench_section_tag()} lane="schedule">
+<!-- S6: Interactive 1-Byte ScheduleHint Lab -->
+<SectionFrame id="benchmarks" lane="schedule">
 	<div class="mb-6 max-w-3xl">
 		<h2 class="text-2xl font-black tracking-tight text-fg-primary sm:text-3xl lg:text-4xl">
 			{m.bench_title()}
@@ -59,14 +66,11 @@
 	<ScheduleBenchmarkLab />
 </SectionFrame>
 
-<!-- S5: Four Core Mechanisms Bento Grid -->
-<MechanismsBento />
-
-<!-- S6: C vs Go vs Rust vs Rul Comparison Matrix + rul-mcp 6-Tool Showcase -->
+<!-- S7: C vs Go vs Rust vs Rul v1.3.4 Matrix & rul-mcp 12-Tool Catalog -->
 <ComparisonAndMcp />
 
-<!-- S7: Six-Month Roadmap from v0.4.0 to v1.0 General-Purpose Systems Language -->
+<!-- S8: Shipped v0.1-v1.3.4 & Upcoming Roadmap -->
 <RoadmapTimeline />
 
-<!-- S8: Direct Technical Answers (AEO / FAQPage Schema) -->
+<!-- S9: Direct Technical Answers (AEO / FAQPage Schema) -->
 <AeoFaqSection />

@@ -23,7 +23,7 @@
 	<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 </svelte:head>
 
-<div class="relative min-h-screen flex flex-col bg-canvas text-fg-primary">
+<div class="relative min-h-[100dvh] flex flex-col bg-canvas text-fg-primary">
 	<div class="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
 		<div class="relative mx-auto h-full max-w-[1280px]">
 			<div class="bg-register-grid-left"></div>
@@ -43,6 +43,7 @@
 		<a href={resolve(localizeHref(page.url.pathname, { locale }) as Path)}>{locale}</a>
 		<a href={resolve(localizeHref('/', { locale }) as Path)}>home-{locale}</a>
 		<a href={resolve(localizeHref('/spec', { locale }) as Path)}>spec-{locale}</a>
+		<a href={resolve(localizeHref('/changelog', { locale }) as Path)}>changelog-{locale}</a>
 		<a href={resolve(localizeHref('/whitepaper', { locale }) as Path)}>whitepaper-{locale}</a>
 		<a href={resolve(localizeHref('/roadmap', { locale }) as Path)}>roadmap-{locale}</a>
 	{/each}

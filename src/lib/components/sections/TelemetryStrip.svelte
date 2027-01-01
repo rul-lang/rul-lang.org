@@ -3,28 +3,28 @@
 
 	const kpis = $derived([
 		{
-			offset: '0x40',
+			id: 'build',
 			val: m.kpi_1_val(),
 			unit: m.kpi_1_unit(),
 			label: m.kpi_1_label(),
 			accent: 'text-fg-primary'
 		},
 		{
-			offset: '0x50',
+			id: 'isa',
 			val: m.kpi_2_val(),
 			unit: m.kpi_2_unit(),
 			label: m.kpi_2_label(),
-			accent: 'text-lane-proof'
-		},
-		{
-			offset: '0x60',
-			val: m.kpi_3_val(),
-			unit: m.kpi_3_unit(),
-			label: m.kpi_3_label(),
 			accent: 'text-lane-algorithm'
 		},
 		{
-			offset: '0x70',
+			id: 'safety',
+			val: m.kpi_3_val(),
+			unit: m.kpi_3_unit(),
+			label: m.kpi_3_label(),
+			accent: 'text-lane-proof'
+		},
+		{
+			id: 'ai',
 			val: m.kpi_4_val(),
 			unit: m.kpi_4_unit(),
 			label: m.kpi_4_label(),
@@ -34,22 +34,21 @@
 </script>
 
 <section
-	aria-label="Key Binary & Hardware Telemetry"
+	aria-label="Production Toolchain Metrics"
 	class="mx-auto max-w-[1280px] border-x border-b border-grid bg-surface-1"
 >
-	<div class="grid grid-cols-1 divide-y divide-grid sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
-		{#each kpis as item (item.offset)}
-			<div class="p-6 sm:p-7">
-				<div class="font-binary mb-2 flex items-center justify-between text-xs">
-					<span class="text-fg-dim">[{item.offset}]</span>
-					<span class="rounded border border-subtle bg-canvas px-2 py-0.5 font-bold text-fg-secondary">
-						{item.unit}
-					</span>
+	<div
+		class="grid grid-cols-1 divide-y divide-grid sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x"
+	>
+		{#each kpis as item (item.id)}
+			<div class="p-6">
+				<div class="font-binary text-xs font-bold text-fg-muted">
+					{item.unit}
 				</div>
-				<div class="font-binary text-3xl font-black tracking-tight sm:text-4xl {item.accent}">
+				<div class="font-binary mt-1.5 text-2xl font-black tracking-tight sm:text-3xl {item.accent}">
 					{item.val}
 				</div>
-				<p class="mt-2 text-xs leading-relaxed font-medium text-fg-secondary sm:text-sm">
+				<p class="mt-2 text-xs leading-relaxed text-fg-secondary">
 					{item.label}
 				</p>
 			</div>

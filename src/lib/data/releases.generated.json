@@ -1,0 +1,729 @@
+{
+  "source": "https://api.github.com/repos/rul-lang/rul/releases?per_page=30",
+  "generatedAt": "2027-01-01T15:11:50.660Z",
+  "latestTag": "v1.3.4",
+  "latestVersion": "1.3.4",
+  "latestPublishedAt": "2027-01-01",
+  "latestUrl": "https://github.com/rul-lang/rul/releases/tag/v1.3.4",
+  "releases": [
+    {
+      "id": 506062841,
+      "tag_name": "v1.3.4",
+      "name": "Rul v1.3.4",
+      "published_at": "2027-01-01T02:47:22Z",
+      "prerelease": false,
+      "html_url": "https://github.com/rul-lang/rul/releases/tag/v1.3.4",
+      "body": "## What's Changed\n* perf(aot): lower 32-bit rotate-right idioms and advise MADV_NOHUGEPAGE on Linux by @tymon5368 in https://github.com/rul-lang/rul/pull/131\n* perf(aot): SIMD u8x1 byte-scan lowering and cast-pair copy peeling (#129) by @tymon5368 in https://github.com/rul-lang/rul/pull/130\n* perf(opt): lightweight O(N) leaf/wrapper inlining and intra-block local forwarding by @tymon5368 in https://github.com/rul-lang/rul/pull/135\n* perf(aot): add Linux vDSO fast path for SysClockGettime on x86_64 and AArch64 by @tymon5368 in https://github.com/rul-lang/rul/pull/137\n* perf(aot): O(N) hot-loop local register caching on x86_64 and AArch64 by @tymon5368 in https://github.com/rul-lang/rul/pull/138\n* perf(aot): lower canonical SHA-256 block compression to x86_64 SHA-NI and AArch64 ARMv8 Crypto by @tymon5368 in https://github.com/rul-lang/rul/pull/140\n* feat(aot): add --target-cpu=native deploy-time CPU specialization by @tymon5368 in https://github.com/rul-lang/rul/pull/143\n* perf(aot): Linux io_uring batched/fixed-buffer backend with automatic epoll fallback (#142) by @tymon5368 in https://github.com/rul-lang/rul/pull/144\n* perf(stdlib): optimize json_tape hot paths in pure Rul by @tymon5368 in https://github.com/rul-lang/rul/pull/146\n* perf(engine): fuse >=/<= comparisons and CmpLt in L1TilePlan by @tuannx in https://github.com/rul-lang/rul/pull/132\n* perf(aot,opt): SWAR word peephole, dead-function elimination, and io_uring multishot pbuf ring by @tymon5368 in https://github.com/rul-lang/rul/pull/149\n* fix(aot/io_uring): keep acknowledged bytes when a socket is closed by @tymon5368 in https://github.com/rul-lang/rul/pull/152\n* fix(engine): fold unzoned fast-predicated reductions tile by tile by @tymon5368 in https://github.com/rul-lang/rul/pull/154\n* fix(aot): check for FMA3 at runtime outside v3/v4/native by @tymon5368 in https://github.com/rul-lang/rul/pull/155\n* chore(release): prepare 1.3.4 by @tymon5368 in https://github.com/rul-lang/rul/pull/153\n\n\n**Full Changelog**: https://github.com/rul-lang/rul/compare/v1.3.3...v1.3.4",
+      "assets": [
+        {
+          "name": "rul-linux-aarch64.tar.gz",
+          "size": 5401581,
+          "download_count": 3,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.3.4/rul-linux-aarch64.tar.gz"
+        },
+        {
+          "name": "rul-linux-aarch64.tar.gz.sha256",
+          "size": 91,
+          "download_count": 4,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.3.4/rul-linux-aarch64.tar.gz.sha256"
+        },
+        {
+          "name": "rul-linux-x86_64.tar.gz",
+          "size": 5653633,
+          "download_count": 15,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.3.4/rul-linux-x86_64.tar.gz"
+        },
+        {
+          "name": "rul-linux-x86_64.tar.gz.sha256",
+          "size": 90,
+          "download_count": 14,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.3.4/rul-linux-x86_64.tar.gz.sha256"
+        },
+        {
+          "name": "rul-macos-aarch64.tar.gz",
+          "size": 5163955,
+          "download_count": 1,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.3.4/rul-macos-aarch64.tar.gz"
+        },
+        {
+          "name": "rul-macos-aarch64.tar.gz.sha256",
+          "size": 91,
+          "download_count": 1,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.3.4/rul-macos-aarch64.tar.gz.sha256"
+        },
+        {
+          "name": "rul-windows-x86_64.zip",
+          "size": 5129329,
+          "download_count": 1,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.3.4/rul-windows-x86_64.zip"
+        },
+        {
+          "name": "rul-windows-x86_64.zip.sha256",
+          "size": 89,
+          "download_count": 1,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.3.4/rul-windows-x86_64.zip.sha256"
+        }
+      ]
+    },
+    {
+      "id": 495799067,
+      "tag_name": "v1.3.3",
+      "name": "Rul v1.3.3",
+      "published_at": "2026-12-24T08:00:18Z",
+      "prerelease": false,
+      "html_url": "https://github.com/rul-lang/rul/releases/tag/v1.3.3",
+      "body": "## What's Changed\n* fix(aot): bulk u8 copy must write the Tier 0 prefix before trapping on x86_64 by @tymon5368 in https://github.com/rul-lang/rul/pull/126\n* fix(verifier): a slot inherited as leased cannot be written by @tymon5368 in https://github.com/rul-lang/rul/pull/127\n* chore(release): promote crate version and metadata to 1.3.3 by @tymon5368 in https://github.com/rul-lang/rul/pull/128\n\n\n**Full Changelog**: https://github.com/rul-lang/rul/compare/v1.3.2...v1.3.3",
+      "assets": [
+        {
+          "name": "rul-linux-aarch64.tar.gz",
+          "size": 4651879,
+          "download_count": 31,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.3.3/rul-linux-aarch64.tar.gz"
+        },
+        {
+          "name": "rul-linux-aarch64.tar.gz.sha256",
+          "size": 91,
+          "download_count": 31,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.3.3/rul-linux-aarch64.tar.gz.sha256"
+        },
+        {
+          "name": "rul-linux-x86_64.tar.gz",
+          "size": 4888781,
+          "download_count": 120,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.3.3/rul-linux-x86_64.tar.gz"
+        },
+        {
+          "name": "rul-linux-x86_64.tar.gz.sha256",
+          "size": 90,
+          "download_count": 118,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.3.3/rul-linux-x86_64.tar.gz.sha256"
+        },
+        {
+          "name": "rul-macos-aarch64.tar.gz",
+          "size": 4420957,
+          "download_count": 27,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.3.3/rul-macos-aarch64.tar.gz"
+        },
+        {
+          "name": "rul-macos-aarch64.tar.gz.sha256",
+          "size": 91,
+          "download_count": 27,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.3.3/rul-macos-aarch64.tar.gz.sha256"
+        },
+        {
+          "name": "rul-windows-x86_64.zip",
+          "size": 4392847,
+          "download_count": 2,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.3.3/rul-windows-x86_64.zip"
+        },
+        {
+          "name": "rul-windows-x86_64.zip.sha256",
+          "size": 89,
+          "download_count": 2,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.3.3/rul-windows-x86_64.zip.sha256"
+        }
+      ]
+    },
+    {
+      "id": 494370143,
+      "tag_name": "v1.3.2",
+      "name": "Rul v1.3.2",
+      "published_at": "2026-12-23T10:07:53Z",
+      "prerelease": false,
+      "html_url": "https://github.com/rul-lang/rul/releases/tag/v1.3.2",
+      "body": "## What's Changed\n* feat(engine): generalize ArenaZoneMap pruning to multi-column predicates (Discussion #68, Phase 4) by @tuannx in https://github.com/rul-lang/rul/pull/99\n* feat(stdlib): segmented group-by over sorted keys — stdlib/group_by.rul + cas primitives (Discussion #78) by @tony-aikit in https://github.com/rul-lang/rul/pull/101\n* fix(group-by): canonicalize -0.0 keys to +0.0, NaN/Inf value coverage, wrapping counters (PR #101 polish) by @tony-aikit in https://github.com/rul-lang/rul/pull/105\n* ci,docs(benchmarks): add non-gating benchmark workflow, collector, and provenance guide (Refs #104) by @tymon5368 in https://github.com/rul-lang/rul/pull/106\n* feat(engine): add opt-in per-tile Bloom filters for CmpEq pruning by @tony-aikit in https://github.com/rul-lang/rul/pull/108\n* feat(cas): pair-emitting hash join + constant-set membership (Discussion #68 Gaps D & C) by @tony-aikit in https://github.com/rul-lang/rul/pull/107\n* fix(transpiler): print symbolic func names in decompile; reject conflicting func symbols by @tymon5368 in https://github.com/rul-lang/rul/pull/110\n* fix(cas): avalanche-mix hash_join_sum_i64 slots for shifted keys (#112) by @tony-aikit in https://github.com/rul-lang/rul/pull/113\n* fix(bench): compare rul-bench rows like with like and reject NaN results by @loclv in https://github.com/rul-lang/rul/pull/114\n* feat(engine): add Sync per-tile decode provider on VerifiedProgram (Discussion #68 Gap E) by @tony-aikit in https://github.com/rul-lang/rul/pull/115\n* fix(transpiler): emit numeric output in canonical decompile for in-function nodes by @tymon5368 in https://github.com/rul-lang/rul/pull/117\n* test(bench): isolate 5 wall-clock assertions into release gates and resize v07 perf inputs by @tymon5368 in https://github.com/rul-lang/rul/pull/118\n* feat(mcp): protocol negotiation, server/discover, readOnlyHint, ttlMs/cacheScope by @tymon5368 in https://github.com/rul-lang/rul/pull/121\n* fix(aot,engine): return -EINPROGRESS from SysConnect on SOCK_NONBLOCK sockets by @tymon5368 in https://github.com/rul-lang/rul/pull/120\n* chore(release): promote crate version and metadata to 1.3.2 by @tymon5368 in https://github.com/rul-lang/rul/pull/123\n\n\n**Full Changelog**: https://github.com/rul-lang/rul/compare/v1.3.1...v1.3.2",
+      "assets": [
+        {
+          "name": "rul-linux-aarch64.tar.gz",
+          "size": 4647890,
+          "download_count": 1,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.3.2/rul-linux-aarch64.tar.gz"
+        },
+        {
+          "name": "rul-linux-aarch64.tar.gz.sha256",
+          "size": 91,
+          "download_count": 1,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.3.2/rul-linux-aarch64.tar.gz.sha256"
+        },
+        {
+          "name": "rul-linux-x86_64.tar.gz",
+          "size": 4884309,
+          "download_count": 1,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.3.2/rul-linux-x86_64.tar.gz"
+        },
+        {
+          "name": "rul-linux-x86_64.tar.gz.sha256",
+          "size": 90,
+          "download_count": 1,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.3.2/rul-linux-x86_64.tar.gz.sha256"
+        },
+        {
+          "name": "rul-macos-aarch64.tar.gz",
+          "size": 4416714,
+          "download_count": 1,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.3.2/rul-macos-aarch64.tar.gz"
+        },
+        {
+          "name": "rul-macos-aarch64.tar.gz.sha256",
+          "size": 91,
+          "download_count": 1,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.3.2/rul-macos-aarch64.tar.gz.sha256"
+        },
+        {
+          "name": "rul-windows-x86_64.zip",
+          "size": 4387203,
+          "download_count": 1,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.3.2/rul-windows-x86_64.zip"
+        },
+        {
+          "name": "rul-windows-x86_64.zip.sha256",
+          "size": 89,
+          "download_count": 1,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.3.2/rul-windows-x86_64.zip.sha256"
+        }
+      ]
+    },
+    {
+      "id": 483610690,
+      "tag_name": "v1.3.1",
+      "name": "Rul v1.3.1",
+      "published_at": "2026-12-15T17:22:52Z",
+      "prerelease": false,
+      "html_url": "https://github.com/rul-lang/rul/releases/tag/v1.3.1",
+      "body": "## What's Changed\n* feat(cli,mcp,stdlib): standardize .rul source extension alongside .rl binary IR by @tymon5368 in https://github.com/rul-lang/rul/pull/94\n* chore(docs,mcp,diagnostics): complete .rls to .rul text sweep across prompts, hints, and decompiler by @tymon5368 in https://github.com/rul-lang/rul/pull/95\n* refactor(all): eliminate all legacy rls identifiers and standardize exclusively on .rul + .rl by @tymon5368 in https://github.com/rul-lang/rul/pull/96\n* feat(engine): add immutable VerifiedProgram verify-once handle (#93) by @tymon5368 in https://github.com/rul-lang/rul/pull/97\n* chore(release): promote crate version and metadata to official 1.3.1 by @tymon5368 in https://github.com/rul-lang/rul/pull/98\n\n\n**Full Changelog**: https://github.com/rul-lang/rul/compare/v1.3.0...v1.3.1",
+      "assets": [
+        {
+          "name": "rul-linux-aarch64.tar.gz",
+          "size": 4544028,
+          "download_count": 39,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.3.1/rul-linux-aarch64.tar.gz"
+        },
+        {
+          "name": "rul-linux-aarch64.tar.gz.sha256",
+          "size": 91,
+          "download_count": 37,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.3.1/rul-linux-aarch64.tar.gz.sha256"
+        },
+        {
+          "name": "rul-linux-x86_64.tar.gz",
+          "size": 4778217,
+          "download_count": 3852,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.3.1/rul-linux-x86_64.tar.gz"
+        },
+        {
+          "name": "rul-linux-x86_64.tar.gz.sha256",
+          "size": 90,
+          "download_count": 136,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.3.1/rul-linux-x86_64.tar.gz.sha256"
+        },
+        {
+          "name": "rul-macos-aarch64.tar.gz",
+          "size": 4315072,
+          "download_count": 56,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.3.1/rul-macos-aarch64.tar.gz"
+        },
+        {
+          "name": "rul-macos-aarch64.tar.gz.sha256",
+          "size": 91,
+          "download_count": 31,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.3.1/rul-macos-aarch64.tar.gz.sha256"
+        },
+        {
+          "name": "rul-windows-x86_64.zip",
+          "size": 4280911,
+          "download_count": 2,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.3.1/rul-windows-x86_64.zip"
+        },
+        {
+          "name": "rul-windows-x86_64.zip.sha256",
+          "size": 89,
+          "download_count": 1,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.3.1/rul-windows-x86_64.zip.sha256"
+        }
+      ]
+    },
+    {
+      "id": 482110387,
+      "tag_name": "v1.3.0",
+      "name": "Rul v1.3.0",
+      "published_at": "2026-12-14T18:30:08Z",
+      "prerelease": false,
+      "html_url": "https://github.com/rul-lang/rul/releases/tag/v1.3.0",
+      "body": "## What's Changed\n* feat(mcp,cli): add confirmation-gated dual-target GitHub issue reporter by @tymon5368 in https://github.com/rul-lang/rul/pull/67\n* fix(cli): report Cost=deferred(module) for bounded library modules in rul check by @tony-aikit in https://github.com/rul-lang/rul/pull/75\n* feat(cli): add rul graph exporter (DOT / Mermaid / JSON) from program.nodes by @tony-aikit in https://github.com/rul-lang/rul/pull/70\n* feat(portability): support wasm32-unknown-unknown library target (Discussion #68, Phase 1) by @tony-aikit in https://github.com/rul-lang/rul/pull/74\n* fix(stdlib): add str_buf.rls plain-region string variant for CAP_NONE shared libraries by @tony-aikit in https://github.com/rul-lang/rul/pull/76\n* bench(perf): add C-vs-Rul columnar kernel benchmark and rul agent skill by @loclv in https://github.com/rul-lang/rul/pull/62\n* feat(stdlib): add sqlite_stmt generic SQLite3 statement module (#77) by @tymon5368 in https://github.com/rul-lang/rul/pull/80\n* perf(aot): add lock-free RLFX shared-lib context pool and unload reclamation (Closes #79) by @tymon5368 in https://github.com/rul-lang/rul/pull/81\n* fix(transpiler): emit UTF-8 and NUL-terminated C strings as quoted data seg literals by @tymon5368 in https://github.com/rul-lang/rul/pull/87\n* feat(stdlib): add CAP_NONE hex/base64/sha256 modules and lift buffer caps by @tymon5368 in https://github.com/rul-lang/rul/pull/88\n* feat(assembler): add Compact .rls shorthand syntax and --compact decompiler by @tymon5368 in https://github.com/rul-lang/rul/pull/89\n* feat(optimizer,aot): add O(N) SSA peephole optimizer and AOT bulk Region memory fast path by @tymon5368 in https://github.com/rul-lang/rul/pull/90\n* feat(mcp): add file-path inputs and rul_lint_and_optimize static advisor by @tymon5368 in https://github.com/rul-lang/rul/pull/91\n* chore(release): promote crate version and metadata to official 1.3.0 GA by @tymon5368 in https://github.com/rul-lang/rul/pull/92\n\n## New Contributors\n* @tony-aikit made their first contribution in https://github.com/rul-lang/rul/pull/75\n* @loclv made their first contribution in https://github.com/rul-lang/rul/pull/62\n\n**Full Changelog**: https://github.com/rul-lang/rul/compare/v1.2.0...v1.3.0",
+      "assets": [
+        {
+          "name": "rul-linux-aarch64.tar.gz",
+          "size": 4542526,
+          "download_count": 1,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.3.0/rul-linux-aarch64.tar.gz"
+        },
+        {
+          "name": "rul-linux-aarch64.tar.gz.sha256",
+          "size": 91,
+          "download_count": 1,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.3.0/rul-linux-aarch64.tar.gz.sha256"
+        },
+        {
+          "name": "rul-linux-x86_64.tar.gz",
+          "size": 4776553,
+          "download_count": 19,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.3.0/rul-linux-x86_64.tar.gz"
+        },
+        {
+          "name": "rul-linux-x86_64.tar.gz.sha256",
+          "size": 90,
+          "download_count": 3,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.3.0/rul-linux-x86_64.tar.gz.sha256"
+        },
+        {
+          "name": "rul-macos-aarch64.tar.gz",
+          "size": 4314371,
+          "download_count": 1,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.3.0/rul-macos-aarch64.tar.gz"
+        },
+        {
+          "name": "rul-macos-aarch64.tar.gz.sha256",
+          "size": 91,
+          "download_count": 1,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.3.0/rul-macos-aarch64.tar.gz.sha256"
+        },
+        {
+          "name": "rul-windows-x86_64.zip",
+          "size": 4280650,
+          "download_count": 1,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.3.0/rul-windows-x86_64.zip"
+        },
+        {
+          "name": "rul-windows-x86_64.zip.sha256",
+          "size": 89,
+          "download_count": 1,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.3.0/rul-windows-x86_64.zip.sha256"
+        }
+      ]
+    },
+    {
+      "id": 474905933,
+      "tag_name": "v1.2.0",
+      "name": "Rul v1.2.0",
+      "published_at": "2026-12-09T08:57:02Z",
+      "prerelease": false,
+      "html_url": "https://github.com/rul-lang/rul/releases/tag/v1.2.0",
+      "body": "## What's Changed\n* feat(aot): add AotTarget::AArch64Macos Mach-O 64, SHA-256 codesign, and kqueue runtime by @tymon5368 in https://github.com/rul-lang/rul/pull/63\n* feat(aot): add AotTarget::X86_64Windows PE32+, Win64 ABI, WaitOnAddress, and WSAPoll runtime by @tymon5368 in https://github.com/rul-lang/rul/pull/64\n* feat(stdlib): add client protocol stdlib, cross-OS OpenSSL 3 TLS, and reference Rust desktop host by @tymon5368 in https://github.com/rul-lang/rul/pull/65\n* chore(release): promote crate version and metadata to official 1.2.0 GA by @tymon5368 in https://github.com/rul-lang/rul/pull/66\n\n\n**Full Changelog**: https://github.com/rul-lang/rul/compare/v1.1.0...v1.2.0",
+      "assets": [
+        {
+          "name": "rul-linux-aarch64.tar.gz",
+          "size": 4122541,
+          "download_count": 1,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.2.0/rul-linux-aarch64.tar.gz"
+        },
+        {
+          "name": "rul-linux-aarch64.tar.gz.sha256",
+          "size": 91,
+          "download_count": 1,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.2.0/rul-linux-aarch64.tar.gz.sha256"
+        },
+        {
+          "name": "rul-linux-x86_64.tar.gz",
+          "size": 4323818,
+          "download_count": 1704,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.2.0/rul-linux-x86_64.tar.gz"
+        },
+        {
+          "name": "rul-linux-x86_64.tar.gz.sha256",
+          "size": 90,
+          "download_count": 3,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.2.0/rul-linux-x86_64.tar.gz.sha256"
+        },
+        {
+          "name": "rul-macos-aarch64.tar.gz",
+          "size": 3891641,
+          "download_count": 1,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.2.0/rul-macos-aarch64.tar.gz"
+        },
+        {
+          "name": "rul-macos-aarch64.tar.gz.sha256",
+          "size": 91,
+          "download_count": 1,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.2.0/rul-macos-aarch64.tar.gz.sha256"
+        },
+        {
+          "name": "rul-windows-x86_64.zip",
+          "size": 3810736,
+          "download_count": 1,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.2.0/rul-windows-x86_64.zip"
+        },
+        {
+          "name": "rul-windows-x86_64.zip.sha256",
+          "size": 89,
+          "download_count": 1,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.2.0/rul-windows-x86_64.zip.sha256"
+        }
+      ]
+    },
+    {
+      "id": 473667459,
+      "tag_name": "v1.1.0",
+      "name": "Rul v1.1.0",
+      "published_at": "2026-12-08T11:58:28Z",
+      "prerelease": false,
+      "html_url": "https://github.com/rul-lang/rul/releases/tag/v1.1.0",
+      "body": "## What's Changed\n* feat(v1.1): add Section 5d RLFX C-ABI shared libraries (.so) and trap-isolated landing pad by @tymon5368 in https://github.com/rul-lang/rul/pull/57\n* feat(v1.1): add Section 5c RLFF v2 worker_safe FFI and pthread TaskSpawn TLS by @tymon5368 in https://github.com/rul-lang/rul/pull/58\n* feat(v1.1): add FuncProofBase proof windows, .rls const/record schema lowerer, and stdlib/slab by @tymon5368 in https://github.com/rul-lang/rul/pull/59\n* docs(readme): acknowledge AWS Open Source Credits Program by @tymon5368 in https://github.com/rul-lang/rul/pull/60\n* chore(release): promote crate version and metadata to official 1.1.0 GA by @tymon5368 in https://github.com/rul-lang/rul/pull/61\n\n\n**Full Changelog**: https://github.com/rul-lang/rul/compare/v1.0.0...v1.1.0",
+      "assets": [
+        {
+          "name": "rul-linux-aarch64.tar.gz",
+          "size": 3496600,
+          "download_count": 1,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.1.0/rul-linux-aarch64.tar.gz"
+        },
+        {
+          "name": "rul-linux-aarch64.tar.gz.sha256",
+          "size": 91,
+          "download_count": 1,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.1.0/rul-linux-aarch64.tar.gz.sha256"
+        },
+        {
+          "name": "rul-linux-x86_64.tar.gz",
+          "size": 3679141,
+          "download_count": 4,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.1.0/rul-linux-x86_64.tar.gz"
+        },
+        {
+          "name": "rul-linux-x86_64.tar.gz.sha256",
+          "size": 90,
+          "download_count": 4,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.1.0/rul-linux-x86_64.tar.gz.sha256"
+        }
+      ]
+    },
+    {
+      "id": 473030425,
+      "tag_name": "v1.0.0",
+      "name": "Rul v1.0.0 — Frozen 128-Bit Binary Language & Dual-Arch Native Toolchain",
+      "published_at": "2026-12-07T23:38:08Z",
+      "prerelease": false,
+      "html_url": "https://github.com/rul-lang/rul/releases/tag/v1.0.0",
+      "body": "## Rul (`v1.0.0`) — Official General Availability & `.rl` `v1.0` Binary Freeze\n\nFirst stable **General Availability (`v1.0.0`)** release of **Rul (`.rl`)**, freezing the 128-bit (`16-byte` `NodeFrame`) binary container (`RL_MAGIC = b\"RUL\\x00\\x01\\x00\\x00\\x00\"`) and 105-opcode ISA specification ([`docs/rul_spec_v1.md`](https://github.com/rul-lang/rul/blob/v1.0.0/docs/rul_spec_v1.md)).\n\n### Highlights\n- **Frozen 105-Opcode Binary ISA & Capability-Gated Turing-Completeness**:\n  - `CAP_NONE` (`0x0`) guarantees mathematically total termination with pre-execution `StaticCostSummary`; `CAP_DIVERGE` (`0x08`) unlocks general recursion, dynamic growable regions (up to `64 x 256 MiB`), verified module linking (`RLMK` v1), Linux OS/network I/O, share-nothing `1:1` thread-per-core MPMC channels, and `CAP_FFI` (`RLFF` v1) C-ABI calls.\n- **Dual Zero-LLVM Native Backends (`x86_64` + `AArch64`)**:\n  - Direct single-pass linear-scan native compilation (`~26–48 ns/node`, `< 1 ms` for 7,000-node HTTP/1.1 + SQLite services producing `<= 64 KiB` `ELF64` binaries) with zero external Rust crate dependencies and `#![forbid(unsafe_code)]`.\n- **Formal Verification & 64-Program Cross-Arch Conformance**:\n  - 5 Kani bounded model-checking proofs (`src/kani_proofs.rs`), 250,000-iteration deterministic adversarial & multi-tier differential fuzzing, and 64/64 cross-architecture conformance programs (`50` `Rul-50` synthesis tasks + `14` Milestone 1–5 exit programs) verified across `Tier 0 == ELF64 AOT`.\n- **Self-Onboarding `rul-mcp` Server for AI Agents (`96%` `pass@1` / `98%` `pass@2`)**:\n  - Cold-start MCP resources (`rul://spec/isa-card`, `rul://stdlib/*`), `rul_isa_reference`, `rul_link_modules` with zero-copy `.rl` binary handoff (`rl_path`), differential testing (`rul_test_differential`), and structured `RUL-E001..RUL-E088` repair hints.\n- **100% Static Zero-`GLIBC` Multi-Arch Linux Tarballs (`musl` `static-pie`)**:\n  - Prebuilt `rul`, `rul-mcp`, and `rul-bench` binaries for Linux `x86_64` and `AArch64` carry **zero `(NEEDED)` dynamic library dependencies**, running out of the box on Alpine, Debian, Ubuntu, RHEL, Arch, and minimal scratch/distroless containers.\n\n### One-Line Installation\n```sh\ncurl -fsSL https://raw.githubusercontent.com/rul-lang/rul/main/install.sh | sh\n```\n",
+      "assets": [
+        {
+          "name": "rul-linux-aarch64.tar.gz",
+          "size": 3258111,
+          "download_count": 2,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.0.0/rul-linux-aarch64.tar.gz"
+        },
+        {
+          "name": "rul-linux-aarch64.tar.gz.sha256",
+          "size": 91,
+          "download_count": 1,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.0.0/rul-linux-aarch64.tar.gz.sha256"
+        },
+        {
+          "name": "rul-linux-x86_64.tar.gz",
+          "size": 3440395,
+          "download_count": 4,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.0.0/rul-linux-x86_64.tar.gz"
+        },
+        {
+          "name": "rul-linux-x86_64.tar.gz.sha256",
+          "size": 90,
+          "download_count": 2,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.0.0/rul-linux-x86_64.tar.gz.sha256"
+        }
+      ]
+    },
+    {
+      "id": 472656744,
+      "tag_name": "v1.0.0-rc.3",
+      "name": "Rul v1.0.0-rc.3",
+      "published_at": "2026-12-07T17:26:37Z",
+      "prerelease": true,
+      "html_url": "https://github.com/rul-lang/rul/releases/tag/v1.0.0-rc.3",
+      "body": "## What's Changed\n* docs(rfc): add Rul v1.1 & v1.2 embedded systems and cross-OS desktop RFC by @tymon5368 in https://github.com/rul-lang/rul/pull/53\n* feat(rc3): static zero-GLIBC musl tarballs, x86_64 codegen polish & MCP rl_path handoff by @tymon5368 in https://github.com/rul-lang/rul/pull/54\n* chore(release): bump crate version to 1.0.0-rc.3 by @tymon5368 in https://github.com/rul-lang/rul/pull/55\n\n\n**Full Changelog**: https://github.com/rul-lang/rul/compare/v1.0.0-rc.2...v1.0.0-rc.3",
+      "assets": [
+        {
+          "name": "rul-linux-aarch64.tar.gz",
+          "size": 3258093,
+          "download_count": 1,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.0.0-rc.3/rul-linux-aarch64.tar.gz"
+        },
+        {
+          "name": "rul-linux-aarch64.tar.gz.sha256",
+          "size": 91,
+          "download_count": 1,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.0.0-rc.3/rul-linux-aarch64.tar.gz.sha256"
+        },
+        {
+          "name": "rul-linux-x86_64.tar.gz",
+          "size": 3440400,
+          "download_count": 2,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.0.0-rc.3/rul-linux-x86_64.tar.gz"
+        },
+        {
+          "name": "rul-linux-x86_64.tar.gz.sha256",
+          "size": 90,
+          "download_count": 2,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.0.0-rc.3/rul-linux-x86_64.tar.gz.sha256"
+        }
+      ]
+    },
+    {
+      "id": 471793067,
+      "tag_name": "v1.0.0-rc.2",
+      "name": "Rul v1.0.0-rc.2 — Self-Onboarding rul-mcp Server & Full Toolchain Parity",
+      "published_at": "2026-12-07T03:58:22Z",
+      "prerelease": true,
+      "html_url": "https://github.com/rul-lang/rul/releases/tag/v1.0.0-rc.2",
+      "body": "## Rul `v1.0.0-rc.2` (Release Candidate 2)\n\nUpgrades the standalone **`rul-mcp`** Model Context Protocol server for zero-context cold-start AI agent onboarding and full CLI-to-MCP toolchain parity — with **zero `.rl` `v1.0` binary format changes** (`RL_MAGIC = b\"RUL\\x00\\x01\\x00\\x00\\x00\"`, 105 frozen opcodes, 13 `ProofRuleKind`s) and **zero external crates**.\n\n### Highlights (`#51`, `#52`)\n- **Cold-Start AI Agent Onboarding (`initialize` + `resources/*` + `prompts/*` + `rul_isa_reference`)**:\n  - Embeds [`docs/rul_isa_card_v1.md`](https://github.com/rul-lang/rul/blob/v1.0.0-rc.2/docs/rul_isa_card_v1.md) (**105/105** opcodes, **13/13** `ProofRuleKind`s, capabilities, modular `import`/`export`, worked examples) and all **6 zero-new-opcode standard library modules** (`stdlib/{vec,string,hashmap,io,http,sqlite}.rls`) directly inside `rul-mcp` via `include_str!`.\n  - Adds MCP `2024-11-05` `initialize` `instructions`, `resources/list`, `resources/templates/list`, `resources/read` (`rul://spec/isa-card`, `rul://spec/diagnostics`, `rul://stdlib/catalog`, `rul://stdlib/*`), `prompts/list`, `prompts/get` (`write_verified_rul_program`), and the `rul_isa_reference` tool.\n- **Full CLI-to-MCP Toolchain Parity (`10` MCP Tools)**:\n  - **`rul_link_modules`**: In-memory multi-module verification & linking with automatic built-in `stdlib` prepending, lossless `linked_rls`, optional `.rl` output file, and structured `RUL-E080..E088` diagnostics.\n  - **`rul_decompile_and_inspect`**: Lossless `.rl` (`rl_hex` / `rl_path`) $\\leftrightarrow$ `.rls` decompilation and 128-bit `NodeFrame` disassembly with `RUL-E001..E013` format diagnostics.\n  - **`rul_test_differential`**: Supports custom `stdin_utf8`, `stdin_hex` (`<= 256 KiB`), and `args` (`<= 64`) comparing `Tier 0 == native ELF64 AOT` while unconditionally rejecting mutating/non-deterministic `CAP_FS_WRITE | CAP_NET | CAP_CLOCK | CAP_FFI`.\n  - Uniform `[RUL-E0xx] HINT / FIX` repair guidance across all MCP tools.\n\n### Install / Upgrade (`v1.0.0-rc.2`)\n```sh\ncurl -fsSL https://raw.githubusercontent.com/rul-lang/rul/v1.0.0-rc.2/install.sh | RUL_VERSION=v1.0.0-rc.2 sh\n```\n",
+      "assets": [
+        {
+          "name": "rul-linux-aarch64.tar.gz",
+          "size": 3301941,
+          "download_count": 1,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.0.0-rc.2/rul-linux-aarch64.tar.gz"
+        },
+        {
+          "name": "rul-linux-aarch64.tar.gz.sha256",
+          "size": 91,
+          "download_count": 1,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.0.0-rc.2/rul-linux-aarch64.tar.gz.sha256"
+        },
+        {
+          "name": "rul-linux-x86_64.tar.gz",
+          "size": 3398989,
+          "download_count": 8,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.0.0-rc.2/rul-linux-x86_64.tar.gz"
+        },
+        {
+          "name": "rul-linux-x86_64.tar.gz.sha256",
+          "size": 90,
+          "download_count": 7,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.0.0-rc.2/rul-linux-x86_64.tar.gz.sha256"
+        }
+      ]
+    },
+    {
+      "id": 471662860,
+      "tag_name": "v1.0.0-rc.1",
+      "name": "Rul v1.0.0-rc.1 (Release Candidate 1)",
+      "published_at": "2026-12-07T00:29:06Z",
+      "prerelease": true,
+      "html_url": "https://github.com/rul-lang/rul/releases/tag/v1.0.0-rc.1",
+      "body": "## What's Changed\n* feat(v1.0): add Linux AArch64 static ELF64 backend for 70 core and NEON opcodes by @tymon5368 in https://github.com/rul-lang/rul/pull/45\n* feat(v1.0): complete 105-opcode Linux AArch64 parity for syscalls, MPMC channels, tasks, and dynamic CAP_FFI by @tymon5368 in https://github.com/rul-lang/rul/pull/47\n* feat(v1.0): add adversarial/differential fuzzing suite and Kani bounded model-checking proofs by @tymon5368 in https://github.com/rul-lang/rul/pull/48\n* feat(v1.0): freeze .rl v1.0 spec, 64-program cross-arch conformance, and multi-arch release by @tymon5368 in https://github.com/rul-lang/rul/pull/49\n* chore(release): bump version to 1.0.0-rc.1 by @tymon5368 in https://github.com/rul-lang/rul/pull/50\n\n\n**Full Changelog**: https://github.com/rul-lang/rul/compare/v0.9.0...v1.0.0-rc.1",
+      "assets": [
+        {
+          "name": "rul-linux-aarch64.tar.gz",
+          "size": 3117183,
+          "download_count": 3,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.0.0-rc.1/rul-linux-aarch64.tar.gz"
+        },
+        {
+          "name": "rul-linux-aarch64.tar.gz.sha256",
+          "size": 91,
+          "download_count": 2,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.0.0-rc.1/rul-linux-aarch64.tar.gz.sha256"
+        },
+        {
+          "name": "rul-linux-x86_64.tar.gz",
+          "size": 3212365,
+          "download_count": 3,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.0.0-rc.1/rul-linux-x86_64.tar.gz"
+        },
+        {
+          "name": "rul-linux-x86_64.tar.gz.sha256",
+          "size": 90,
+          "download_count": 2,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v1.0.0-rc.1/rul-linux-x86_64.tar.gz.sha256"
+        }
+      ]
+    },
+    {
+      "id": 470355751,
+      "tag_name": "v0.9.0",
+      "name": "Rul v0.9.0 — C ABI Ecosystem FFI & AI Synthesis (pass@1)",
+      "published_at": "2026-12-05T13:42:27Z",
+      "prerelease": false,
+      "html_url": "https://github.com/rul-lang/rul/releases/tag/v0.9.0",
+      "body": "## What's Changed\n* feat(v0.9): add CAP_FFI, Section 5c RLFF table, and FFI verifier/linker by @tymon5368 in https://github.com/rul-lang/rul/pull/40\n* feat(v0.9): add dynamic ELF64 AOT backend and zero-unsafe Tier 0 FFI bridge by @tymon5368 in https://github.com/rul-lang/rul/pull/41\n* feat(v0.9): add structured JSON diagnostics, repair hints, and rul-mcp upgrade by @tymon5368 in https://github.com/rul-lang/rul/pull/42\n* feat(v0.9): add SQLite+SHA256 HTTP service, Rul-50 benchmark, and v0.9 spec by @tymon5368 in https://github.com/rul-lang/rul/pull/43\n* chore(release): v0.9.0 by @tymon5368 in https://github.com/rul-lang/rul/pull/44\n\n\n**Full Changelog**: https://github.com/rul-lang/rul/compare/v0.8.0...v0.9.0",
+      "assets": []
+    },
+    {
+      "id": 469866238,
+      "tag_name": "v0.8.0",
+      "name": "v0.8.0",
+      "published_at": "2026-12-05T00:02:09Z",
+      "prerelease": false,
+      "html_url": "https://github.com/rul-lang/rul/releases/tag/v0.8.0",
+      "body": "## What's Changed\n* feat(v0.8): add typed channels, region transfer, and chan linking by @tymon5368 in https://github.com/rul-lang/rul/pull/35\n* feat(v0.8): add worker tasks, eventfd, reuseport, and shared VFDs by @tymon5368 in https://github.com/rul-lang/rul/pull/36\n* feat(v0.8): add stdlib/http.rls parser, codec, and shard KV store by @tymon5368 in https://github.com/rul-lang/rul/pull/37\n* feat(v0.8): add HTTP/1.1 KV server, Go/Axum benchmarks, and v0.8 spec by @tymon5368 in https://github.com/rul-lang/rul/pull/38\n* chore(release): v0.8.0 by @tymon5368 in https://github.com/rul-lang/rul/pull/39\n\n\n**Full Changelog**: https://github.com/rul-lang/rul/compare/v0.7.0...v0.8.0",
+      "assets": []
+    },
+    {
+      "id": 468796968,
+      "tag_name": "v0.7.0",
+      "name": "v0.7.0",
+      "published_at": "2026-12-04T07:01:21Z",
+      "prerelease": false,
+      "html_url": "https://github.com/rul-lang/rul/releases/tag/v0.7.0",
+      "body": "## What's Changed\n* feat(v0.7): implement Milestone 3a OS capabilities, args, SysExit, and FS/clock syscalls by @tymon5368 in https://github.com/rul-lang/rul/pull/30\n* feat(v0.7): implement Milestone 3b IPv4/IPv6 TCP/UDP sockets and epoll multiplexing by @tymon5368 in https://github.com/rul-lang/rul/pull/31\n* feat(v0.7): implement Milestone 3c RegionColumn & RegionColumnStore AVX2 SIMD bridge by @tymon5368 in https://github.com/rul-lang/rul/pull/32\n* feat(v0.7): add CLI exit programs, AVX2 csv_agg, and 91-opcode spec by @tymon5368 in https://github.com/rul-lang/rul/pull/33\n* chore(release): bump version to 0.7.0 and finalize v0.7.0 docs by @tymon5368 in https://github.com/rul-lang/rul/pull/34\n\n\n**Full Changelog**: https://github.com/rul-lang/rul/compare/v0.6.0...v0.7.0",
+      "assets": []
+    },
+    {
+      "id": 459226704,
+      "tag_name": "v0.6.0",
+      "name": "v0.6.0",
+      "published_at": "2026-11-26T09:59:24Z",
+      "prerelease": false,
+      "html_url": "https://github.com/rul-lang/rul/releases/tag/v0.6.0",
+      "body": "## What's Changed\n* feat(v0.6): implement Milestone 2a (v0-6-ownership-1) region typestate, frame rule & static cost summary by @tymon5368 in https://github.com/rul-lang/rul/pull/25\n* feat(v0.6): implement Milestone 2b (v0-6-data-dispatch-2) const_data section, dense BrTable & typed CallIndirect by @tymon5368 in https://github.com/rul-lang/rul/pull/26\n* feat(v0.6): implement Milestone 2c (v0-6-linker-3) module export/import metadata & rul link by @tymon5368 in https://github.com/rul-lang/rul/pull/27\n* feat(v0.6): implement Milestone 2d (v0-6-stdlib-exit-4) region-backed stdlib, linked exit programs & v0.6 docs by @tymon5368 in https://github.com/rul-lang/rul/pull/28\n* chore(release): bump version to 0.6.0 and finalize v0.6.0 docs by @tymon5368 in https://github.com/rul-lang/rul/pull/29\n\n\n**Full Changelog**: https://github.com/rul-lang/rul/compare/v0.5.0...v0.6.0",
+      "assets": []
+    },
+    {
+      "id": 452528931,
+      "tag_name": "v0.5.0",
+      "name": "v0.5.0",
+      "published_at": "2026-11-20T10:04:49Z",
+      "prerelease": false,
+      "html_url": "https://github.com/rul-lang/rul/releases/tag/v0.5.0",
+      "body": "## Rul (`.rl`) v0.5.0 — Turing-Complete Core (60-Opcode ISA)\n\n**Milestone 1 (`v0.5.0`)** takes Rul from a 29-opcode columnar SIMD compute engine to a **60-opcode Turing-complete 128-bit binary programming language** with zero-LLVM microsecond Linux `x86_64` `ELF64` compilation, single-pass `O(N)` verification, host-independent fail-closed recursion/stack bounds, and a linear-scan scalar register allocator that beats the `<= 2.0x` vs `rustc -O` performance gate across all five exit programs.\n\n---\n\n### Highlights\n\n1. **Structured Control Flow, Typed Scalar Locals & `CAP_DIVERGE` (`v0-5-tc-core-1`, PR #20)**\n   - Added WASM-style single-pass structured control flow (`Block`, `Loop`, `If`, `Else`, `End`, `Br`, `BrIf`), `ConstI64`, and 64 definitely-initialized typed scalar locals (`LocalGet`, `LocalSet`) with `BlockSig` / `LoopBound` witnesses.\n   - **Termination as a Capability Policy (`CAP_DIVERGE = 0x08`)**: Without `CAP_DIVERGE`, every `Loop` requires a verified `LoopBound` proof and recursive calls are rejected at load time (guaranteed termination for sandboxes/UDFs). With `CAP_DIVERGE`, unbounded loops and general recursion are permitted.\n\n2. **`I64`/`U8` Arithmetic, Declared Growable Regions & Byte I/O (`v0-5-tc-core-2`, PR #21)**\n   - Added `ElemType::U8`, bitwise/shift/cast/checked `Div`/`Rem`, `CmpLtU`, and `MaskNot` with deterministic fail-closed traps (`exit 72` int div/rem error, `exit 73` cast out of range).\n   - Added statically declared growable regions (`RegionDecl`, `RegionNew`, `RegionGrow`, `RegionLen`, `RegionLoad`, `RegionStore`, `RegionFree`) backed by Linux `SYS_mmap`/`SYS_mremap`/`SYS_munmap`, declarative byte input/output regions (`u8:input` / `u8:output`), default runtime bounds checks (`exit 71`), and `RegionIndexInBounds` proof-based bounds-check elision.\n\n3. **Modular Function Table, Recursion, Host-Independent Stack Budget & Brainf\\*ck Proof (`v0-5-tc-core-3`, PR #22)**\n   - Added `Func`..`End` modular scopes (`Func`, `Return`, `Call`, `CallArg`, `ProofRuleKind::FuncSig = 5`) with function-id indexing (>255 functions, >65,536 total nodes) and function-relative node operands.\n   - Enforced host-independent deterministic limits (`MAX_CALL_DEPTH = 4096`, `MAX_STACK_UNITS = 1 << 20`, private `mmap` stack with bottom `PROT_NONE` guard page, fail-closed `exit 75` even under `ulimit -s 64`).\n   - Shipped all five `v0.5` exit programs passing `Tier 0 == ELF64 AOT` bit-for-bit: **Brainf\\*ck interpreter**, recursive `fib`, in-place `quicksort`, prime `sieve`, and FIPS 180-4 `sha256`.\n\n4. **Single-Pass Linear-Scan Scalar Register Allocator & Performance Gate (`v0-5-tc-core-4`, PR #23)**\n   - Replaced the one-stack-slot-per-node structured emitter in `src/aot.rs` with a single-pass linear-scan allocator over 10 GPRs (`rdi`/`rsi`/`rdx`/`rcx`, `rbx`/`r12`/`r13`/`r8`/`r9`/`r10`) and 14 `XMM` registers (`xmm2..=xmm15`), reusing spill slots strictly within `8 * func_frame_units(f)` bytes.\n   - **Codegen Linearity**: `stress_6k` (6,000 nodes) compiles in `158–190 µs` (`26–32 ns/node`) and `stress_60k` (60,000 nodes) in `1.60–1.93 ms` (`27–32 ns/node`, **`~10.1x`** scaling for 10x nodes).\n   - **`v0.5` Exit Performance Gate (`ELF64 AOT` vs `rustc -O`, byte-identical stdout, `<= 2.0x` target)**:\n     | Benchmark | Rul `ELF64` vs `rustc -O` | Binary Size | Codegen Time |\n     | :--- | ---: | ---: | ---: |\n     | `fib(40)` | **`1.73x–1.98x`** | `1,262 B` | `~3.6–4.3 µs` |\n     | `quicksort` (2M `I64`s) | **`1.46x`** | `2,084 B` | `~6.6–8.5 µs` |\n     | `sieve` (`N = 50M`) | **`1.13x`** | `1,752 B` | `~5.0–6.1 µs` |\n     | `sha256` (64 MiB) | **`1.41x–1.66x`** | `5,368 B` | `~23.7–30.1 µs` |\n     | `brainfuck` (3x nested loop) | **`1.55x–1.57x`** | `2,964 B` | `~8.3–10.0 µs` |\n\n5. **Columnar SIMD Upgrades & Safety Hardening (Phases P0, P1, P1b — PRs #17, #19)**\n   - Linear-scan 256-bit AVX2 `YMM` register allocator (`ymm2..ymm13`) + explicit `Opcode::Fma` (`0x27`) (`BM-HORNER-50`: `3.33x` faster than hand-written 8-acc C/Rust, `2,877 B` ELF64 compiled in `10.07 µs`).\n   - Branchless 4-lane AVX2 + FMA3 vectorized `Ln`/`Exp` (`< 1e-13` relative error vs `libm`).\n   - Hardened `ArenaSlice`/`Gather` effective bounds, exact IEEE-754 integer index validation, `SYS_lseek` file-size checks (zero `SIGBUS`), and 1 GiB arena input limit.\n\n---\n\n### Install Prebuilt Linux `x86_64` Binaries\n\n```bash\ncurl -fsSL https://raw.githubusercontent.com/rul-lang/rul/main/install.sh | sh\n```\n\nOr build from source:\n\n```bash\ncargo install --git https://github.com/rul-lang/rul --tag v0.5.0 --bins --force\n```\n\n**Full Changelog**: https://github.com/rul-lang/rul/compare/v0.4.0...v0.5.0\n",
+      "assets": [
+        {
+          "name": "rul-linux-x86_64.tar.gz",
+          "size": 1515469,
+          "download_count": 3,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v0.5.0/rul-linux-x86_64.tar.gz"
+        },
+        {
+          "name": "rul-linux-x86_64.tar.gz.sha256",
+          "size": 90,
+          "download_count": 2,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v0.5.0/rul-linux-x86_64.tar.gz.sha256"
+        }
+      ]
+    },
+    {
+      "id": 432513993,
+      "tag_name": "v0.4.0",
+      "name": "v0.4.0",
+      "published_at": "2026-11-03T09:51:21Z",
+      "prerelease": false,
+      "html_url": "https://github.com/rul-lang/rul/releases/tag/v0.4.0",
+      "body": "## Rul (`.rl`) v0.4.0 Highlights\n\n1. **Expanded 29-Opcode Periodic Table (`src/bytecode.rs`, `src/verifier.rs`, `src/transpiler.rs`)**:\n   - Added 9 mathematical, transcendental, logical-mask, and reduction opcodes (`Abs`, `Sqrt`, `Floor`, `Ceil`, `Ln`, `Exp`, `MaskAnd`, `MaskOr`, `ReduceMin`) with full $O(N)$ static verification and lossless `.rls` $\\leftrightarrow$ `.rl` round-trip assembly.\n2. **Multi-Reduction + Post-Reduction Scalar DAGs in Tier 2 & Standalone `ELF64` AOT (`src/engine.rs`, `src/aot.rs`)**:\n   - Single-pass 4-phase $O(N)$ node classification (`Const`, `Column`, `Reduce`, `PostReduceScalar`).\n   - Tier 2 L1-Tile Engine evaluates $K \\ge 1$ reductions (`ReduceSum`, `ReduceMax`, `ReduceMin`) simultaneously in `1,024`-element (`8 KB`) L1-cache tiles (`0 bytes` of intermediate column allocation) across both single-core and `MultiCore` execution, followed by scalar epilogue evaluation (e.g., L2-normalized Cosine Similarity $\\frac{\\sum q_i d_i}{\\sqrt{\\sum q_i^2}\\sqrt{\\sum d_i^2}}$).\n   - Standalone `x86_64` AVX2 (`YMM`) + SSE2 (`XMM`) + hardware x87 (`fyl2x`, `f2xm1`, `fscale`) `ELF64` AOT compiler allocates per-reduction 64-byte stack accumulator blocks and emits post-loop scalar epilogues (`628–1037 bytes` total binary size), while failing closed (`Err(AotError::UnsupportedGraph)`) on multi-pass column dependencies.\n3. **Differential Equivalence Enforcement in `rul run` (`src/bin/rul.rs`)**:\n   - `rul run` automatically verifies `Tier 0 Oracle == Tier 2 Fused == Standalone ELF64 AOT` (`NaN == NaN`, matching `±Inf` sign, `< 1e-9` relative/absolute tolerance).\n4. **Open-Source Community Standards**:\n   - Added [`CONTRIBUTING.md`](./CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md), and [`SECURITY.md`](./SECURITY.md).",
+      "assets": []
+    },
+    {
+      "id": 431130766,
+      "tag_name": "v0.3.1",
+      "name": "v0.3.1",
+      "published_at": "2026-11-02T06:24:09Z",
+      "prerelease": false,
+      "html_url": "https://github.com/rul-lang/rul/releases/tag/v0.3.1",
+      "body": "## Rul (`.rl`) v0.3.1 Release Highlights\n\n### 1. Multi-Arena Data Loading & Zero-Copy AOT Path (#6, #9, #10)\n- `rul run`, `rul autotune`, and `rul trace` now load real user columns from `data/arena_<idx>.bin` for **any** declared arena count (`1..N` columns).\n- Partial arena files (some present, others missing) now fail closed with an explicit error instead of silently falling back to synthetic demo data.\n- Single-arena `rul run` passes `data/arena_0.bin` directly to the standalone `ELF64` executable (zero-copy disk I/O), and `rul trace` / `rul autotune` never write redundant `build/arena_input.bin` artifacts.\n\n### 2. MCP Server (`rul-mcp`) Synthetic Data Disclosure & `rul_trace` (#7, #9, #10)\n- `rul_test_differential`, `rul_autotune_schedule`, and `rul_trace` include an explicit `DATA_SOURCE: SYNTHETIC_PATTERN` header line and disclose in `tools/list` that they execute on deterministic in-memory sample arenas.\n- Synchronized `rul-mcp` `serverInfo.version` directly with `CARGO_PKG_VERSION` (`0.3.1`).\n\n### 3. Out-of-the-Box `rul-bench` Execution (#8, #9)\n- `rul-bench` automatically creates `target/` before writing benchmark artifacts, running cleanly from any working directory.\n\n### 4. Includes All `v0.3.0` Core Engine & Verifier Upgrades\n- **20-Opcode ISA**: Added `Div`, `Min`, `Max`, `CmpLt`, and `CmpEq` across all 3 execution tiers and the standalone Linux `x86_64` AVX2 `ELF64` AOT compiler.\n- **White-Box Execution Tracer (`rul trace` & `rul_trace`)**: Deterministic per-node telemetry (`min`, `max`, `sum/trues`, `NaN/Inf` count, and sample values).\n- **Single-Pass `O(N)` Verifier Hardening**: `u16::MAX` `TokenVersionOverflow` protection, strict `origin_arena` binding for `ProofEntry`, and exact integer validation on `Gather`.\n\n### One-Line Install (Linux `x86_64`)\n```sh\ncurl -fsSL https://raw.githubusercontent.com/rul-lang/rul/main/install.sh | sh\n```",
+      "assets": [
+        {
+          "name": "rul-linux-x86_64.tar.gz",
+          "size": 1062319,
+          "download_count": 2,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v0.3.1/rul-linux-x86_64.tar.gz"
+        },
+        {
+          "name": "rul-linux-x86_64.tar.gz.sha256",
+          "size": 90,
+          "download_count": 1,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v0.3.1/rul-linux-x86_64.tar.gz.sha256"
+        }
+      ]
+    },
+    {
+      "id": 426473976,
+      "tag_name": "v0.2.0",
+      "name": "v0.2.0",
+      "published_at": "2026-10-28T09:34:45Z",
+      "prerelease": false,
+      "html_url": "https://github.com/rul-lang/rul/releases/tag/v0.2.0",
+      "body": "## Rul (`.rl`) v0.2.0 Release Highlights\n\n### 1. Official Standalone `rul` Toolchain CLI (`Zero-Cargo` Project Workflow)\nNew users and Autonomous AI Agents can now install `rul` in a single command (**without needing Rust or `cargo` installed** on Linux `x86_64`) and scaffold pure `.rl` / `.rls` projects anywhere:\n\n```bash\ncurl -fsSL https://raw.githubusercontent.com/rul-lang/rul/main/install.sh | sh\nrul new my-ai-pipeline\ncd my-ai-pipeline\nrul check\nrul build\nrul run\nrul autotune\n```\n\n### 2. Prebuilt Zero-Dependency Linux `x86_64` Binaries Attached\n- `rul-linux-x86_64.tar.gz` (contains `rul`, `rul-mcp`, and `rul-bench`)\n- `rul-linux-x86_64.tar.gz.sha256`\n\n### 3. Official 1-Bit Monochrome Binary Block Brand Identity\n- Added `assets/logo/` suite (`rul-mark.svg`, `rul-mark-inverted.svg`, `rul-banner-dark.svg`, `rul-banner-light.svg`, `rul-favicon.svg`).",
+      "assets": [
+        {
+          "name": "rul-linux-x86_64.tar.gz",
+          "size": 1036377,
+          "download_count": 5,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v0.2.0/rul-linux-x86_64.tar.gz"
+        },
+        {
+          "name": "rul-linux-x86_64.tar.gz.sha256",
+          "size": 90,
+          "download_count": 3,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v0.2.0/rul-linux-x86_64.tar.gz.sha256"
+        }
+      ]
+    },
+    {
+      "id": 426333070,
+      "tag_name": "v0.1.0",
+      "name": "v0.1.0",
+      "published_at": "2026-10-28T06:36:45Z",
+      "prerelease": false,
+      "html_url": "https://github.com/rul-lang/rul/releases/tag/v0.1.0",
+      "body": "# Rul (`.rl`) v0.1.0 — The AI-Native 128-Bit Binary Programming Language & Execution Engine\n\n> **Original Creator & Lead Architect**: Tran Trong Tri (Tymon Tran) `<tymon3568@gmail.com>`\n> **License**: Dual-licensed under `MIT OR Apache-2.0` (with [`NOTICE`](https://github.com/rul-lang/rul/blob/main/NOTICE) & [`TRADEMARK.md`](https://github.com/rul-lang/rul/blob/main/TRADEMARK.md))\n\n**Rul (`.rl` — Rule-Carrying Unified Linear Graph)** is a new programming language and execution engine designed from first principles **exclusively for Autonomous AI Agents**.\n\nInstead of forcing AI Agents to emit verbose ASCII source text and wait seconds or minutes for lexical parsing, borrow-checking constraint solvers, and 100+ heuristic LLVM passes, Rul represents programs as memory-mapped, zero-copy topological SSA-DAGs where every instruction is a fixed **128-bit (16-byte) `NodeFrame`**:\n\n$$\\text{Artifact (}\\mathtt{.rl}\\text{)} = \\text{Algorithm} + \\text{Schedule} + \\text{Proof}$$\n\n---\n\n## Key Highlights in `v0.1.0`\n\n### 1. Zero-Parse 128-Bit Binary Format (`.rl`) & Shorthand Symbolic Assembler (`.rls`)\n- **64-byte `RulHeader`** (`RL_MAGIC = b\"RUL\\x00\\x01\\x00\\x00\\x00\"`, FNV-1a/BLAKE3-64 graph integrity hash, 64-bit hardware `capability_mask`).\n- **16-byte `ArenaDescriptor` Table**: 64-byte cache-line-aligned Structure-of-Arrays (SoA) columnar memory regions.\n- **16-byte `ProofEntry` Sidecar Table**: Compile-time refinement proofs (`SliceBounds`, `IndexInRange`) eliminating runtime bounds checks.\n- **16-byte `NodeFrame` Instruction DAG**: `[ opcode (u8) | type_lane (u8) | schedule_hint (u8) | proof_idx (u8) | token_op (u32) | in_a (u32) | in_b (u32) ]`.\n- **Token-Minimal `.rls` Symbolic Format**: Compiles AI Agent symbolic shorthand (`A0:f64x8[10000000]`, `$0 = in A0 @1`, ...) to binary `.rl` in **~7 microseconds**.\n\n### 2. Single-Pass $O(N)$ Linear Static Verifier (`2.77 GB/s` Verification Throughput)\n- Verifies a 10,000-node `.rl` program in **57.79 µs (~5.78 ns / 128-bit node)**.\n- Mathematically guarantees 100% absence of non-termination cycles, memory aliasing / use-after-consume (`AffineConsume` + shared `ReadLease`), buffer overflows (`Bounds-Safe by Construction`), and sandbox escapes (`CapabilityMask`).\n\n### 3. 3-Tier Execution Engine, Closed-Loop Auto-Tuner & Zero-LLVM `ELF64` AOT Compiler\n- **Tier 0 (`execute_tier0_oracle`)**: Reference columnar interpreter & `AssertContract` golden oracle.\n- **Tier 1 (`execute_tier1_stencil`)**: Vectorized columnar kernel stencils.\n- **Tier 2 (`execute_tier2_fused` & `execute_tier2_with_zonemap`)**: Whole-graph SIMD register fusion with **0 bytes of intermediate heap allocation**, multi-core work partitioning, and $O(1)$ L1-cache tile skipping (`ArenaZoneMap`).\n- **Direct In-RAM & Standalone `x86_64` `ELF64` AOT Compiler (`src/aot.rs`)**: Emits vectorized **AVX2 (`256-bit ymm`, 4x `f64`/cycle)** standalone Linux executables (~817 bytes total file size!) in **~6.4 microseconds** with zero external linker or LLVM dependency.\n- **Closed-Loop Hardware Auto-Tuner (`autotune_schedule`)**: Sweeps execution policies (`AutoL1Tile`, `SimdStream`, `MultiCore`, `GpuDma`) against hardware telemetry (`GB/s`, nanoseconds) and rewrites `ScheduleHint` bytes automatically.\n\n### 4. Native AI Agent Ecosystem (`rul-mcp`, `rul-cas`, `rul-ffi`)\n- **`rul-mcp` Binary (`src/bin/rul_mcp.rs`)**: Built-in JSON-RPC 2.0 **Model Context Protocol (MCP)** server exposing `rul_assemble_and_verify`, `rul_execute_and_tune`, `rul_compile_aot_elf64`, and `rul_inspect_binary` directly to AI Agents.\n- **`rul-cas` (`src/cas.rs`)**: Content-Addressed Store & Ed25519-style cryptographic provenance registry for verified `.rl` modules.\n- **`rul-ffi` (`src/ffi.rs`)**: Zero-copy C ABI (`rul_verify_bytes_ffi`, `rul_execute_f64_columns_ffi`) and POSIX `mmap` Arena file bridge for Python/Node/C++/Arrow integration.\n\n---\n\n## Production Benchmark Summary (`10,000,000` `f64` Records = `80 MB` SoA)\n\n| Implementation | Median Latency | Effective Bandwidth | Speedup vs. C 8-Acc | Speedup vs. Legacy AoS |\n| :--- | ---: | ---: | ---: | ---: |\n| Legacy Imperative AoS + `Vec::collect()` | `70.66 ms` | `1.13 GB/s` | `0.10x` | `1.00x` |\n| Idiomatic Rust SoA (`filter().map().sum()`) | `19.12 ms` | `4.18 GB/s` | `0.38x` | `3.70x` |\n| Hand-Written C/Rust 8-Acc SoA (1-Core) | `7.32 ms` | `10.92 GB/s` | `1.00x` | `9.65x` |\n| **Rul (`.rl`) Tier 2 Fused SIMD (1-Core)** | **`5.91 ms`** | **`13.53 GB/s`** | **`1.24x`** | **`11.95x`** |\n| **Rul (`.rl`) Tier 2 Auto-MultiCore (All)** | **`3.19 ms`** | **`25.04 GB/s`** | **`2.29x`** | **`22.12x`** |\n| **Rul (`.rl`) Tier 2 MultiCore + ZoneMap** | **`1.55 ms`** | **`51.53 GB/s`** | **`4.72x`** | **`45.51x`** |\n\n---\n\n## Attached Release Assets & Cryptographic Provenance\n\n- `rul-v0.1.0-x86_64-unknown-linux-gnu.tar.gz`: Prebuilt Linux `x86_64` binaries (`rul-bench`, `rul-mcp`), canonical `risk_pipeline.rl` (192B), `risk_pipeline.rls`, standalone `risk_pipeline_aot` ELF64 binary (817B), and specification docs.\n- `WHITEPAPER_RUL_V0_1.md`: Technical Whitepaper & Empirical Evaluation.\n- `PROOF_OF_AUTHORSHIP.sha256` & `PROOF_OF_AUTHORSHIP.sha256.ots`: Cryptographic SHA-256 Prior Art Manifest & OpenTimestamps Bitcoin Blockchain proof.\n- `SHA256SUMS.txt`: SHA-256 checksums for all release assets.\n",
+      "assets": [
+        {
+          "name": "PROOF_OF_AUTHORSHIP.sha256",
+          "size": 1895,
+          "download_count": 1,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v0.1.0/PROOF_OF_AUTHORSHIP.sha256"
+        },
+        {
+          "name": "PROOF_OF_AUTHORSHIP.sha256.ots",
+          "size": 342,
+          "download_count": 2,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v0.1.0/PROOF_OF_AUTHORSHIP.sha256.ots"
+        },
+        {
+          "name": "risk_pipeline.rl",
+          "size": 192,
+          "download_count": 2,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v0.1.0/risk_pipeline.rl"
+        },
+        {
+          "name": "risk_pipeline.rls",
+          "size": 591,
+          "download_count": 2,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v0.1.0/risk_pipeline.rls"
+        },
+        {
+          "name": "rul-v0.1.0-x86_64-unknown-linux-gnu.tar.gz",
+          "size": 701553,
+          "download_count": 3,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v0.1.0/rul-v0.1.0-x86_64-unknown-linux-gnu.tar.gz"
+        },
+        {
+          "name": "SFF_Rul_Budget_1Page.pdf",
+          "size": 3464,
+          "download_count": 1,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v0.1.0/SFF_Rul_Budget_1Page.pdf"
+        },
+        {
+          "name": "SFF_Rul_Long_Form_Application.pdf",
+          "size": 8144,
+          "download_count": 2,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v0.1.0/SFF_Rul_Long_Form_Application.pdf"
+        },
+        {
+          "name": "SFF_Rul_Org_Chart.pdf",
+          "size": 2360,
+          "download_count": 1,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v0.1.0/SFF_Rul_Org_Chart.pdf"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 555,
+          "download_count": 2,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v0.1.0/SHA256SUMS.txt"
+        },
+        {
+          "name": "WHITEPAPER_RUL_V0_1.md",
+          "size": 9532,
+          "download_count": 2,
+          "browser_download_url": "https://github.com/rul-lang/rul/releases/download/v0.1.0/WHITEPAPER_RUL_V0_1.md"
+        }
+      ]
+    }
+  ]
+}

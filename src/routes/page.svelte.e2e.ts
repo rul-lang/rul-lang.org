@@ -1,6 +1,46 @@
 import { expect, test } from '@playwright/test';
 
-test('has expected h1', async ({ page }) => {
+test('homepage renders production v1.3.4 hero, benchmarks, and 12 MCP tools', async ({ page }) => {
 	await page.goto('/');
 	await expect(page.locator('h1')).toBeVisible();
+	await expect(page.getByRole('heading', { name: 'Enzy v0.2.0' })).toBeVisible();
+	await expect(page.getByRole('heading', { name: 'NEP v0.3.2' })).toBeVisible();
+	await expect(page.getByText('rul_lint_and_optimize').first()).toBeVisible();
+});
+
+test('spec page renders and filters 105 frozen opcodes', async ({ page }) => {
+	await page.goto('/spec');
+	await expect(page.locator('h1')).toBeVisible();
+	await expect(page.getByText('Showing 105 of 105 frozen opcodes')).toBeVisible();
+	await page.getByLabel('Filter by opcode or hex').fill('0x92');
+	await expect(page.getByText('Showing 1 of 105 frozen opcodes')).toBeVisible();
+	await expect(page.getByRole('cell', { name: 'FfiCall', exact: true })).toBeVisible();
+});
+
+test('changelog page renders synced releases and filters cleanly', async ({ page }) => {
+	await page.goto('/changelog');
+	await expect(page.locator('h1')).toBeVisible();
+	await expect(page.getByText('v1.3.4').first()).toBeVisible();
+	await page.getByRole('tab', { name: /Pre-release/i }).click();
+	await expect(page.getByText('v1.0.0-rc.3').first()).toBeVisible();
+});
+
+test('roadmap, whitepaper, llms.txt, and mcp.json are accessible', async ({ page, request }) => {
+	await page.goto('/roadmap');
+	await expect(page.locator('h1')).toBeVisible();
+
+	await page.goto('/whitepaper');
+	await expect(page.locator('h1')).toBeVisible();
+
+	const llmsRes = await request.get('/llms.txt');
+	expect(llmsRes.status()).toBe(200);
+	const llmsText = await llmsRes.text();
+	expect(llmsText).toContain('1.3.4');
+	expect(llmsText.toLowerCase()).toContain('production');
+
+	const mcpRes = await request.get('/.well-known/mcp.json');
+	expect(mcpRes.status()).toBe(200);
+	const mcpJson = (await mcpRes.json()) as { version: string; tools: Array<{ name: string }> };
+	expect(mcpJson.version).toBe('1.3.4');
+	expect(mcpJson.tools.map((t) => t.name)).toContain('rul_lint_and_optimize');
 });

@@ -4,20 +4,20 @@
 		getLocalizedSchedulePolicies,
 		getPolicySummary
 	} from '#lib/data/i18nData.js';
+	import { SITE_META } from '#lib/data/siteMeta.js';
 	import * as m from '#lib/paraglide/messages.js';
 	import { workbench } from '#lib/state/workbench.svelte.js';
 
-	const maxBandwidth = 51.53;
 	const policies = $derived(getLocalizedSchedulePolicies());
 	const benchmarks = $derived(getLocalizedBenchmarks80MB());
 </script>
 
 <div class="space-y-6">
 	<!-- Interactive 1-Byte ScheduleHint Selector Strip -->
-	<div class="rounded-2xl border border-subtle bg-surface-1 p-4 sm:p-6">
+	<div class="rounded-xl border border-subtle bg-surface-1 p-4 sm:p-6">
 		<div class="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-grid pb-3">
-			<div class="flex items-center gap-2.5">
-				<span class="font-binary rounded bg-lane-schedule/20 px-2.5 py-1 text-xs font-extrabold text-lane-schedule">
+			<div class="flex flex-wrap items-center gap-2.5">
+				<span class="font-binary rounded-lg bg-lane-schedule/15 px-2.5 py-1 text-xs font-extrabold text-lane-schedule">
 					{m.bench_byte2_label()}: {workbench.activePolicy.byteHex}
 				</span>
 				<span class="font-binary text-xs text-fg-muted">
@@ -25,12 +25,16 @@
 				</span>
 			</div>
 			<span class="font-binary text-xs font-bold text-lane-proof">
-				{workbench.activePolicy.latencyMs} ms · {workbench.activePolicy.bandwidthGBs} GB/s ({workbench.activePolicy.speedupVsC}x vs C)
+				{workbench.activePolicy.latencyMs} ms · {workbench.activePolicy.bandwidthGBs} GB/s
 			</span>
 		</div>
 
 		<!-- 4 Schedule Policy Buttons -->
-		<div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4" role="radiogroup" aria-label="Byte 2 ScheduleHint Policy">
+		<div
+			class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4"
+			role="radiogroup"
+			aria-label="Byte 2 ScheduleHint Policy"
+		>
 			{#each policies as pol (pol.id)}
 				{@const active = workbench.schedulePolicyId === pol.id}
 				<button
@@ -38,7 +42,7 @@
 					role="radio"
 					aria-checked={active}
 					onclick={() => workbench.selectPolicy(pol.id)}
-					class="cursor-pointer rounded-xl border p-3.5 text-left transition-all {active
+					class="cursor-pointer rounded-xl border p-3.5 text-left transition-colors active:scale-[0.98] {active
 						? 'border-lane-schedule bg-surface-2 ring-1 ring-lane-schedule'
 						: 'border-subtle bg-canvas hover:border-strong'}"
 				>
@@ -65,77 +69,62 @@
 		</p>
 	</div>
 
-	<!-- 6-Bar Empirical Benchmark Comparison (80 MB / 10,000,000 f64 Elements) -->
-	<div class="rounded-2xl border border-subtle bg-surface-1 p-4 sm:p-6">
-		<div class="space-y-4">
-			{#each benchmarks as row (row.id)}
-				{@const widthPct = Math.max(4, Math.round((row.bandwidthGBs / maxBandwidth) * 100))}
-				{@const isHighlighted = row.policyId === workbench.schedulePolicyId || row.isWinner}
-				<div
-					class="rounded-xl border p-3.5 transition-colors {row.isRul
-						? isHighlighted
-							? 'border-lane-proof/60 bg-canvas'
-							: 'border-subtle bg-canvas/70'
-						: 'border-grid bg-canvas/40'}"
-				>
-					<div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-						<div class="flex items-center gap-2">
-							<span class="font-bold text-fg-primary">
-								{row.label}
-							</span>
-							<span class="font-binary hidden rounded border border-subtle bg-surface-1 px-2 py-0.5 text-[11px] text-fg-muted md:inline">
-								{row.execMode}
-							</span>
-						</div>
-
-						<div class="font-binary flex items-center gap-3 text-xs">
-							<span class="text-fg-secondary font-semibold">{row.latencyMs.toFixed(2)} ms</span>
-							<span
-								class="w-24 text-right font-black {row.isRul
-									? 'text-lane-proof'
-									: 'text-fg-primary'}"
-							>
-								{row.bandwidthGBs.toFixed(2)} GB/s
-							</span>
-							<span
-								class="hidden w-36 rounded px-2 py-0.5 text-right text-[11px] font-bold sm:inline-block {row.isWinner
-									? 'bg-lane-proof text-canvas'
-									: row.isRul
-										? 'bg-lane-proof/15 text-lane-proof'
-										: row.isBaseline
-											? 'bg-fg-primary text-canvas'
-											: 'bg-surface-2 text-fg-muted'}"
-							>
-								{row.speedupVsC}
-							</span>
-						</div>
-					</div>
-
-					<!-- Progress Bar -->
-					<div class="mt-2.5 h-2.5 w-full overflow-hidden rounded-full bg-surface-2">
-						<div
-							class="h-full rounded-full transition-all duration-300 {row.isWinner
-								? 'bg-lane-proof'
+	<!-- Numeric Table (No Filled Progress Bars) -->
+	<div class="rounded-xl border border-subtle bg-surface-1 p-4 sm:p-6">
+		<div class="overflow-x-auto rounded-lg border border-grid bg-canvas">
+			<table class="font-binary w-full border-collapse text-left text-xs">
+				<thead>
+					<tr class="border-b border-grid bg-surface-2 text-fg-muted">
+						<th scope="col" class="px-3.5 py-2.5">{m.wp_col_impl()}</th>
+						<th scope="col" class="px-3.5 py-2.5">{m.wp_col_mode()}</th>
+						<th scope="col" class="px-3.5 py-2.5 text-right">{m.wp_col_latency()}</th>
+						<th scope="col" class="px-3.5 py-2.5 text-right">{m.wp_col_bw()}</th>
+						<th scope="col" class="px-3.5 py-2.5 text-right">{m.wp_col_speedup()}</th>
+						<th scope="col" class="px-3.5 py-2.5 text-right">vs AoS</th>
+					</tr>
+				</thead>
+				<tbody class="divide-y divide-grid">
+					{#each benchmarks as row (row.id)}
+						{@const isSelectedPolicy = row.policyId === workbench.schedulePolicyId}
+						<tr
+							class={isSelectedPolicy
+								? 'bg-lane-proof/12 font-bold text-fg-primary'
 								: row.isRul
-									? 'bg-lane-algorithm'
-									: row.isBaseline
-										? 'bg-fg-primary'
-										: 'bg-fg-dim'}"
-							style="width: {widthPct}%"
-						></div>
-					</div>
-				</div>
-			{/each}
+									? 'bg-surface-1/40 text-fg-primary'
+									: 'text-fg-secondary'}
+						>
+							<td class="px-3.5 py-2.5 font-bold text-fg-primary">{row.label}</td>
+							<td class="px-3.5 py-2.5 text-fg-muted">{row.execMode}</td>
+							<td class="px-3.5 py-2.5 text-right font-semibold">{row.latencyMs.toFixed(2)} ms</td>
+							<td class="px-3.5 py-2.5 text-right font-black {row.isRul ? 'text-lane-proof' : 'text-fg-primary'}">
+								{row.bandwidthGBs.toFixed(2)} GB/s
+							</td>
+							<td class="px-3.5 py-2.5 text-right">{row.speedupVsC}</td>
+							<td class="px-3.5 py-2.5 text-right text-fg-muted">{row.speedupVsAos}</td>
+						</tr>
+					{/each}
+				</tbody>
+			</table>
 		</div>
 
-		<!-- BM-HORNER-50 Deep Pipeline Callout -->
-		<div class="mt-6 rounded-xl border border-lane-algorithm/30 bg-canvas p-4">
-			<div class="font-binary text-xs font-bold text-lane-algorithm">
-				{m.bench_horner_title()}
+		<!-- Provenance Caveat & Horner-50 Note -->
+		<div class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
+			<div class="rounded-lg border border-grid bg-canvas p-3.5 text-xs leading-relaxed text-fg-muted">
+				<strong class="font-binary text-fg-primary">* Provenance (docs/BENCHMARKS.md):</strong>
+				{m.bench_provenance_note()}
+				<a
+					href="{SITE_META.githubRepo}/blob/main/docs/BENCHMARKS.md"
+					target="_blank"
+					rel="noopener noreferrer"
+					class="font-binary ml-1 font-semibold text-lane-algorithm underline"
+				>
+					docs/BENCHMARKS.md ↗
+				</a>
 			</div>
-			<p class="mt-1 text-xs leading-relaxed text-fg-secondary sm:text-sm">
-				{m.bench_horner_desc()}
-			</p>
+			<div class="rounded-lg border border-grid bg-canvas p-3.5 text-xs leading-relaxed text-fg-secondary">
+				<div class="font-binary font-bold text-lane-algorithm">{m.bench_horner_title()}</div>
+				<p class="mt-1">{m.bench_horner_desc()}</p>
+			</div>
 		</div>
 	</div>
 </div>
