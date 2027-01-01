@@ -3,18 +3,18 @@
 #
 # Fails (exit 1) unless, within SMOKE_ATTEMPTS tries:
 #   1. GET $SMOKE_URL connects and returns HTTP 200,
-#   2. the homepage body contains the fixed string $SMOKE_EXPECT,
+#   2. the homepage body contains the fixed string $SMOKE_EXPECT and "Production Systems Language",
 #   3. the main JS entry the homepage loads (_app/immutable/entry/start.*.js)
 #      returns HTTP 200 as real JavaScript (JS content-type, body not HTML),
 #   4. $SMOKE_URL/_app/version.json equals the build's own $SMOKE_BUILD_VERSION,
 #   5. /changelog returns HTTP 200 and contains the latest release tag,
-#   6. /llms.txt returns HTTP 200 and contains the latest version and "production" (case-insensitive),
+#   6. /llms.txt returns HTTP 200 and contains the latest version, "production" and "AI / SI Agents" (case-insensitive),
 #   7. /.well-known/mcp.json returns HTTP 200 as valid JSON containing
 #      rul_assemble_and_verify and rul_lint_and_optimize.
 #
 # Env (all optional):
 #   SMOKE_URL            default https://rul-lang.org/
-#   SMOKE_EXPECT         default "Production Systems Language"
+#   SMOKE_EXPECT         default "AI / SI Agents"
 #   SMOKE_EXPECT_TAG     default latestTag from src/lib/data/releases.generated.json (required)
 #   SMOKE_ATTEMPTS       default 6
 #   SMOKE_DELAY          seconds between attempts, default 10
@@ -22,7 +22,7 @@
 set -u
 
 URL="${SMOKE_URL:-https://rul-lang.org/}"
-EXPECT="${SMOKE_EXPECT:-Production Systems Language}"
+EXPECT="${SMOKE_EXPECT:-AI / SI Agents}"
 ATTEMPTS="${SMOKE_ATTEMPTS:-6}"
 DELAY="${SMOKE_DELAY:-10}"
 BUILD_VERSION="${SMOKE_BUILD_VERSION:-build/_app/version.json}"
@@ -109,6 +109,10 @@ check_once() {
     echo "homepage $URL: 200 but missing expected string: $EXPECT"
     return 1
   fi
+  if ! grep -qF -- "Production Systems Language" "$work/home.html"; then
+    echo "homepage $URL: 200 but missing expected string: Production Systems Language"
+    return 1
+  fi
 
   local js
   js="$(grep -oE '\./_app/immutable/entry/start\.[A-Za-z0-9_-]+\.js' "$work/home.html" | head -n1)"
@@ -173,6 +177,10 @@ check_once() {
   fi
   if ! grep -qiF -- "production" "$work/llms.txt"; then
     echo "llms $llms_url: 200 but missing 'production'"
+    return 1
+  fi
+  if ! grep -qiF -- "AI / SI Agents" "$work/llms.txt"; then
+    echo "llms $llms_url: 200 but missing 'AI / SI Agents'"
     return 1
   fi
 

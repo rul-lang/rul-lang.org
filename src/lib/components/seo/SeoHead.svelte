@@ -67,6 +67,8 @@
 			'@id': `${SITE_META.canonicalBase}/#language`,
 			name: 'Rul (.rl)',
 			alternateName: ['Rul', '.rl', '.rul', 'Rule-Carrying Unified Linear Graph'],
+			description:
+				'Production and enterprise systems programming language for AI / SI Agents compiling Compact .rul and 128-bit .rl binary IR to zero-LLVM native binaries with static memory and capability verification.',
 			url: SITE_META.canonicalBase
 		};
 
@@ -163,7 +165,7 @@
 	<meta name="description" content={description} />
 	<meta
 		name="keywords"
-		content="Rul, .rl, .rul, Production Systems Programming Language, Enterprise Systems Language, AI-Native Programming Language, 128-Bit Binary IR, Zero-LLVM Native AOT, Kani Proofs, CapabilityMask, rul-mcp, C-ABI Shared Libraries, Enzy, NEP"
+		content="Rul, .rl, .rul, Production Systems Programming Language, Enterprise Systems Language, AI Agents, SI Agents, AI-Native Programming Language, 128-Bit Binary IR, Zero-LLVM Native AOT, Kani Proofs, CapabilityMask, rul-mcp, C-ABI Shared Libraries, Enzy, NEP"
 	/>
 	<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
 
@@ -175,7 +177,10 @@
 
 	<!-- OpenGraph -->
 	<meta property="og:type" content={isScholarly ? 'article' : 'website'} />
-	<meta property="og:site_name" content="Rul (.rl): Production Systems Programming Language" />
+	<meta
+		property="og:site_name"
+		content="Rul (.rl): Production Systems Language for AI & SI Agents"
+	/>
 	<meta property="og:title" content={title} />
 	<meta property="og:description" content={description} />
 	<meta property="og:url" content={canonicalUrl} />

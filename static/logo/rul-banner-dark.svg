@@ -46,7 +46,7 @@
   </text>
 
   <text x="368" y="206" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Inter', 'Segoe UI', sans-serif" font-size="22" font-weight="600" letter-spacing="0.2">
-    Production Systems Language · Zero-LLVM Native AOT
+    Production &amp; Enterprise Language for AI / SI Agents
   </text>
 
   <rect x="368" y="236" width="236" height="48" rx="10" fill="#111726" stroke="#334155" stroke-width="1.5"/>

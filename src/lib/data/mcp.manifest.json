@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0",
   "name": "rul-mcp",
-  "title": "Rul (.rl) Production Systems Language & Verifier MCP Server",
-  "description": "Zero-dependency stdio JSON-RPC 2.0 Model Context Protocol server exposing 12 tools and 20 embedded resources for assembling Compact/canonical .rul, O(N) verifying, linking up to 256 modules, static lint/optimization, differential testing, white-box tracing, and native AOT compilation for 4 targets.",
+  "title": "Rul (.rl) Production Systems Language for AI / SI Agents (MCP Server)",
+  "description": "Zero-dependency stdio JSON-RPC 2.0 Model Context Protocol server for AI / SI Agents, exposing 12 tools and 20 embedded resources for assembling Compact/canonical .rul, O(N) verifying, linking up to 256 modules, static lint/optimization, differential testing, white-box tracing, and native AOT compilation for 4 targets.",
   "repository": "https://github.com/rul-lang/rul",
   "documentation": "https://rul-lang.org/llms-full.txt",
   "changelog": "https://rul-lang.org/changelog",

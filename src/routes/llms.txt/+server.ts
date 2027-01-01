@@ -13,12 +13,12 @@ export const GET: RequestHandler = () => {
 	const stdlibNames = STDLIB_17_MODULES.map((s) => `\`${s.name}\``).join(', ');
 	const extNames = RUL_EXT_7_PACKAGES.map((p) => `\`${p.name}\``).join(', ');
 
-	const body = `# Rul (.rl) ${SITE_META.defaultTag}: Production & Enterprise Systems Programming Language
+	const body = `# Rul (.rl) ${SITE_META.defaultTag}: Production & Enterprise Systems Programming Language for AI / SI Agents
 
-> Rul (\`.rl\` / \`.rul\`) is a complete, production-ready systems programming language designed for AI agents and engineering teams. It compiles Compact \`.rul\` source (68%-85% fewer tokens) or fixed 16-byte (128-bit) \`.rl\` binary IR directly to standalone native executables and C-ABI shared libraries for 4 native targets with zero LLVM dependency, static memory safety, and statically verified capability sandboxing.
+> Rul (\`.rl\` / \`.rul\`) is a complete, production-ready and enterprise systems programming language designed for AI / SI Agents and engineering teams. It compiles Compact \`.rul\` source (68%-85% fewer tokens) or fixed 16-byte (128-bit) \`.rl\` binary IR directly to standalone native executables and C-ABI shared libraries for 4 native targets with zero LLVM dependency, static memory safety, and statically verified capability sandboxing.
 
 - **Latest Release**: \`${SITE_META.defaultTag}\` (${SITE_META.defaultPublishedAt})
-- **Status**: Production & Enterprise Ready (9 roadmap milestones shipped, frozen 105-opcode \`v1.0\` ISA)
+- **Status**: Production & Enterprise Ready for AI / SI Agents (9 roadmap milestones shipped, frozen 105-opcode \`v1.0\` ISA)
 - **Native AOT Targets (Zero LLVM)**: Linux \`x86_64\` (with \`--target-cpu=native\` & \`io_uring\`), Linux \`AArch64\`, macOS Apple Silicon (\`Mach-O 64\` + \`kqueue\` + ad-hoc signing), Windows \`x64\` (\`PE32+\` + \`WSAPoll\` + \`WaitOnAddress\`), plus \`wasm32-unknown-unknown\` library portability
 - **C-ABI Shared Libraries**: \`rul build --shared --header\` emits trap-isolated \`.so\`/\`.dylib\`/\`.dll\` + \`.h\` headers with lock-free 64-slot context pooling
 - **Safety by Construction**: Single-pass \`O(N)\` static verifier (\`~5.8 ns/instruction\`), **9 Kani bounded model-checking proofs**, \`#![forbid(unsafe_code)]\`, **0 external crates** in compiler core, zero GC, linear region ownership (\`AffineToken\` + \`ArenaVersionTrie\`), and 64-bit \`CapabilityMask\` (\`CAP_NONE = 0x0\` proves 0 network, 0 disk, no unbounded loops, checked before execution)

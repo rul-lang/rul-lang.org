@@ -64,7 +64,7 @@ jobs:
         if: github.event_name != 'pull_request'
         env:
           SMOKE_URL: https://rul-lang.org/
-          SMOKE_EXPECT: Production Systems Language
+          SMOKE_EXPECT: AI / SI Agents
           SMOKE_ATTEMPTS: "6"
           SMOKE_DELAY: "10"
           SMOKE_BUILD_VERSION: build/_app/version.json
