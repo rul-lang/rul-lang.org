@@ -4,7 +4,7 @@ import type { RequestHandler } from './$types';
 export const prerender = true;
 
 export const GET: RequestHandler = () => {
-	const body = `# Rul (.rl) — AI-First & Search-Engine Friendly Robots Policy
+	const body = `# Rul (.rl): AI-First & Search-Engine Friendly Robots Policy
 User-agent: *
 Allow: /
 

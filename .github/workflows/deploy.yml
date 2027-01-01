@@ -7,6 +7,10 @@ on:
   pull_request:
     branches:
       - main
+  schedule:
+    - cron: '0 */6 * * *'
+  repository_dispatch:
+    types: [rul-release]
   workflow_dispatch:
 
 concurrency:
@@ -33,7 +37,9 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      - name: Build static site & compile 12-locale Paraglide catalog
+      - name: Build static site, sync GitHub Releases & compile 12-locale Paraglide catalog
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: bun run build
 
       - name: Run Svelte & TypeScript typecheck
@@ -58,7 +64,7 @@ jobs:
         if: github.event_name != 'pull_request'
         env:
           SMOKE_URL: https://rul-lang.org/
-          SMOKE_EXPECT: 128-Bit Binary Programming Language for AI Agents
+          SMOKE_EXPECT: Production Systems Language
           SMOKE_ATTEMPTS: "6"
           SMOKE_DELAY: "10"
           SMOKE_BUILD_VERSION: build/_app/version.json

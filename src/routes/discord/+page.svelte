@@ -8,7 +8,7 @@
 </script>
 
 <svelte:head>
-	<title>Discord Community — {SITE_META.name}</title>
+	<title>Discord Community: {SITE_META.name}</title>
 	<meta http-equiv="refresh" content="0;url={SITE_META.discordInviteUrl}" />
 	<meta name="robots" content="noindex, follow" />
 	<link rel="canonical" href={SITE_META.discordInviteUrl} />

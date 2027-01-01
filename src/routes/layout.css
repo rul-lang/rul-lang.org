@@ -3,7 +3,7 @@
 
 @layer base {
 	:root {
-		/* Light Mode ("Clean-Room Technical Whitepaper" — rul-banner-light.svg) */
+		/* Light Mode ("Clean-Room Technical Whitepaper") */
 		--bg-canvas: #F8FAFC;
 		--bg-surface-1: #FFFFFF;
 		--bg-surface-2: #F1F5F9;
@@ -16,17 +16,17 @@
 		--fg-muted: #334155;
 		--fg-dim: #64748B;
 
-		/* 20% Pareto Semantic Lanes */
+		/* Semantic Technical Lanes */
 		--lane-algorithm: #0284C7;
 		--lane-schedule: #4F46E5;
 		--lane-proof: #059669;
 		--status-warn: #D97706;
 		--status-error: #DC2626;
-		--radius: 1rem;
+		--radius: 0.75rem;
 	}
 
 	.dark {
-		/* Dark Mode Default ("Obsidian Silicon Register" — rul-banner-dark.svg & rul-mark.svg) */
+		/* Dark Mode ("Obsidian Silicon Register") */
 		--bg-canvas: #090D16;
 		--bg-surface-1: #0F1523;
 		--bg-surface-2: #111726;
@@ -39,8 +39,8 @@
 		--fg-muted: #94A3B8;
 		--fg-dim: #64748B;
 
-		/* 20% Pareto Semantic Lanes */
-		--lane-algorithm: #00F0FF;
+		/* Semantic Technical Lanes */
+		--lane-algorithm: #38BDF8;
 		--lane-schedule: #818CF8;
 		--lane-proof: #10B981;
 		--status-warn: #F59E0B;
@@ -52,6 +52,19 @@
 		font-family: var(--font-sans);
 		background-color: var(--bg-canvas);
 		color: var(--fg-primary);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		html {
+			scroll-behavior: auto;
+		}
+		*,
+		*::before,
+		*::after {
+			animation-duration: 0.01ms !important;
+			animation-iteration-count: 1 !important;
+			transition-duration: 0.01ms !important;
+		}
 	}
 }
 
@@ -76,22 +89,14 @@
 	--font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
-/* Mandatory Tabular & Slashed-Zero Binary Formatting */
+/* Tabular & Slashed-Zero Binary Formatting */
 .font-binary {
 	font-family: var(--font-mono);
 	font-variant-numeric: tabular-nums slashed-zero;
 	font-feature-settings: 'tnum' 1, 'zero' 1, 'liga' 0;
 }
 
-/* Exposed 64B / 16B Silicon Register Background Grid */
-.bg-register-grid {
-	background-size: 64px 64px;
-	background-position: 0 -1px;
-	background-image:
-		linear-gradient(to right, var(--border-grid) 1px, transparent 1px),
-		linear-gradient(to bottom, var(--border-grid) 1px, transparent 1px);
-}
-
+/* Subtle Outer Margin Grid */
 .bg-register-grid-left,
 .bg-register-grid-right {
 	position: absolute;

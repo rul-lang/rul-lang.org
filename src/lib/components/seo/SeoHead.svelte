@@ -55,7 +55,44 @@
 	const ogImageUrl = `${SITE_META.canonicalBase}/og-banner.png`;
 
 	const jsonLdString = $derived.by(() => {
+		const operatingSystems = [
+			'Linux x86_64',
+			'Linux AArch64',
+			'macOS Apple Silicon',
+			'Windows x64'
+		];
+
+		const languageNode = {
+			'@type': 'ComputerLanguage',
+			'@id': `${SITE_META.canonicalBase}/#language`,
+			name: 'Rul (.rl)',
+			alternateName: ['Rul', '.rl', '.rul', 'Rule-Carrying Unified Linear Graph'],
+			url: SITE_META.canonicalBase
+		};
+
 		const graph: Record<string, unknown>[] = [
+			languageNode,
+			{
+				'@type': 'SoftwareApplication',
+				'@id': `${SITE_META.canonicalBase}/#application`,
+				name: 'Rul (.rl) Toolchain',
+				applicationCategory: 'DeveloperApplication',
+				softwareVersion: releaseStore.version,
+				operatingSystem: operatingSystems,
+				description,
+				url: SITE_META.canonicalBase,
+				downloadUrl: releaseStore.url,
+				releaseNotes: `${SITE_META.canonicalBase}/changelog`,
+				license: [
+					'https://opensource.org/licenses/MIT',
+					'https://www.apache.org/licenses/LICENSE-2.0'
+				],
+				offers: {
+					'@type': 'Offer',
+					price: '0',
+					priceCurrency: 'USD'
+				}
+			},
 			{
 				'@type': 'SoftwareSourceCode',
 				'@id': `${SITE_META.canonicalBase}/#software`,
@@ -64,11 +101,11 @@
 				description,
 				version: releaseStore.version,
 				softwareVersion: releaseStore.version,
-				programmingLanguage: {
-					'@type': 'ComputerLanguage',
-					name: 'Rul (.rl) — 128-Bit Binary SSA-DAG Language'
-				},
-				runtimePlatform: 'Linux x86_64 ELF64 / AVX2 SIMD',
+				programmingLanguage: { '@id': `${SITE_META.canonicalBase}/#language` },
+				runtimePlatform: [
+					...operatingSystems,
+					'WebAssembly (wasm32-unknown-unknown library)'
+				].join(', '),
 				codeRepository: SITE_META.githubRepo,
 				downloadUrl: releaseStore.url,
 				license: [
@@ -77,9 +114,10 @@
 				],
 				sameAs: [
 					SITE_META.githubRepo,
+					SITE_META.rulExtRepo,
+					SITE_META.cratesIoUrl,
 					SITE_META.doiUrl,
-					SITE_META.discordCanonicalUrl,
-					SITE_META.discordInviteUrl
+					SITE_META.discordCanonicalUrl
 				]
 			},
 			{
@@ -116,7 +154,7 @@
 		return JSON.stringify({
 			'@context': 'https://schema.org',
 			'@graph': graph
-		});
+		}).replace(/</g, '\\u003c');
 	});
 </script>
 
@@ -125,7 +163,7 @@
 	<meta name="description" content={description} />
 	<meta
 		name="keywords"
-		content="Rul, .rl, AI-Native Programming Language, 128-Bit Binary IR, SSA-DAG, Proof-Carrying Code, Schedule-Carrying Code, AffineToken, ReadLease, AVX2 ELF64 AOT, Model Context Protocol, rul-mcp"
+		content="Rul, .rl, .rul, Production Systems Programming Language, Enterprise Systems Language, AI-Native Programming Language, 128-Bit Binary IR, Zero-LLVM Native AOT, Kani Proofs, CapabilityMask, rul-mcp, C-ABI Shared Libraries, Enzy, NEP"
 	/>
 	<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
 
@@ -137,7 +175,7 @@
 
 	<!-- OpenGraph -->
 	<meta property="og:type" content={isScholarly ? 'article' : 'website'} />
-	<meta property="og:site_name" content="Rul (.rl) — 128-Bit Binary Language for AI Agents" />
+	<meta property="og:site_name" content="Rul (.rl): Production Systems Programming Language" />
 	<meta property="og:title" content={title} />
 	<meta property="og:description" content={description} />
 	<meta property="og:url" content={canonicalUrl} />
@@ -163,7 +201,7 @@
 		<meta name="citation_public_url" content={SITE_META.doiUrl} />
 	{/if}
 
-	<!-- Schema.org JSON-LD Graph -->
+	<!-- Schema.org JSON-LD Graph (escaped < -> \u003c) -->
 	<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 	{@html `<script type="application/ld+json">${jsonLdString}</script>`}
 </svelte:head>

@@ -16,8 +16,8 @@ Official documentation portal, interactive 16-byte (`128-bit`) binary `NodeFrame
 - **12 Global Languages (i18n)**: Prerendered static routes across English (`en` default), Vietnamese (`vi`), Simplified Chinese (`zh`), Japanese (`ja`), Korean (`ko`), Russian (`ru`), German (`de`), French (`fr`), Spanish (`es`), Portuguese (`pt`), Italian (`it`), and Dutch (`nl`) powered by `@inlang/paraglide-js`.
 - **AI Agent & Answer Engine Optimization (AEO)**:
   - [`https://rul-lang.org/llms.txt`](https://rul-lang.org/llms.txt) — Structured summary for LLMs
-  - [`https://rul-lang.org/llms-full.txt`](https://rul-lang.org/llms-full.txt) — Complete 1-shot binary specification, 29-opcode table, and O(N) verifier invariants
-  - [`https://rul-lang.org/.well-known/mcp.json`](https://rul-lang.org/.well-known/mcp.json) — Model Context Protocol (`rul-mcp`) 6-tool server manifest
+  - [`https://rul-lang.org/llms-full.txt`](https://rul-lang.org/llms-full.txt) — Complete 1-shot binary specification, 105-opcode table, and O(N) verifier invariants
+  - [`https://rul-lang.org/.well-known/mcp.json`](https://rul-lang.org/.well-known/mcp.json) — Model Context Protocol (`rul-mcp`) 12-tool server manifest
 
 ---
 

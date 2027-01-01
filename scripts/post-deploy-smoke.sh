@@ -6,40 +6,53 @@
 #   2. the homepage body contains the fixed string $SMOKE_EXPECT,
 #   3. the main JS entry the homepage loads (_app/immutable/entry/start.*.js)
 #      returns HTTP 200 as real JavaScript (JS content-type, body not HTML),
-#   4. $SMOKE_URL/_app/version.json equals the build's own
-#      $SMOKE_BUILD_VERSION (default build/_app/version.json), which proves the
-#      domain serves the build this job just deployed and not a stale one.
-#
-# Any transfer error (curl exit != 0, e.g. a body cut off mid-download) counts
-# as a failed request, even if the status line said 200.
-#
-# A bare 200 is not enough: Cloudflare Pages serves 200 for unknown paths, so
-# the string, JS and version checks are what catch a wrong address, a broken
-# deploy or a stale one. The version file missing from the build is a hard
-# failure: there is no skip mode.
+#   4. $SMOKE_URL/_app/version.json equals the build's own $SMOKE_BUILD_VERSION,
+#   5. /changelog returns HTTP 200 and contains the latest release tag,
+#   6. /llms.txt returns HTTP 200 and contains the latest version and "production" (case-insensitive),
+#   7. /.well-known/mcp.json returns HTTP 200 as valid JSON containing
+#      rul_assemble_and_verify and rul_lint_and_optimize.
 #
 # Env (all optional):
-#   SMOKE_URL       default https://rul-lang.org/
-#   SMOKE_EXPECT    default "128-Bit Binary Programming Language for AI Agents"
-#   SMOKE_ATTEMPTS  default 6
-#   SMOKE_DELAY     seconds between attempts, default 10
-#   SMOKE_BUILD_VERSION  path to the build's version.json,
-#                        default build/_app/version.json
+#   SMOKE_URL            default https://rul-lang.org/
+#   SMOKE_EXPECT         default "Production Systems Language"
+#   SMOKE_EXPECT_TAG     default latestTag from src/lib/data/releases.generated.json (required)
+#   SMOKE_ATTEMPTS       default 6
+#   SMOKE_DELAY          seconds between attempts, default 10
+#   SMOKE_BUILD_VERSION  path to the build's version.json, default build/_app/version.json
 set -u
 
 URL="${SMOKE_URL:-https://rul-lang.org/}"
-EXPECT="${SMOKE_EXPECT:-128-Bit Binary Programming Language for AI Agents}"
+EXPECT="${SMOKE_EXPECT:-Production Systems Language}"
 ATTEMPTS="${SMOKE_ATTEMPTS:-6}"
 DELAY="${SMOKE_DELAY:-10}"
 BUILD_VERSION="${SMOKE_BUILD_VERSION:-build/_app/version.json}"
+RELEASES_JSON="${SMOKE_RELEASES_JSON:-src/lib/data/releases.generated.json}"
+
+detect_expected_tag() {
+  if [ -n "${SMOKE_EXPECT_TAG:-}" ]; then
+    printf '%s' "$SMOKE_EXPECT_TAG"
+    return
+  fi
+  if [ -s "$RELEASES_JSON" ]; then
+    local tag
+    tag="$(grep -oE '"latestTag"[[:space:]]*:[[:space:]]*"[^"]+"' "$RELEASES_JSON" | head -n1 | sed -E 's/.*"([^"]+)"$/\1/')"
+    if [ -n "$tag" ]; then
+      printf '%s' "$tag"
+      return
+    fi
+  fi
+}
+
+EXPECT_TAG="$(detect_expected_tag)"
+if [ -z "$EXPECT_TAG" ]; then
+  echo "no expected release tag: set SMOKE_EXPECT_TAG or provide $RELEASES_JSON"
+  exit 1
+fi
+EXPECT_VERSION="${EXPECT_TAG#v}"
 
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 
-# fetch <url> <body-file>; prints "<http_code> <content_type>".
-# On ANY curl failure (DNS, timeout, truncated transfer) prints only "000 -":
-# curl may already have printed "200 ..." before failing, so its output is
-# discarded unless curl exited 0.
 fetch() {
   local o
   if o="$(curl -sS --max-time 20 --connect-timeout 10 \
@@ -51,8 +64,30 @@ fetch() {
   fi
 }
 
-# Normalised contents of a version.json (whitespace stripped).
 squash() { tr -d ' \t\r\n' <"$1"; }
+
+validate_mcp_json() {
+  local file="$1"
+  if command -v bun >/dev/null 2>&1; then
+    bun -e '
+      const fs = require("node:fs");
+      const data = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+      const names = new Set((data.tools || []).map((t) => t.name));
+      if (!names.has("rul_assemble_and_verify") || !names.has("rul_lint_and_optimize")) {
+        process.exit(1);
+      }
+    ' "$file"
+  elif command -v python3 >/dev/null 2>&1; then
+    python3 -c '
+import json, sys
+data = json.load(open(sys.argv[1], encoding="utf-8"))
+names = {t.get("name") for t in data.get("tools", [])}
+assert "rul_assemble_and_verify" in names and "rul_lint_and_optimize" in names
+' "$file"
+  else
+    grep -qF '"rul_assemble_and_verify"' "$file" && grep -qF '"rul_lint_and_optimize"' "$file"
+  fi
+}
 
 if [ ! -s "$BUILD_VERSION" ]; then
   echo "::error title=Post-deploy smoke check failed::build version file missing or empty: $BUILD_VERSION"
@@ -61,7 +96,9 @@ fi
 expected_version="$(squash "$BUILD_VERSION")"
 
 check_once() {
-  local out code ctype
+  local out code ctype base
+  base="${URL%/}"
+
   out="$(fetch "$URL" "$work/home.html")"
   code="${out%% *}"
   if [ "$code" != "200" ]; then
@@ -79,7 +116,7 @@ check_once() {
     echo "homepage $URL: no _app/immutable/entry/start.*.js reference found"
     return 1
   fi
-  local js_url="${URL%/}/${js#./}"
+  local js_url="${base}/${js#./}"
   out="$(fetch "$js_url" "$work/entry.js")"
   code="${out%% *}"
   ctype="${out#* }"
@@ -96,7 +133,7 @@ check_once() {
     return 1
   fi
 
-  local ver_url="${URL%/}/_app/version.json" live_version
+  local ver_url="${base}/_app/version.json" live_version
   out="$(fetch "$ver_url" "$work/version.json")"
   code="${out%% *}"
   if [ "$code" != "200" ]; then
@@ -108,7 +145,56 @@ check_once() {
     echo "version $ver_url: live '$live_version' != build '$expected_version' (stale deploy?)"
     return 1
   fi
-  echo "OK: $URL -> 200, contains expected string; $js_url -> 200 ($ctype, $(wc -c <"$work/entry.js") bytes); version matches build ($live_version)"
+
+  # Check /changelog contains latest release tag
+  local cl_url="${base}/changelog"
+  out="$(fetch "$cl_url" "$work/changelog.html")"
+  code="${out%% *}"
+  if [ "$code" != "200" ]; then
+    echo "changelog $cl_url: HTTP $code (expected 200)"
+    return 1
+  fi
+  if ! grep -qF -- "$EXPECT_TAG" "$work/changelog.html"; then
+    echo "changelog $cl_url: 200 but missing latest tag $EXPECT_TAG"
+    return 1
+  fi
+
+  # Check /llms.txt contains latest version and production (case-insensitive)
+  local llms_url="${base}/llms.txt"
+  out="$(fetch "$llms_url" "$work/llms.txt")"
+  code="${out%% *}"
+  if [ "$code" != "200" ]; then
+    echo "llms $llms_url: HTTP $code (expected 200)"
+    return 1
+  fi
+  if ! grep -qF -- "$EXPECT_VERSION" "$work/llms.txt"; then
+    echo "llms $llms_url: 200 but missing version $EXPECT_VERSION"
+    return 1
+  fi
+  if ! grep -qiF -- "production" "$work/llms.txt"; then
+    echo "llms $llms_url: 200 but missing 'production'"
+    return 1
+  fi
+
+  # Check /.well-known/mcp.json is valid JSON with expected tools
+  local mcp_url="${base}/.well-known/mcp.json"
+  out="$(fetch "$mcp_url" "$work/mcp.json")"
+  code="${out%% *}"
+  if [ "$code" != "200" ]; then
+    echo "mcp $mcp_url: HTTP $code (expected 200)"
+    return 1
+  fi
+  if ! validate_mcp_json "$work/mcp.json"; then
+    echo "mcp $mcp_url: invalid JSON or missing rul_assemble_and_verify / rul_lint_and_optimize"
+    return 1
+  fi
+
+  if ! grep -qE "\"version\"[[:space:]]*:[[:space:]]*\"${EXPECT_VERSION//./\\.}\"" "$work/mcp.json"; then
+    echo "mcp $mcp_url: version is not $EXPECT_VERSION"
+    return 1
+  fi
+
+  echo "OK: $URL, /changelog ($EXPECT_TAG), /llms.txt ($EXPECT_VERSION), /.well-known/mcp.json -> 200; version matches ($live_version)"
 }
 
 for i in $(seq 1 "$ATTEMPTS"); do

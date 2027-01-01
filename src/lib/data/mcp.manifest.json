@@ -1,0 +1,139 @@
+{
+  "schemaVersion": "1.0",
+  "name": "rul-mcp",
+  "title": "Rul (.rl) Production Systems Language & Verifier MCP Server",
+  "description": "Zero-dependency stdio JSON-RPC 2.0 Model Context Protocol server exposing 12 tools and 20 embedded resources for assembling Compact/canonical .rul, O(N) verifying, linking up to 256 modules, static lint/optimization, differential testing, white-box tracing, and native AOT compilation for 4 targets.",
+  "repository": "https://github.com/rul-lang/rul",
+  "documentation": "https://rul-lang.org/llms-full.txt",
+  "changelog": "https://rul-lang.org/changelog",
+  "cratesIo": "https://crates.io/crates/rul",
+  "installCommand": "curl -fsSL https://raw.githubusercontent.com/rul-lang/rul/main/install.sh | sh",
+  "cargoInstallCommand": "cargo install rul",
+  "transport": {
+    "type": "stdio",
+    "command": "rul-mcp",
+    "args": []
+  },
+  "supportedProtocolVersions": [
+    "2024-11-05",
+    "2025-03-26",
+    "2025-06-18",
+    "2025-11-25",
+    "2026-07-28"
+  ],
+  "discoveryMethod": "server/discover",
+  "resourceTemplates": [
+    "rul://stdlib/{module}"
+  ],
+  "prompts": [
+    "write_verified_rul_program"
+  ],
+  "resources": [
+    "rul://spec/isa-card",
+    "rul://spec/diagnostics",
+    "rul://stdlib/catalog",
+    "rul://stdlib/vec",
+    "rul://stdlib/string",
+    "rul://stdlib/str_buf",
+    "rul://stdlib/hashmap",
+    "rul://stdlib/io",
+    "rul://stdlib/http",
+    "rul://stdlib/sqlite",
+    "rul://stdlib/sqlite_stmt",
+    "rul://stdlib/group_by",
+    "rul://stdlib/slab",
+    "rul://stdlib/json_tape",
+    "rul://stdlib/http_client",
+    "rul://stdlib/ws_frame",
+    "rul://stdlib/tls",
+    "rul://stdlib/hex",
+    "rul://stdlib/base64",
+    "rul://stdlib/sha256"
+  ],
+  "tools": [
+    {
+      "name": "rul_isa_reference",
+      "description": "Read the embedded Rul v1.0 105-opcode ISA Reference Card, filter by topic, and fetch ready-to-paste caller import templates for all 17 embedded stdlib modules.",
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "rul_assemble_and_verify",
+      "description": "Assemble Compact or canonical .rul source (rul_path or rul_source) into a 128-bit .rl binary and run the single-pass O(N) static verifier (~5.8 ns/node) with optional zero-token output_rl_path.",
+      "annotations": {
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "rul_diagnose_and_repair_hint",
+      "description": "Assemble and statically verify a .rul program, library module, or shared library, returning structured JSON diagnostics (RUL-E001..RUL-E093) with line snippets, repair_hint, and example_fix.",
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "rul_link_modules",
+      "description": "Verify and deterministically link 1..=256 .rul modules plus embedded stdlib with zero silent capability escalation and automatic FuncProofBase proof windowing.",
+      "annotations": {
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "rul_decompile_and_inspect",
+      "description": "Decode, verify, and losslessly decompile .rl binaries into canonical .rul or Compact .rul shorthand (68%-85% fewer tokens).",
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "rul_lint_and_optimize",
+      "description": "Run the sub-2 ms O(N) 5-category static performance advisor and optional SSA peephole optimizer with optimized .rl and Compact .rul rewrite.",
+      "annotations": {
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "rul_test_differential",
+      "description": "Execute a verified .rl/.rul program comparing Tier 0 Interpreter vs native AOT (and columnar Tier 1/2) with custom stdin and CLI arguments.",
+      "annotations": {
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "rul_autotune_schedule",
+      "description": "Sweep 1-byte ScheduleHint policies (AutoL1Tile, SimdStream, MultiCore) and select the highest-throughput hardware schedule.",
+      "annotations": {
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "rul_compile_standalone",
+      "description": "Compile a verified .rl/.rul program directly into a standalone executable or trap-isolated C-ABI shared library (.so/.dylib/.dll + .h) across Linux x86_64/AArch64, macOS Apple Silicon, and Windows x64 without LLVM.",
+      "annotations": {
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "rul_trace",
+      "description": "Execute the White-Box Tracer returning per-node min, max, sum/trues, NaN/Inf count, and sample[0..4] telemetry across every SSA node.",
+      "annotations": {
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "rul_cas_intrinsics",
+      "description": "List and execute verified 64-bit FNV-1a content-addressed I64/F64/U8 kernels (sort, hash_join, group_by, set_membership, simd_scan_byte) in RulCasStore.",
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "rul_report_issue",
+      "description": "Confirmation-gated dual-target GitHub issue reporter with secret redaction and duplicate checking routing Rul toolchain defects to rul-lang/rul.",
+      "annotations": {
+        "readOnlyHint": false
+      }
+    }
+  ]
+}

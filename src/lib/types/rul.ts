@@ -74,13 +74,56 @@ export interface BenchmarkRow {
 	policyId?: SchedulePolicyId;
 }
 
+export interface ProductionStackRow {
+	stack: string;
+	healthRps: string;
+	healthP99: string;
+	getRps: string;
+	getP99: string;
+	postRps: string;
+	postP99: string;
+	compileTime: string;
+	binarySize: string;
+	peakRam: string;
+	isRul?: boolean;
+}
+
+export type OpcodeCategory105 =
+	| 'Data & Locals'
+	| 'Arithmetic & Bitwise'
+	| 'Predicates & Reductions'
+	| 'Hardware & Contract'
+	| 'Control Flow & Dispatch'
+	| 'Regions & Bridge'
+	| 'OS I/O & Sockets'
+	| 'Concurrency & FFI';
+
 export interface OpcodeSpec {
 	hex: string;
 	name: string;
-	category: 'Memory & Arena' | 'Arithmetic & Math' | 'Predicate & Mask' | 'Reduction & Compaction' | 'Hardware & Contract';
+	category: OpcodeCategory105;
+	introducedIn: string;
 	signature: string;
 	descriptionEn: string;
-	descriptionVi: string;
+}
+
+export interface ProofRuleSpec {
+	id: number;
+	name: string;
+	directive: string;
+	since: string;
+	purposeEn: string;
+}
+
+export interface CapabilityBitSpec {
+	hex: string;
+	name: string;
+	scopeEn: string;
+}
+
+export interface KaniProofSpec {
+	name: string;
+	propertyEn: string;
 }
 
 export interface BinarySectionField {
@@ -103,16 +146,32 @@ export interface ComparisonRow {
 
 export interface McpToolSpec {
 	name: string;
+	readOnlyHint: boolean;
+	group: 'readonly' | 'execute';
 	latencyBadge: string;
 	signature: string;
 	descEn: string;
 	descVi: string;
 }
 
+export interface StdlibModuleSpec {
+	name: string;
+	cap: string;
+	uri: string;
+	summaryEn: string;
+}
+
+export interface ExtPackageSpec {
+	name: string;
+	cap: string;
+	deps: string;
+	summaryEn: string;
+}
+
 export interface MilestoneSpec {
 	id: string;
 	version: string;
-	status: 'shipped' | 'active' | 'planned';
+	status: 'shipped' | 'active' | 'planned' | 'experimental';
 	timeframeEn: string;
 	timeframeVi: string;
 	titleEn: string;
@@ -136,4 +195,42 @@ export interface PriorArtEntry {
 	sha256: string;
 	roleEn: string;
 	roleVi: string;
+}
+
+export interface ReleaseAsset {
+	name: string;
+	size: number;
+	download_count: number;
+	browser_download_url: string;
+}
+
+export interface ReleaseEntry {
+	id: number;
+	tag_name: string;
+	name: string;
+	published_at: string;
+	prerelease: boolean;
+	html_url: string;
+	body: string;
+	assets: ReleaseAsset[];
+}
+
+export interface ReleaseMeta {
+	source: string;
+	generatedAt: string;
+	latestTag: string;
+	latestVersion: string;
+	latestPublishedAt: string;
+	latestUrl: string;
+	releaseCount: number;
+}
+
+export interface ReleasesSnapshot {
+	source: string;
+	generatedAt: string;
+	latestTag: string;
+	latestVersion: string;
+	latestPublishedAt: string;
+	latestUrl: string;
+	releases: ReleaseEntry[];
 }

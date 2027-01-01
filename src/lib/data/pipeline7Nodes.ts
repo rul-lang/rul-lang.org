@@ -212,9 +212,9 @@ export const BYTE_FIELDS_16: ByteFieldMeta[] = [
 		fieldName: 'opcode',
 		rustType: 'u8',
 		lane: 'algorithm',
-		formula: 'NodeFrame.opcode (0x01..0x40)',
-		verifierRuleEn: 'Validates instruction opcode is in the 29-opcode v0.4 ISA and checks CapabilityMask if opcode == 0x30 (RingEnqueue).',
-		verifierRuleVi: 'Kiểm tra mã lệnh thuộc tập 29 opcode v0.4 và đối chiếu CapabilityMask nếu opcode == 0x30 (RingEnqueue).'
+		formula: 'NodeFrame.opcode (0x01..0x92)',
+		verifierRuleEn: 'Validates instruction opcode is in the 105-opcode frozen v1.0 ISA and checks CapabilityMask for OS, channel, task, and FFI opcodes.',
+		verifierRuleVi: 'Kiểm tra mã lệnh thuộc tập 105 opcode đóng băng v1.0 và đối chiếu CapabilityMask cho các lệnh OS, kênh, tác vụ và FFI.'
 	},
 	{
 		byteIdx: 1,
