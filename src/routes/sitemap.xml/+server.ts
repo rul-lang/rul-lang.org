@@ -1,3 +1,5 @@
+/// <reference types="node" />
+import { execFileSync } from 'node:child_process';
 import { SITE_META } from '#lib/data/siteMeta.js';
 import { locales } from '#lib/paraglide/runtime.js';
 import type { RequestHandler } from './$types';
@@ -13,9 +15,20 @@ function buildLocalizedUrl(base: string, route: string, loc: string): string {
 	return `${base}${route === '/' ? `/${loc}` : `/${loc}${route}`}`;
 }
 
+/** Last content change: the newer of the latest release and the last commit, never the build date. */
+function lastModified(): string {
+	let committed = '';
+	try {
+		committed = execFileSync('git', ['log', '-1', '--format=%cs'], { encoding: 'utf8' }).trim();
+	} catch {
+		// Builds from an archive have no git history.
+	}
+	return committed > SITE_META.defaultPublishedAt ? committed : SITE_META.defaultPublishedAt;
+}
+
 export const GET: RequestHandler = () => {
 	const base = SITE_META.canonicalBase;
-	const lastmod = new Date().toISOString().slice(0, 10);
+	const lastmod = lastModified();
 
 	const localizedEntries = ROUTES.flatMap((route) => {
 		const enUrl = buildLocalizedUrl(base, route, 'en');

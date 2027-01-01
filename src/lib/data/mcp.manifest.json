@@ -2,7 +2,6 @@
   "schemaVersion": "1.0",
   "name": "rul-mcp",
   "title": "Rul (.rl) Production Systems Language & Verifier MCP Server",
-  "version": "1.3.4",
   "description": "Zero-dependency stdio JSON-RPC 2.0 Model Context Protocol server exposing 12 tools and 20 embedded resources for assembling Compact/canonical .rul, O(N) verifying, linking up to 256 modules, static lint/optimization, differential testing, white-box tracing, and 4-OS native AOT compilation.",
   "repository": "https://github.com/rul-lang/rul",
   "documentation": "https://rul-lang.org/llms-full.txt",

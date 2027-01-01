@@ -370,8 +370,8 @@ export const COMPARISON_MATRIX: ComparisonRow[] = [
 		cLang: 'External linters',
 		goLang: 'gopls / CLI',
 		rustLang: 'rust-analyzer / CLI',
-		rulLangEn: 'Built-in rul-mcp v1.3.4 (12 tools, 20 resources, pass@1 96%)',
-		rulLangVi: 'Tích hợp rul-mcp v1.3.4 (12 công cụ, 20 tài nguyên, pass@1 96%)'
+		rulLangEn: 'Built-in rul-mcp (12 tools, 20 resources, pass@1 96%)',
+		rulLangVi: 'Tích hợp rul-mcp (12 công cụ, 20 tài nguyên, pass@1 96%)'
 	}
 ];
 
@@ -510,6 +510,3 @@ export const MCP_TOOLS_12: McpToolSpec[] = [
 		descVi: 'Công cụ báo lỗi có bước xem trước, tự ẩn bí mật, dò trùng và chuyển lỗi toolchain về rul-lang/rul.'
 	}
 ];
-
-/** Backward-compatible alias for older imports */
-export const MCP_TOOLS_6 = MCP_TOOLS_12;

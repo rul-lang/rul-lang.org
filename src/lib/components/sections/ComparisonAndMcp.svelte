@@ -15,7 +15,7 @@
 </script>
 
 <SectionFrame id="comparison" lane="algorithm">
-	<!-- Part 1: C vs Go vs Rust vs Rul (.rl) v1.3.4 Comparison Table -->
+	<!-- Part 1: C vs Go vs Rust vs Rul (.rl) Comparison Table -->
 	<div class="mb-12">
 		<div class="mb-6 max-w-3xl">
 			<h2 class="text-2xl font-black tracking-tight text-fg-primary sm:text-3xl lg:text-4xl">
@@ -56,12 +56,12 @@
 		</div>
 	</div>
 
-	<!-- Part 2: Built-In Model Context Protocol Server (rul-mcp v1.3.4: 12 Tools + 20 Resources) -->
+	<!-- Part 2: Built-In Model Context Protocol Server (rul-mcp: 12 Tools + 20 Resources) -->
 	<div class="border-t border-grid pt-10">
 		<div class="mb-6 flex flex-col justify-between gap-3 lg:flex-row lg:items-end">
 			<div class="max-w-2xl">
 				<h3 class="text-xl font-black text-fg-primary sm:text-2xl">
-					{m.mcp_title()}
+					{m.mcp_title({ version: releaseStore.version })}
 				</h3>
 				<p class="mt-2 text-sm leading-relaxed text-fg-secondary">
 					{m.mcp_subtitle()}

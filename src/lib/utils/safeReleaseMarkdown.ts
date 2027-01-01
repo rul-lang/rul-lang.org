@@ -51,8 +51,9 @@ function stripWrappingFormatting(label: string): string {
 export function parseInlineTokens(input: string): InlineToken[] {
 	const tokens: InlineToken[] = [];
 	// Order: inline code, markdown link, bold, italic, bare https URL
+	// As on GitHub, an underscore between letters or digits (hash_join_sum_i64) is never emphasis.
 	const pattern =
-		/(`[^`\n]+`)|(\[([^\]]+)\]\(([^)\s]+(?:\s+"[^"]*")?)\))|(\*\*([^*]+)\*\*)|(__([^_]+)__)|(\*([^*\n]+)\*)|(_([^_\n]+)_)|(https:\/\/[^\s<>)\]]+)/g;
+		/(`[^`\n]+`)|(\[([^\]]+)\]\(([^)\s]+(?:\s+"[^"]*")?)\))|(\*\*([^*]+)\*\*)|((?<![\p{L}\p{N}_])__((?:[^_\n]|(?<=[\p{L}\p{N}])_(?=[\p{L}\p{N}]))+)__(?![\p{L}\p{N}_]))|(\*([^*\n]+)\*)|((?<![\p{L}\p{N}_])_((?:[^_\n]|(?<=[\p{L}\p{N}])_(?=[\p{L}\p{N}]))+)_(?![\p{L}\p{N}_]))|(https:\/\/[^\s<>)\]]+)/gu;
 
 	let lastIndex = 0;
 	let match: RegExpExecArray | null;

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { releaseStore } from '#lib/state/release.svelte.js';
 	import SectionFrame from '#lib/components/layout/SectionFrame.svelte';
 	import {
 		ENZY_AWS_ARM64_BENCHMARKS,
@@ -170,7 +171,7 @@
 		<article class="flex flex-col justify-between rounded-xl border border-subtle bg-surface-2 p-5 lg:col-span-5">
 			<div>
 				<div class="flex flex-wrap items-center justify-between gap-2">
-					<h3 class="text-lg font-extrabold text-fg-primary">rul 1.3.4 Crate</h3>
+					<h3 class="text-lg font-extrabold text-fg-primary">rul {releaseStore.version} Crate</h3>
 					<a
 						href={SITE_META.cratesIoUrl}
 						target="_blank"

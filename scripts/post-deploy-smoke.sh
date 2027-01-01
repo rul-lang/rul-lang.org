@@ -15,7 +15,7 @@
 # Env (all optional):
 #   SMOKE_URL            default https://rul-lang.org/
 #   SMOKE_EXPECT         default "Production Systems Language"
-#   SMOKE_EXPECT_TAG     default latestTag from src/lib/data/releases.generated.json (fallback v1.3.4)
+#   SMOKE_EXPECT_TAG     default latestTag from src/lib/data/releases.generated.json (required)
 #   SMOKE_ATTEMPTS       default 6
 #   SMOKE_DELAY          seconds between attempts, default 10
 #   SMOKE_BUILD_VERSION  path to the build's version.json, default build/_app/version.json
@@ -41,10 +41,13 @@ detect_expected_tag() {
       return
     fi
   fi
-  printf 'v1.3.4'
 }
 
 EXPECT_TAG="$(detect_expected_tag)"
+if [ -z "$EXPECT_TAG" ]; then
+  echo "no expected release tag: set SMOKE_EXPECT_TAG or provide $RELEASES_JSON"
+  exit 1
+fi
 EXPECT_VERSION="${EXPECT_TAG#v}"
 
 work="$(mktemp -d)"
@@ -183,6 +186,11 @@ check_once() {
   fi
   if ! validate_mcp_json "$work/mcp.json"; then
     echo "mcp $mcp_url: invalid JSON or missing rul_assemble_and_verify / rul_lint_and_optimize"
+    return 1
+  fi
+
+  if ! grep -qE "\"version\"[[:space:]]*:[[:space:]]*\"${EXPECT_VERSION//./\\.}\"" "$work/mcp.json"; then
+    echo "mcp $mcp_url: version is not $EXPECT_VERSION"
     return 1
   fi
 

@@ -84,7 +84,7 @@
 						{m.doc_ai_context_title()}
 					</div>
 					<p class="mt-1 text-xs leading-relaxed text-fg-muted">
-						{m.doc_ai_context_desc()}
+						{m.doc_ai_context_desc({ version: releaseStore.version })}
 					</p>
 					<a
 						href="/llms-full.txt"

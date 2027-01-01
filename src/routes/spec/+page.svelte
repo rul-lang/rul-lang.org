@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { releaseStore } from '#lib/state/release.svelte.js';
 	import NodeFrameInspector from '#lib/components/interactive/NodeFrameInspector.svelte';
 	import DocLayout from '#lib/components/layout/DocLayout.svelte';
 	import SeoHead from '#lib/components/seo/SeoHead.svelte';
@@ -53,7 +54,7 @@
 </script>
 
 <SeoHead
-	title={m.spec_page_title()}
+	title={m.spec_page_title({ version: releaseStore.version })}
 	description={m.spec_page_desc()}
 	path="/spec"
 	{locale}
@@ -61,7 +62,7 @@
 
 <DocLayout
 	badge="SPECIFICATION · .RL v1.0 FROZEN"
-	title={m.spec_page_title()}
+	title={m.spec_page_title({ version: releaseStore.version })}
 	lead={m.spec_page_desc()}
 	{toc}
 >

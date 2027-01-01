@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { releaseStore } from '#lib/state/release.svelte.js';
 	import SectionFrame from '#lib/components/layout/SectionFrame.svelte';
 	import { getLocalizedNextMilestones } from '#lib/data/i18nData.js';
 	import * as m from '#lib/paraglide/messages.js';
@@ -10,21 +11,21 @@
 <SectionFrame id="roadmap" lane="schedule">
 	<div class="mb-6 max-w-3xl">
 		<h2 class="text-2xl font-black tracking-tight text-fg-primary sm:text-3xl lg:text-4xl">
-			{m.road_title()}
+			{m.road_title({ version: releaseStore.version })}
 		</h2>
 		<p class="mt-2.5 text-sm leading-relaxed text-fg-secondary sm:text-base">
-			{m.road_subtitle()}
+			{m.road_subtitle({ version: releaseStore.version })}
 		</p>
 	</div>
 
-	<!-- Shipped Summary Banner (v0.1 - v1.3.4: 9 Milestones Complete) -->
+	<!-- Shipped Summary Banner (v0.1 - latest: 9 Milestones Complete) -->
 	<div class="mb-6 flex flex-col justify-between gap-4 rounded-xl border border-lane-proof/50 bg-surface-1 p-5 sm:flex-row sm:items-center">
 		<div class="space-y-1">
 			<div class="font-binary text-xs font-bold text-lane-proof">
-				v0.1 - v1.3.4 · {m.road_status_shipped()}
+				v0.1 - {releaseStore.tag} · {m.road_status_shipped()}
 			</div>
 			<h3 class="text-base font-extrabold text-fg-primary sm:text-lg">
-				{m.ms_0_title()}
+				{m.ms_0_title({ version: releaseStore.version })}
 			</h3>
 			<p class="max-w-2xl text-xs leading-relaxed text-fg-secondary sm:text-sm">
 				{m.ms_0_summary()}

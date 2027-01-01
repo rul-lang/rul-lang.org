@@ -37,12 +37,12 @@
 					href={localizeHref('/spec')}
 					class="font-binary inline-flex items-center gap-2 whitespace-nowrap rounded-xl border border-strong bg-surface-1 px-5 py-3 text-xs font-bold text-fg-primary transition-colors hover:bg-surface-2 active:scale-[0.98] sm:text-sm"
 				>
-					<span>{m.hero_cta_spec()}</span>
+					<span>{m.hero_cta_spec({ version: releaseStore.version })}</span>
 				</a>
 			</div>
 		</div>
 
-		<!-- Right Column: Actionable v1.3.4 Install, Compact .rul & MCP Terminal -->
+		<!-- Right Column: Actionable Install, Compact .rul & MCP Terminal -->
 		<div class="lg:col-span-6">
 			<QuickstartTerminal />
 		</div>

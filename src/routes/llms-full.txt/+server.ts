@@ -1,3 +1,4 @@
+import { getEnglishFaqs } from '#lib/data/faqs.js';
 import {
 	BENCHMARKS_80MB,
 	ENZY_AWS_ARM64_BENCHMARKS,
@@ -17,7 +18,7 @@ import {
 	RUL_HEADER_64B_FIELDS
 } from '#lib/data/opcodes105.js';
 import { BYTE_FIELDS_16, PIPELINE_7_NODES } from '#lib/data/pipeline7Nodes.js';
-import { AEO_FAQS, ROADMAP_MILESTONES, SITE_META } from '#lib/data/siteMeta.js';
+import { ROADMAP_MILESTONES, SITE_META } from '#lib/data/siteMeta.js';
 import type { RequestHandler } from './$types';
 
 export const prerender = true;
@@ -93,7 +94,9 @@ export const GET: RequestHandler = () => {
 			`### ${m.version}: ${m.titleEn} (${m.timeframeEn})\n${m.summaryEn}\n${m.bulletsEn.map((b) => `- ${b}`).join('\n')}`
 	).join('\n\n');
 
-	const faqList = AEO_FAQS.map((f) => `### Q: ${f.questionEn}\n${f.answerEn}`).join('\n\n');
+	const faqList = getEnglishFaqs(SITE_META.defaultVersion)
+		.map((f) => `### Q: ${f.question}\n${f.answer}`)
+		.join('\n\n');
 
 	const body = `# Rul (.rl): Complete 1-Shot Production & Enterprise Technical Specification (${SITE_META.defaultTag})
 

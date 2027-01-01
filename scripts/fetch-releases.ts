@@ -1,3 +1,4 @@
+/// <reference types="node" />
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -127,6 +128,11 @@ function readExistingSnapshot(): ReleasesSnapshot | null {
 	return null;
 }
 
+/** A deploy must never publish a stale snapshot: in CI only pull requests may fall back to it. */
+export function canUseSnapshot(env: Record<string, string | undefined>): boolean {
+	return !env.CI || env.GITHUB_EVENT_NAME === 'pull_request';
+}
+
 async function fetchReleases(): Promise<void> {
 	const headers: Record<string, string> = {
 		Accept: 'application/vnd.github+json',
@@ -181,7 +187,7 @@ async function fetchReleases(): Promise<void> {
 			`[fetch-releases] Synced ${releases.length} releases (latest: ${latestTag}, ${latestPublishedAt}) -> ${OUTPUT_PATH}`
 		);
 	} catch (err) {
-		const existing = readExistingSnapshot();
+		const existing = canUseSnapshot(process.env) ? readExistingSnapshot() : null;
 		if (existing) {
 			console.warn(
 				`[fetch-releases] Warning: live sync failed (${err instanceof Error ? err.message : String(err)}). Using committed snapshot (${existing.latestTag}, ${existing.releases.length} releases).`
@@ -189,11 +195,13 @@ async function fetchReleases(): Promise<void> {
 			return;
 		}
 		console.error(
-			`[fetch-releases] Error: live sync failed and no fallback snapshot exists at ${OUTPUT_PATH}:`,
+			`[fetch-releases] Error: live sync failed and this build may not use the snapshot at ${OUTPUT_PATH}:`,
 			err
 		);
 		process.exit(1);
 	}
 }
 
-await fetchReleases();
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+	await fetchReleases();
+}

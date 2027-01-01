@@ -1,3 +1,5 @@
+import { getFaqs } from './faqs.js';
+import { releaseStore } from '#lib/state/release.svelte.js';
 import * as m from '#lib/paraglide/messages.js';
 import type { SchedulePolicyId } from '#lib/types/rul.js';
 import { BENCHMARKS_80MB, MCP_TOOLS_12, SCHEDULE_POLICIES } from './benchmarks80MB.js';
@@ -205,7 +207,7 @@ export function getLocalizedComparisonMatrix() {
 			cLang: m.cmp_7_c(),
 			goLang: m.cmp_7_go(),
 			rustLang: m.cmp_7_rust(),
-			rulLang: m.cmp_7_rul()
+			rulLang: m.cmp_7_rul({ version: releaseStore.version })
 		}
 	];
 }
@@ -276,14 +278,7 @@ export function getLocalizedNextMilestones() {
 }
 
 export function getLocalizedFaqs() {
-	return [
-		{ id: 'production-ready', question: m.faq_1_q(), answer: m.faq_1_a() },
-		{ id: 'compare-rust-go-cpp', question: m.faq_2_q(), answer: m.faq_2_a() },
-		{ id: 'memory-safety-sandbox', question: m.faq_3_q(), answer: m.faq_3_a() },
-		{ id: 'ai-and-human-audit', question: m.faq_4_q(), answer: m.faq_4_a() },
-		{ id: 'platforms-ffi-stdlib', question: m.faq_5_q(), answer: m.faq_5_a() },
-		{ id: 'why-bootstrap-rust', question: m.faq_6_q(), answer: m.faq_6_a() }
-	];
+	return getFaqs(releaseStore.version);
 }
 
 export function getLocalizedHeaderFields(locale: string = 'en') {

@@ -1,5 +1,5 @@
 import releasesSnapshotRaw from './releases.generated.json';
-import type { FaqItem, MilestoneSpec, PriorArtEntry, ReleasesSnapshot } from '#lib/types/rul.js';
+import type { MilestoneSpec, PriorArtEntry, ReleasesSnapshot } from '#lib/types/rul.js';
 
 export const RELEASES_SNAPSHOT = releasesSnapshotRaw as ReleasesSnapshot;
 
@@ -17,11 +17,10 @@ export const SITE_META = {
 	githubReleasesApi: 'https://api.github.com/repos/rul-lang/rul/releases/latest',
 	githubReleasesListApi: 'https://api.github.com/repos/rul-lang/rul/releases?per_page=30',
 	githubTagsApi: 'https://api.github.com/repos/rul-lang/rul/tags?per_page=1',
-	defaultVersion: RELEASES_SNAPSHOT.latestVersion || '1.3.4',
-	defaultTag: RELEASES_SNAPSHOT.latestTag || 'v1.3.4',
-	defaultPublishedAt: RELEASES_SNAPSHOT.latestPublishedAt || '2027-01-01',
-	defaultReleaseUrl:
-		RELEASES_SNAPSHOT.latestUrl || 'https://github.com/rul-lang/rul/releases/tag/v1.3.4',
+	defaultVersion: RELEASES_SNAPSHOT.latestVersion,
+	defaultTag: RELEASES_SNAPSHOT.latestTag,
+	defaultPublishedAt: RELEASES_SNAPSHOT.latestPublishedAt,
+	defaultReleaseUrl: RELEASES_SNAPSHOT.latestUrl,
 	doi: '10.5281/zenodo.23722094',
 	doiUrl: 'https://doi.org/10.5281/zenodo.23722094',
 	organizationName: 'Rul Core Architecture Team',
@@ -236,7 +235,7 @@ export const ROADMAP_MILESTONES: MilestoneSpec[] = [
 	},
 	{
 		id: 'shipped-v1.3',
-		version: 'v1.3.0 - v1.3.4',
+		version: 'v1.3.x',
 		status: 'shipped',
 		timeframeEn: 'Milestone 9 · Latest Release (2027-01-01)',
 		timeframeVi: 'Cột mốc 9 · Phiên bản mới nhất (2027-01-01)',
@@ -317,51 +316,6 @@ export const ROADMAP_MILESTONES: MilestoneSpec[] = [
 			'Duy trì khớp từng byte đối chiếu với trình biên dịch khởi thủy viết bằng Rust.',
 			'Không làm ảnh hưởng tới độ ổn định v1.x và cam kết CLI production.'
 		]
-	}
-];
-
-export const AEO_FAQS: FaqItem[] = [
-	{
-		id: 'production-ready',
-		questionEn: 'Is Rul ready for production and enterprise workloads?',
-		questionVi: 'Rul đã sẵn sàng cho hệ thống production và doanh nghiệp chưa?',
-		answerEn: 'Yes. Rul v1.3.4 is a complete systems programming language with 105 frozen opcodes, 4 native AOT OS targets (Linux x86_64/AArch64, macOS Apple Silicon, Windows x64) plus wasm32 library support, C-ABI shared libraries (.so/.dylib/.dll + .h), 17 stdlib modules, 7 rul-ext packages (including PostgreSQL and Redis), 9 Kani formal proofs, and zero external crates in the compiler core. Public production workloads built in pure Rul include Enzy v0.2.0 (286.2k RPS on AWS x86_64, 168 KiB binary, 6.28 MiB RAM, 74 ms build) and NEP v0.3.2 (AI memory engine, 4.43 ms p95 hybrid recall, 97.2% R@5 on LongMemEval-S).',
-		answerVi: 'Có. Rul v1.3.4 là ngôn ngữ lập trình hệ thống hoàn chỉnh với 105 opcode đóng băng, biên dịch native AOT cho 4 hệ điều hành (Linux x86_64/AArch64, macOS Apple Silicon, Windows x64) cùng thư viện wasm32, xuất thư viện C-ABI (.so/.dylib/.dll + .h), 17 mô-đun stdlib, 7 gói rul-ext (gồm PostgreSQL, Redis), 9 chứng minh hình thức Kani và 0 crate ngoài trong lõi compiler. Các hệ thống production công khai viết thuần Rul gồm Enzy v0.2.0 (286.2k RPS trên AWS x86_64, file 168 KiB, RAM 6.28 MiB, build 74 ms) và NEP v0.3.2 (engine bộ nhớ AI, recall p95 4.43 ms, R@5 97.2% trên LongMemEval-S).'
-	},
-	{
-		id: 'compare-rust-go-cpp',
-		questionEn: 'How does Rul compare to Rust, Go, and C++?',
-		questionVi: 'Rul so với Rust, Go và C++ như thế nào?',
-		answerEn: 'On the Enzy v0.2.0 AWS c7i.2xlarge x86_64 benchmark (85.0M requests, 0 errors, Auth + SQLite WAL + JSON schema validation), pure Rul beats C++ uWebSockets across all 3 endpoints (286.2k vs 246.6k /health, 166.1k vs 146.3k GET, 101.2k vs 82.5k POST) and runs 3.4-4.2x faster than Go and Bun, using 6.28 MiB peak RAM and a 168 KiB binary. Unlike C++, Rul enforces compile-time memory safety and bounds proofs with zero unsafe code in Rul. Unlike Go, Rul has zero GC pauses. Unlike Rust + LLVM (16.3 s build), Rul compiles full services to native machine code in 74 ms.',
-		answerVi: 'Trên bài đo Enzy v0.2.0 ở AWS c7i.2xlarge x86_64 (85.0M request, 0 lỗi, xác thực + SQLite WAL + kiểm tra JSON schema), Rul thuần vượt C++ uWebSockets cả 3 endpoint (286.2k vs 246.6k /health, 166.1k vs 146.3k GET, 101.2k vs 82.5k POST) và nhanh hơn Go và Bun 3.4-4.2 lần, dùng 6.28 MiB RAM đỉnh và file nhị phân 168 KiB. Khác C++, Rul chứng minh an toàn bộ nhớ lúc biên dịch với 0 mã unsafe. Khác Go, Rul không có dừng GC. Khác Rust + LLVM (build 16.3 giây), Rul biên dịch cả dịch vụ web trong 74 ms.'
-	},
-	{
-		id: 'memory-safety-sandbox',
-		questionEn: 'How does Rul guarantee memory safety and sandboxing in a single O(N) pass?',
-		questionVi: 'Rul đảm bảo an toàn bộ nhớ và sandbox trong một lượt quét O(N) bằng cách nào?',
-		answerEn: 'Every memory arena and region carries an explicit ownership state checked in a single forward scan (~5.8 ns/node) via AffineToken versions, ArenaVersionTrie branch joins, and Owned/Leased/Moved region typestates, eliminating use-after-free, aliasing, and data races without a slow constraint solver. Hardware and OS permissions are encoded in the 64-bit CapabilityMask header: a CAP_NONE (0x0) binary is mathematically proven before execution to make zero network calls, zero disk I/O, and zero unbounded loops. Nine symbolic Kani proofs verify the deserializer, ownership rules, bounds arithmetic, and capability sandboxing.',
-		answerVi: 'Mọi vùng nhớ arena và region mang trạng thái sở hữu tường minh được kiểm tra trong một lượt quét tiến (~5.8 ns/lệnh) qua phiên bản AffineToken, cây ArenaVersionTrie tại điểm hợp nhánh và trạng thái Owned/Leased/Moved, loại bỏ lỗi use-after-free, aliasing và data race mà không cần bộ giải ràng buộc chậm. Quyền OS và phần cứng nằm trong header CapabilityMask 64-bit: nhị phân CAP_NONE (0x0) được chứng minh trước khi chạy là có 0 mạng, 0 đĩa và 0 vòng lặp vô hạn. Chín chứng minh hình thức Kani bảo chứng cho bộ giải mã, quy tắc sở hữu, số học biên và sandbox quyền hạn.'
-	},
-	{
-		id: 'ai-and-human-audit',
-		questionEn: 'How do AI agents build with Rul and how do human engineers audit the code?',
-		questionVi: 'AI agent phát triển bằng Rul thế nào và kỹ sư con người kiểm toán mã ra sao?',
-		answerEn: 'AI agents connect directly to rul-mcp v1.3.4 (12 tools, 20 embedded resources covering the full 105-opcode ISA and all 17 stdlib modules) and write Compact .rul shorthand (68%-85% fewer tokens than verbose IR), achieving pass@1 = 96.0% and pass@2 = 98.0% on the Rul-50 benchmark. Human engineers define capability ceilings, data schemas, and tests, then inspect any compiled .rl binary with rul decompile --compact (readable source), rul graph (Mermaid/DOT/JSON), and rul trace (per-node min, max, sum, NaN count, and samples).',
-		answerVi: 'AI agent kết nối thẳng rul-mcp v1.3.4 (12 công cụ, 20 tài nguyên nhúng sẵn gồm đủ thẻ ISA 105 opcode và 17 mô-đun stdlib) và viết cú pháp Compact .rul (giảm 68%-85% token), đạt pass@1 = 96.0% và pass@2 = 98.0% trên bộ đo Rul-50. Kỹ sư con người đặt trần quyền CapabilityMask, lược đồ dữ liệu và bài kiểm thử, rồi kiểm tra mọi tệp .rl bất kỳ lúc nào qua rul decompile --compact (mã đọc được), rul graph (Mermaid/DOT/JSON) và rul trace (min, max, tổng, số NaN và mẫu dữ liệu từng bước).'
-	},
-	{
-		id: 'platforms-ffi-stdlib',
-		questionEn: 'Which operating systems, FFI targets, and libraries does Rul v1.3.4 support?',
-		questionVi: 'Rul v1.3.4 hỗ trợ những hệ điều hành, FFI và thư viện nào?',
-		answerEn: 'Rul v1.3.4 compiles standalone executables and C-ABI shared libraries (.so, .dylib, .dll plus generated .h headers) across 4 native targets with zero LLVM: Linux x86_64 (with --target-cpu=native and io_uring), Linux AArch64, macOS Apple Silicon (Mach-O 64 + kqueue + ad-hoc signing), and Windows x64 (PE32+ + WSAPoll), plus wasm32 library portability and crates.io embedding (cargo install rul). It ships 17 Tier-1 stdlib modules (vec, string, str_buf, hashmap, io, http, sqlite, sqlite_stmt, group_by, slab, json_tape, http_client, ws_frame, tls, hex, base64, sha256) and 7 Tier-2 rul-ext packages (csv, zip, smtp, time_iso, openapi, redis, pg).',
-		answerVi: 'Rul v1.3.4 biên dịch tệp chạy độc lập và thư viện chia sẻ C-ABI (.so, .dylib, .dll kèm file .h tự sinh) trên 4 nền tảng native không cần LLVM: Linux x86_64 (có --target-cpu=native và io_uring), Linux AArch64, macOS Apple Silicon (Mach-O 64 + kqueue + ký ad-hoc) và Windows x64 (PE32+ + WSAPoll), kèm hỗ trợ thư viện wasm32 và nhúng qua crates.io (cargo install rul). Hệ sinh thái có sẵn 17 mô-đun stdlib Tầng 1 và 7 gói rul-ext Tầng 2 (csv, zip, smtp, time_iso, openapi, redis, pg).'
-	},
-	{
-		id: 'why-bootstrap-rust',
-		questionEn: 'Why is the Rul compiler implemented in Rust, and does running Rul require Rust?',
-		questionVi: 'Tại sao trình biên dịch Rul viết bằng Rust, và chạy Rul có cần cài Rust không?',
-		answerEn: 'Every systems language starts with a bootstrap host compiler. Rul builds its verifier, 3-tier execution engine, and 4-target native AOT compiler in zero-dependency Rust under #![forbid(unsafe_code)] with 0 external crates. Once installed via install.sh (or cargo install rul), the standalone rul binary compiles and runs .rul/.rl projects directly without rustc, Cargo, or LLVM. You can also embed rul 1.3.4 as a Rust library crate (VerifiedProgram, ArenaZoneMap + Bloom filters, TileDecodeProvider) or call Rul compiled .so/.dylib/.dll libraries from any C-ABI host.',
-		answerVi: 'Mọi ngôn ngữ hệ thống đều bắt đầu bằng một trình biên dịch khởi thủy. Rul xây dựng bộ kiểm chứng, engine 3 tầng và trình biên dịch AOT 4 hệ điều hành bằng Rust thuần có #![forbid(unsafe_code)] và 0 crate ngoài. Sau khi cài bằng install.sh (hoặc cargo install rul), binary rul độc lập tự biên dịch và chạy dự án .rul/.rl mà không cần rustc, Cargo hay LLVM. Bạn cũng có thể nhúng crate rul 1.3.4 vào ứng dụng Rust (VerifiedProgram, ArenaZoneMap + Bloom filter, TileDecodeProvider) hoặc gọi thư viện .so/.dylib/.dll của Rul từ mọi ngôn ngữ hỗ trợ C-ABI.'
 	}
 ];
 

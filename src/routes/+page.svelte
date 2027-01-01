@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { releaseStore } from '#lib/state/release.svelte.js';
 	import NodeFrameInspector from '#lib/components/interactive/NodeFrameInspector.svelte';
 	import ScheduleBenchmarkLab from '#lib/components/interactive/ScheduleBenchmarkLab.svelte';
 	import WhiteBoxTraceWorkbench from '#lib/components/interactive/WhiteBoxTraceWorkbench.svelte';
@@ -18,8 +19,8 @@
 </script>
 
 <SeoHead
-	title={m.site_title()}
-	description={m.site_description()}
+	title={m.site_title({ version: releaseStore.version })}
+	description={m.site_description({ version: releaseStore.version })}
 	path="/"
 	{locale}
 	includeFaqSchema={true}
@@ -66,10 +67,10 @@
 	<ScheduleBenchmarkLab />
 </SectionFrame>
 
-<!-- S7: C vs Go vs Rust vs Rul v1.3.4 Matrix & rul-mcp 12-Tool Catalog -->
+<!-- S7: C vs Go vs Rust vs Rul Matrix & rul-mcp 12-Tool Catalog -->
 <ComparisonAndMcp />
 
-<!-- S8: Shipped v0.1-v1.3.4 & Upcoming Roadmap -->
+<!-- S8: Shipped v0.1 to latest & Upcoming Roadmap -->
 <RoadmapTimeline />
 
 <!-- S9: Direct Technical Answers (AEO / FAQPage Schema) -->

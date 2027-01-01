@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { releaseStore } from '#lib/state/release.svelte.js';
 	import DocLayout from '#lib/components/layout/DocLayout.svelte';
 	import SeoHead from '#lib/components/seo/SeoHead.svelte';
 	import { getLocalizedMilestones } from '#lib/data/i18nData.js';
@@ -12,30 +13,30 @@
 
 	const toc = $derived([
 		{ id: 'overview', label: m.rm_toc_1() },
-		{ id: 'shipped', label: m.rm_toc_shipped() },
+		{ id: 'shipped', label: m.rm_toc_shipped({ version: releaseStore.version }) },
 		{ id: 'upcoming', label: m.rm_toc_2() },
 		{ id: 'non-goals', label: m.rm_toc_3() }
 	]);
 </script>
 
 <SeoHead
-	title={m.roadmap_page_title()}
-	description={m.roadmap_page_desc()}
+	title={m.roadmap_page_title({ version: releaseStore.version })}
+	description={m.roadmap_page_desc({ version: releaseStore.version })}
 	path="/roadmap"
 	{locale}
 />
 
 <DocLayout
-	badge="ROADMAP · v0.1 - v1.3.4 SHIPPED"
-	title={m.roadmap_page_title()}
-	lead={m.roadmap_page_desc()}
+	badge="ROADMAP · v0.1 - {releaseStore.tag} SHIPPED"
+	title={m.roadmap_page_title({ version: releaseStore.version })}
+	lead={m.roadmap_page_desc({ version: releaseStore.version })}
 	{toc}
 >
 	<!-- Section 1: Overview -->
 	<section id="overview" class="p-6 sm:p-8 lg:p-10">
 		<h2 class="text-2xl font-black text-fg-primary">{m.rm_s1_title()}</h2>
 		<p class="mt-3 text-sm leading-relaxed text-fg-secondary sm:text-base">
-			{m.rm_s1_body()}
+			{m.rm_s1_body({ version: releaseStore.version })}
 		</p>
 		<div class="mt-4">
 			<a
@@ -47,14 +48,14 @@
 		</div>
 	</section>
 
-	<!-- Section 2: Shipped Milestones (v0.1 -> v1.3.4) -->
+	<!-- Section 2: Shipped Milestones (v0.1 -> latest) -->
 	<section id="shipped" class="space-y-5 p-6 sm:p-8 lg:p-10">
 		<div>
 			<h2 class="text-2xl font-black text-fg-primary">
-				{m.rm_shipped_title()}
+				{m.rm_shipped_title({ version: releaseStore.version })}
 			</h2>
 			<p class="mt-1.5 text-sm text-fg-secondary">
-				{m.rm_shipped_desc()}
+				{m.rm_shipped_desc({ version: releaseStore.version })}
 			</p>
 		</div>
 

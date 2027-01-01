@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { releaseStore } from '#lib/state/release.svelte.js';
 	import * as m from '#lib/paraglide/messages.js';
 
 	const kpis = $derived([
@@ -26,7 +27,7 @@
 		{
 			id: 'ai',
 			val: m.kpi_4_val(),
-			unit: m.kpi_4_unit(),
+			unit: m.kpi_4_unit({ version: releaseStore.version }),
 			label: m.kpi_4_label(),
 			accent: 'text-lane-schedule'
 		}

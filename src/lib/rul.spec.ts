@@ -18,7 +18,7 @@ import {
 	SCHEDULE_POLICIES,
 	STDLIB_17_MODULES
 } from './data/benchmarks80MB';
-import { AEO_FAQS, RELEASES_SNAPSHOT, SITE_META } from './data/siteMeta';
+import { RELEASES_SNAPSHOT, SITE_META } from './data/siteMeta';
 import { workbench } from './state/workbench.svelte';
 import {
 	isSafeGithubAssetUrl,
@@ -39,7 +39,8 @@ import ptMessages from '../../messages/pt.json';
 import itMessages from '../../messages/it.json';
 import nlMessages from '../../messages/nl.json';
 import inlangSettings from '../../project.inlang/settings.json';
-import mcpManifest from '../../static/.well-known/mcp.json';
+import { getEnglishFaqs } from './data/faqs';
+import { buildMcpManifest } from './data/mcpManifest';
 
 const ALL_CATALOGS: Record<string, Record<string, string>> = {
 	en: enMessages,
@@ -56,7 +57,7 @@ const ALL_CATALOGS: Record<string, Record<string, string>> = {
 	nl: nlMessages
 };
 
-describe('Rul (.rl) v1.3.4 Spec, Ecosystem & Website Invariants', () => {
+describe('Rul (.rl) Spec, Ecosystem & Website Invariants', () => {
 	it('maintains exact 16-byte NodeFrame layout and strict topological order (inA < idx, inB < idx)', () => {
 		expect(PIPELINE_7_NODES).toHaveLength(7);
 
@@ -102,7 +103,8 @@ describe('Rul (.rl) v1.3.4 Spec, Ecosystem & Website Invariants', () => {
 		expect(ENZY_AWS_X86_BENCHMARKS.length).toBe(5);
 		expect(ENZY_AWS_ARM64_BENCHMARKS.length).toBe(5);
 
-		// Verify static/.well-known/mcp.json matches 12 tools & 20 resources
+		// The generated /.well-known/mcp.json matches 12 tools & 20 resources
+		const mcpManifest = buildMcpManifest();
 		expect(mcpManifest.version).toBe(SITE_META.defaultVersion);
 		expect(mcpManifest.tools).toHaveLength(12);
 		expect(mcpManifest.resources).toHaveLength(20);
@@ -155,7 +157,7 @@ describe('Rul (.rl) v1.3.4 Spec, Ecosystem & Website Invariants', () => {
 		}
 	});
 
-	it('loads v1.3.4 baseline metadata dynamically from releases.generated.json and preserves DOI & Discord', () => {
+	it('loads release metadata dynamically from releases.generated.json and preserves DOI & Discord', () => {
 		expect(RELEASES_SNAPSHOT.releases.length).toBeGreaterThanOrEqual(10);
 		expect(SITE_META.defaultVersion).toBe(RELEASES_SNAPSHOT.latestVersion);
 		expect(SITE_META.defaultTag).toBe(RELEASES_SNAPSHOT.latestTag);
@@ -174,7 +176,7 @@ describe('Rul (.rl) v1.3.4 Spec, Ecosystem & Website Invariants', () => {
 			'multicore',
 			'zonemap'
 		]);
-		expect(AEO_FAQS.length).toBeGreaterThanOrEqual(6);
+		expect(getEnglishFaqs(SITE_META.defaultVersion).length).toBeGreaterThanOrEqual(6);
 	});
 
 	it('defaults to English (en) locale and Light Mode (light) theme', () => {
@@ -184,6 +186,22 @@ describe('Rul (.rl) v1.3.4 Spec, Ecosystem & Website Invariants', () => {
 });
 
 describe('XSS-Safe Release Markdown Parser (safeReleaseMarkdown.ts)', () => {
+	it('keeps underscores inside identifiers literal, as GitHub does', () => {
+		for (const text of ['hash_join_sum_i64 and group_by_sum', 'RUL_E_070, __init__x, a__b__c']) {
+			expect(parseInlineTokens(text)).toEqual([{ type: 'text', text }]);
+		}
+		expect(parseInlineTokens('an _emphasised_ and __strong__ word')).toEqual([
+			{ type: 'text', text: 'an ' },
+			{ type: 'italic', text: 'emphasised' },
+			{ type: 'text', text: ' and ' },
+			{ type: 'bold', text: 'strong' },
+			{ type: 'text', text: ' word' }
+		]);
+		expect(parseInlineTokens('_hash_join_sum_i64_')).toEqual([
+			{ type: 'italic', text: 'hash_join_sum_i64' }
+		]);
+	});
+
 	it('strictly allows only https:// URLs and rejects javascript:, data:, vbscript:, and http:', () => {
 		expect(isSafeHttpsUrl('https://github.com/rul-lang/rul/pull/152')).toBe(true);
 		expect(isSafeHttpsUrl('javascript:alert(1)')).toBe(false);
@@ -197,7 +215,7 @@ describe('XSS-Safe Release Markdown Parser (safeReleaseMarkdown.ts)', () => {
 	it('validates GitHub asset download URLs strictly against https://github.com/', () => {
 		expect(
 			isSafeGithubAssetUrl(
-				'https://github.com/rul-lang/rul/releases/download/v1.3.4/rul-linux-x86_64.tar.gz'
+				'https://github.com/rul-lang/rul/releases/download/v0.0.1/rul-linux-x86_64.tar.gz'
 			)
 		).toBe(true);
 		expect(isSafeGithubAssetUrl('https://evil.example.com/rul.tar.gz')).toBe(false);
@@ -229,7 +247,7 @@ describe('XSS-Safe Release Markdown Parser (safeReleaseMarkdown.ts)', () => {
 		const md = [
 			'## Highlights',
 			'',
-			'> Important note about **v1.3.4**.',
+			'> Important note about **v0.0.1**.',
 			'',
 			'- Added `--target-cpu=native` in https://github.com/rul-lang/rul/pull/143',
 			'- Fixed `io_uring` close flush',

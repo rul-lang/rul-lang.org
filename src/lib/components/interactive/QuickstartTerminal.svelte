@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { releaseStore } from '#lib/state/release.svelte.js';
 	import { SITE_META } from '#lib/data/siteMeta.js';
 	import * as m from '#lib/paraglide/messages.js';
 
@@ -8,9 +9,9 @@
 
 	const SNIPPETS = $derived<Record<TabId, { title: string; cmd: string; copyText: string }>>({
 		quickstart: {
-			title: m.term_tab_quickstart(),
+			title: m.term_tab_quickstart({ version: releaseStore.version }),
 			copyText: `${SITE_META.installCommand}\n# or: ${SITE_META.cargoInstallCommand}\nrul new my-service && cd my-service\nrul check && rul build -O --target-cpu=native`,
-			cmd: `# Install standalone rul v1.3.4 (zero LLVM dependency)
+			cmd: `# Install standalone rul ${releaseStore.tag} (zero LLVM dependency)
 $ ${SITE_META.installCommand}
 # Or install from crates.io
 $ ${SITE_META.cargoInstallCommand}
@@ -41,7 +42,7 @@ $ rul graph --format mermaid build/app.rl`
 		mcp: {
 			title: m.term_tab_mcp(),
 			copyText: `{\n  "mcpServers": {\n    "rul": {\n      "command": "rul-mcp",\n      "args": []\n    }\n  }\n}`,
-			cmd: `// .mcp.json (rul-mcp v1.3.4: 12 tools, 20 embedded resources)
+			cmd: `// .mcp.json (rul-mcp ${releaseStore.tag}: 12 tools, 20 embedded resources)
 {
   "mcpServers": {
     "rul": {

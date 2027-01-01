@@ -17,7 +17,7 @@
 
 	const toc = $derived([
 		{ id: 'abstract', label: m.wp_toc_1() },
-		{ id: 'evolution', label: m.wp_toc_evolution() },
+		{ id: 'evolution', label: m.wp_toc_evolution({ version: releaseStore.version }) },
 		{ id: 'first-principles', label: m.wp_toc_2() },
 		{ id: 'evaluation', label: m.wp_toc_3() },
 		{ id: 'citation', label: m.wp_toc_4() },
@@ -37,7 +37,7 @@
 
 <SeoHead
 	title={m.whitepaper_page_title()}
-	description={m.whitepaper_page_desc()}
+	description={m.whitepaper_page_desc({ version: releaseStore.version })}
 	path="/whitepaper"
 	{locale}
 	isScholarly={true}
@@ -46,7 +46,7 @@
 <DocLayout
 	badge="WHITEPAPER · ZENODO DOI {SITE_META.doi}"
 	title={m.whitepaper_page_title()}
-	lead={m.whitepaper_page_desc()}
+	lead={m.whitepaper_page_desc({ version: releaseStore.version })}
 	{toc}
 >
 	<!-- Section 1: Abstract -->
@@ -63,9 +63,9 @@
 		<p class="mt-3 text-sm leading-relaxed text-fg-secondary sm:text-base">{m.wp_s1_p2()}</p>
 	</section>
 
-	<!-- Section 2: Evolution Bridge from v0.1 Paper to v1.3.4 Production Ecosystem -->
+	<!-- Section 2: Evolution Bridge from v0.1 Paper to the Production Ecosystem -->
 	<section id="evolution" class="p-6 sm:p-8 lg:p-10">
-		<h2 class="text-2xl font-black text-fg-primary">{m.wp_evolution_title()}</h2>
+		<h2 class="text-2xl font-black text-fg-primary">{m.wp_evolution_title({ version: releaseStore.version })}</h2>
 		<p class="mt-3 text-sm leading-relaxed text-fg-secondary sm:text-base">
 			{m.wp_evolution_p1()}
 		</p>
@@ -78,7 +78,7 @@
 			</div>
 			<div class="rounded-xl border border-lane-proof/50 bg-surface-1 p-4">
 				<div class="font-binary text-xs font-bold text-lane-proof">
-					v1.3.4 Production Ecosystem ({releaseStore.publishedAt})
+					{releaseStore.tag} Production Ecosystem ({releaseStore.publishedAt})
 				</div>
 				<p class="mt-1.5 text-xs leading-relaxed text-fg-secondary">
 					105 frozen opcodes, 4 OS native AOT targets + wasm32, C-ABI shared libraries (.so/.dylib/.dll + .h), 9 Kani proofs, 17 stdlib + 7 rul-ext, rul-mcp (12 tools / 20 resources), Enzy v0.2.0 &amp; NEP v0.3.2.
