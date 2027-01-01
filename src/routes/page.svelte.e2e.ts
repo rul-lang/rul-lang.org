@@ -6,9 +6,13 @@ const { latestTag, latestVersion } = JSON.parse(
 	readFileSync('src/lib/data/release-meta.generated.json', 'utf8')
 ) as { latestTag: string; latestVersion: string };
 
-test('homepage renders the latest release hero, benchmarks, and 12 MCP tools', async ({ page }) => {
+test('homepage renders the latest release hero, positioning, benchmarks, and 12 MCP tools', async ({ page }) => {
 	await page.goto('/');
+	await expect(page).toHaveTitle(/Production Systems Language for AI & SI Agents/);
 	await expect(page.locator('h1')).toBeVisible();
+	await expect(page.getByText('AI / SI Agents').first()).toBeVisible();
+	await expect(page.locator('h1')).toContainText('AI & SI Agents');
+	await expect(page.locator('h1')).toContainText(/production/i);
 	await expect(page.getByRole('heading', { name: 'Enzy v0.2.0' })).toBeVisible();
 	await expect(page.getByRole('heading', { name: 'NEP v0.3.2' })).toBeVisible();
 	await expect(page.getByText('rul_lint_and_optimize').first()).toBeVisible();
@@ -43,6 +47,7 @@ test('roadmap, whitepaper, llms.txt, and mcp.json are accessible', async ({ page
 	const llmsText = await llmsRes.text();
 	expect(llmsText).toContain(latestVersion);
 	expect(llmsText.toLowerCase()).toContain('production');
+	expect(llmsText).toContain('AI / SI Agents');
 
 	const mcpRes = await request.get('/.well-known/mcp.json');
 	expect(mcpRes.status()).toBe(200);
@@ -51,9 +56,9 @@ test('roadmap, whitepaper, llms.txt, and mcp.json are accessible', async ({ page
 	expect(mcpJson.tools.map((t) => t.name)).toContain('rul_lint_and_optimize');
 });
 
-test('all 5 routes have zero horizontal overflow on 375x812 mobile viewport', async ({ page }) => {
+test('all core routes including /vi have zero horizontal overflow on 375x812 mobile viewport', async ({ page }) => {
 	await page.setViewportSize({ width: 375, height: 812 });
-	const routes = ['/', '/spec', '/changelog', '/roadmap', '/whitepaper'];
+	const routes = ['/', '/vi', '/spec', '/changelog', '/roadmap', '/whitepaper'];
 	for (const route of routes) {
 		await page.goto(route);
 		await expect(page.locator('h1')).toBeVisible();

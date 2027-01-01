@@ -42,6 +42,8 @@ import nlMessages from '../../messages/nl.json';
 import inlangSettings from '../../project.inlang/settings.json';
 import { getEnglishFaqs } from './data/faqs';
 import { buildMcpManifest } from './data/mcpManifest';
+import { GET as getLlmsTxt } from '../routes/llms.txt/+server';
+import { GET as getLlmsFullTxt } from '../routes/llms-full.txt/+server';
 
 const ALL_CATALOGS: Record<string, Record<string, string>> = {
 	en: enMessages,
@@ -107,6 +109,11 @@ describe('Rul (.rl) Spec, Ecosystem & Website Invariants', () => {
 		// The generated /.well-known/mcp.json matches 12 tools & 20 resources
 		const mcpManifest = buildMcpManifest();
 		expect(mcpManifest.version).toBe(SITE_META.defaultVersion);
+		expect(mcpManifest.title).toContain('Production Systems Language');
+		expect(mcpManifest.title).toContain('AI / SI Agents');
+		expect(mcpManifest.title.includes('—')).toBe(false);
+		expect(mcpManifest.title.includes('–')).toBe(false);
+		expect(mcpManifest.description).toContain('AI / SI Agents');
 		expect(mcpManifest.tools).toHaveLength(12);
 		expect(mcpManifest.resources).toHaveLength(20);
 		const manifestReadOnly = mcpManifest.tools
@@ -114,6 +121,48 @@ describe('Rul (.rl) Spec, Ecosystem & Website Invariants', () => {
 			.map((t) => t.name)
 			.sort();
 		expect(manifestReadOnly).toEqual(readOnlyNames);
+	});
+
+	it('keeps unified Production & Enterprise + AI / SI Agents positioning across all 12 locales and llms endpoints', async () => {
+		expect(enMessages.site_title).toContain('Production Systems Language');
+		expect(enMessages.site_title).toContain('AI & SI Agents');
+		expect(enMessages.hero_eyebrow).toContain('Production');
+		expect(enMessages.hero_eyebrow).toContain('AI / SI Agents');
+		expect(enMessages.hero_title_line1).toContain('AI & SI Agents');
+		expect(enMessages.hero_title_line2.toLowerCase()).toContain('production');
+
+		expect(viMessages.site_title).toContain('Production');
+		expect(viMessages.site_title).toContain('AI & SI Agents');
+		expect(viMessages.hero_eyebrow).toContain('AI / SI Agents');
+
+		for (const [localeCode, catalog] of Object.entries(ALL_CATALOGS)) {
+			expect(catalog.site_title, `${localeCode}.site_title mentions AI & SI Agents`).toContain(
+				'AI & SI Agents'
+			);
+			expect(catalog.site_title, `${localeCode}.site_title preserves version`).toContain(
+				'(v{version})'
+			);
+			expect(catalog.hero_eyebrow, `${localeCode}.hero_eyebrow mentions AI / SI Agents`).toContain(
+				'AI / SI Agents'
+			);
+			expect(
+				catalog.hero_title_line1,
+				`${localeCode}.hero_title_line1 mentions AI & SI Agents`
+			).toContain('AI & SI Agents');
+			expect(catalog.hero_lead, `${localeCode}.hero_lead mentions AI / SI Agents`).toContain(
+				'AI / SI Agents'
+			);
+		}
+
+		const llmsResponse = await getLlmsTxt({} as Parameters<typeof getLlmsTxt>[0]);
+		const llmsText = await llmsResponse.text();
+		expect(llmsText).toContain('Production & Enterprise Systems Programming Language for AI / SI Agents');
+		expect(llmsText).toContain('AI / SI Agents and engineering teams');
+
+		const llmsFullResponse = await getLlmsFullTxt({} as Parameters<typeof getLlmsFullTxt>[0]);
+		const llmsFullText = await llmsFullResponse.text();
+		expect(llmsFullText).toContain('for AI / SI Agents');
+		expect(llmsFullText.toLowerCase()).toContain('production & enterprise');
 	});
 
 	it('keeps 100% key parity across all 12 language catalogs with zero em/en-dashes and zero internal project leaks', () => {

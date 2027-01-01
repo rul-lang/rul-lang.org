@@ -99,10 +99,10 @@ export const GET: RequestHandler = () => {
 		.map((f) => `### Q: ${f.question}\n${f.answer}`)
 		.join('\n\n');
 
-	const body = `# Rul (.rl): Complete 1-Shot Production & Enterprise Technical Specification (${SITE_META.defaultTag})
+	const body = `# Rul (.rl): Complete 1-Shot Production & Enterprise Technical Specification for AI / SI Agents (${SITE_META.defaultTag})
 
 - **Release**: ${SITE_META.defaultTag} (${SITE_META.defaultPublishedAt})
-- **Status**: Production & Enterprise Systems Programming Language (9 Milestones Shipped, 105 Frozen Opcodes)
+- **Status**: Production & Enterprise Systems Programming Language for AI / SI Agents (9 Milestones Shipped, 105 Frozen Opcodes)
 - **Canonical Repository**: ${SITE_META.githubRepo}
 - **Extension Packages**: ${SITE_META.rulExtRepo}
 - **Crates.io Package**: ${SITE_META.cratesIoUrl} (\`${SITE_META.cargoInstallCommand}\`)
@@ -114,9 +114,9 @@ export const GET: RequestHandler = () => {
 
 ---
 
-## 1. Executive Summary: Production & Enterprise Readiness (${SITE_META.defaultTag})
+## 1. Executive Summary: Production & Enterprise Readiness for AI / SI Agents (${SITE_META.defaultTag})
 
-Rul (\`.rl\` / \`.rul\`) is a complete systems programming language engineered for both autonomous AI agents and production engineering teams:
+Rul (\`.rl\` / \`.rul\`) is a complete production and enterprise systems programming language engineered for autonomous AI / SI Agents and engineering teams:
 - **Fast Delivery**: Compact \`.rul\` syntax reduces token count by 68%-85%, compiling to standalone native machine code in microseconds to milliseconds without LLVM (74 ms full web service build vs 16.30 s Rust Axum).
 - **Safety by Construction**: Single-pass \`O(N)\` static verifier (\`~5.8 ns/node\`), 9 Kani bounded model-checking proofs, \`#![forbid(unsafe_code)]\`, zero external crates in the compiler core, zero GC, linear region ownership (\`AffineToken\` + \`ArenaVersionTrie\`), and 64-bit \`CapabilityMask\` sandboxing (\`CAP_NONE = 0x0\` statically proves 0 network, 0 disk, no unbounded loops).
 - **Cross-OS Native AOT & Interop**: 4 native AOT targets (Linux \`x86_64\` with \`--target-cpu=native\` & \`io_uring\`, Linux \`AArch64\`, macOS Apple Silicon \`Mach-O 64\`, Windows \`x64\` \`PE32+\`), \`wasm32-unknown-unknown\` library portability, C-ABI FFI imports (\`RLFF v1/v2\`), and bidirectional C-ABI shared libraries (\`rul build --shared --header\` emitting \`.so\`/\`.dylib\`/\`.dll\` + \`.h\`).
