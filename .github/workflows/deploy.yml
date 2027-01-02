@@ -8,14 +8,14 @@ on:
     branches:
       - main
   schedule:
-    - cron: '0 */6 * * *'
+    - cron: '*/30 * * * *'
   repository_dispatch:
     types: [rul-release]
   workflow_dispatch:
 
 concurrency:
-  group: cloudflare-pages-${{ github.ref }}
-  cancel-in-progress: true
+  group: cloudflare-pages-${{ github.event_name == 'schedule' && 'schedule' || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build-and-deploy:
@@ -26,42 +26,150 @@ jobs:
       deployments: write
 
     steps:
+      - name: Check if scheduled deploy is needed
+        id: gate
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          write_output() {
+            printf 'should_build=%s\n' "$1" >> "$GITHUB_OUTPUT"
+          }
+
+          fail_open() {
+            printf 'Gate: %s; proceeding with build (fail-open).\n' "$1"
+            write_output "true"
+            exit 0
+          }
+
+          if [[ "${EVENT_NAME:-}" != "schedule" ]]; then
+            printf 'Gate: event=%s; proceeding with build.\n' "${EVENT_NAME:-unknown}"
+            write_output "true"
+            exit 0
+          fi
+
+          gh_headers=(
+            -H "Accept: application/vnd.github+json"
+            -H "User-Agent: rul-lang-org-release-gate"
+          )
+          if [[ -n "${GITHUB_TOKEN:-}" ]]; then
+            gh_headers+=(-H "Authorization: Bearer ${GITHUB_TOKEN}")
+          fi
+
+          gh_json="$(
+            curl -fsS --proto '=https' --tlsv1.2 --connect-timeout 10 --max-time 20 \
+              "${gh_headers[@]}" \
+              "https://api.github.com/repos/rul-lang/rul/releases?per_page=10" 2>/dev/null
+          )" || fail_open "GitHub API request failed"
+
+          latest_version="$(
+            printf '%s' "$gh_json" | jq -er '
+              if type == "array" then
+                (
+                  [
+                    .[]
+                    | select(
+                        (.draft == true | not)
+                        and (.prerelease == true | not)
+                        and (.tag_name | type == "string")
+                        and ((.tag_name | gsub("^[ \\t]+|[ \\t]+$"; "")) != "")
+                      )
+                  ]
+                  | .[0].tag_name // empty
+                )
+                | select(test("[\\r\\n]") | not)
+                | sub("^[ \\t]+"; "")
+                | sub("[ \\t]+$"; "")
+                | sub("^[vV]"; "")
+              else
+                empty
+              end
+            ' 2>/dev/null
+          )" || fail_open "failed to parse latest release version from GitHub API"
+
+          live_json="$(
+            curl -fsS --proto '=https' --tlsv1.2 --connect-timeout 10 --max-time 20 \
+              -H "Cache-Control: no-cache" \
+              -H "User-Agent: rul-lang-org-release-gate" \
+              "https://rul-lang.org/.well-known/mcp.json" 2>/dev/null
+          )" || fail_open "live mcp.json request failed"
+
+          live_version="$(
+            printf '%s' "$live_json" | jq -er '
+              if type == "object" and (.version | type == "string") then
+                .version
+                | select(test("[\\r\\n]") | not)
+                | sub("^[ \\t]+"; "")
+                | sub("[ \\t]+$"; "")
+                | sub("^[vV]"; "")
+              else
+                empty
+              end
+            ' 2>/dev/null
+          )" || fail_open "failed to parse live version from mcp.json"
+
+          version_re='^[0-9A-Za-z][0-9A-Za-z._+-]{0,63}$'
+          if [[ ! "$latest_version" =~ $version_re ]] || [[ ! "$live_version" =~ $version_re ]]; then
+            fail_open "version string failed safety validation"
+          fi
+
+          if [[ "$latest_version" == "$live_version" ]]; then
+            printf 'Gate: live version (%s) matches latest release (%s); skipping scheduled build.\n' \
+              "$live_version" "$latest_version"
+            write_output "false"
+            exit 0
+          fi
+
+          printf 'Gate: release update detected (live=%s, latest=%s); proceeding with build.\n' \
+            "$live_version" "$latest_version"
+          write_output "true"
+
       - name: Checkout repository
+        if: steps.gate.outputs.should_build == 'true'
         uses: actions/checkout@v4
 
       - name: Setup Bun runtime
+        if: steps.gate.outputs.should_build == 'true'
         uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
 
       - name: Install dependencies
+        if: steps.gate.outputs.should_build == 'true'
         run: bun install --frozen-lockfile
 
       - name: Build static site, sync GitHub Releases & compile 12-locale Paraglide catalog
+        if: steps.gate.outputs.should_build == 'true'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: bun run build
 
       - name: Run Svelte & TypeScript typecheck
+        if: steps.gate.outputs.should_build == 'true'
         run: bun run check
 
       - name: Run unit & 12-locale parity tests
+        if: steps.gate.outputs.should_build == 'true'
         run: bun run test:unit -- --run
 
       - name: Deploy to Cloudflare Pages (rul-lang.org)
-        if: github.event_name != 'pull_request'
+        if: steps.gate.outputs.should_build == 'true' && github.event_name != 'pull_request'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          COMMIT_SHA: ${{ github.sha }}
         run: |
           bunx wrangler pages deploy build \
             --project-name=rul-lang \
             --branch=main \
-            --commit-hash="${{ github.sha }}" \
+            --commit-hash="${COMMIT_SHA}" \
             --commit-dirty=true
 
       - name: Post-deploy smoke check (rul-lang.org)
-        if: github.event_name != 'pull_request'
+        if: steps.gate.outputs.should_build == 'true' && github.event_name != 'pull_request'
         env:
           SMOKE_URL: https://rul-lang.org/
           SMOKE_EXPECT: AI / SI Agents
